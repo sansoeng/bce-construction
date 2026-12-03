@@ -97,6 +97,7 @@ const querySuffix = (values: URLSearchParams) => {
  */
 export const pathFor = (href: string): string => {
   if (!href) return href;
+  if (href === "#coverage" || href === "/#coverage") return ROUTES.coverage;
   if (href === "/quality#equipment-fleet" || href === "/capabilities#equipment-fleet") return ROUTES.fleet;
   if (href.startsWith("/quality?") && href.endsWith("#equipment-fleet")) {
     return `${ROUTES.fleet}${href.slice("/quality".length, -"#equipment-fleet".length)}`;
