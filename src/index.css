@@ -5476,7 +5476,7 @@ a.post-tile:focus-visible .post-tile__image { transform: scale(1.06); }
   overflow: hidden;
   transform: none !important;
   box-shadow: none !important;
-  transition: color 0.4s ease 0.2s, border-color 0.3s ease;
+  transition: color 0.4s ease 0.2s, border-color 0.3s cubic-bezier(0, 0.25, 0, 1) calc(0.3s / 1.8);
 }
 
 .fg-btn.is-outline,
@@ -5591,9 +5591,6 @@ a.post-tile:focus-visible .post-tile__image { transform: scale(1.06); }
     transform: none !important;
     box-shadow: none !important;
   }
-  .fg-btn.is-outline-white:hover {
-    border-color: rgb(255 255 255 / .45) !important;
-  }
 
   .fg-btn.is-black:hover::before,
   .fg-btn.is-white:hover::before,
@@ -5702,7 +5699,7 @@ html[lang="km"] .fg-btn.is-outline-white {
 }
 /* Keep the hairline while the white flood rises, instead of the shared hover's transparent border. */
 @media (hover: hover) {
-  .fg-btn.is-tile.is-outline-white:hover { border-color: rgb(255 255 255 / .45) !important; }
+  .fg-btn.is-tile.is-outline-white:hover { border-color: #000 !important; }
 }
 
 /* Coverage page (/?coverage): the homepage map's information as a detail page — the figures on the ink ground, an
