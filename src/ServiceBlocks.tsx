@@ -219,10 +219,11 @@ export function CardSlider({ items, label }: { items: SlideItem[]; label: string
   const n = items.length;
   const rootRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(1440);
-  const [active, setActive] = useState(0);
+  // Unbounded step counter keeps every slot at a fixed offset on one sliding stage, so wrapping cards never jump or
+  // cross over neighboring boxes during fast clicks or 4-card layouts.
+  const [step, setStep] = useState(0);
   const [drag, setDrag] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const prevRel = useRef<number[]>([]);
   const start = useRef<{ x: number; id: number } | null>(null);
   // One-shot: card icons trace themselves in the first time the slider reaches the screen.
   const [seen, setSeen] = useState(false);
@@ -250,13 +251,15 @@ export function CardSlider({ items, label }: { items: SlideItem[]; label: string
     return () => ro.disconnect();
   }, []);
 
-  const go = useCallback((step: number) => setActive((a) => (((a + step) % n) + n) % n), [n]);
+  const go = useCallback((delta: number) => setStep((s) => s + delta), []);
+  if (n === 0) return null;
+
   const { gap, sw, pad } = metrics(width);
   const unit = sw + gap;
-  const half = Math.floor(n / 2);
+  const active = ((step % n) + n) % n;
   const activeLeft = pad + (width - pad) / 2 - sw / 2;
-  const rels = items.map((_, k) => ((((k - active) % n) + n + half) % n) - half);
-  useEffect(() => { prevRel.current = rels; });
+  // Three buffer slots on each side keep entry/exit cards off-viewport on desktop (where -2 and +1 peek).
+  const slots = [-3, -2, -1, 0, 1, 2, 3].map((offset) => step + offset);
 
   const onDown = (e: React.PointerEvent) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -284,33 +287,39 @@ export function CardSlider({ items, label }: { items: SlideItem[]; label: string
       onKeyDown={(e) => { if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1); }}>
       <div ref={rootRef} className={`ol-slider-track ${dragging ? "is-dragging" : ""}`}
         onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onLostPointerCapture={onUp}>
-        {items.map((it, k) => {
-          const rel = rels[k];
-          const jump = prevRel.current.length === n && Math.abs(rel - prevRel.current[k]) > 1;
-          const x = activeLeft + rel * unit + drag;
-          const progress = (x + sw / 2 - width / 2) / unit;
-          const style = {
-            width: sw,
-            transform: `translate3d(${x}px, 0, 0)`,
-            "--sp": clamp(progress, -1.5, 1.5).toFixed(4),
-            "--dur": dragging || jump ? "0ms" : "900ms",
-            "--i": k,
-          } as CSSProperties;
-          return (
-            <article key={it.title} className={`ol-slide${it.icon ? " ol-slide--icon" : ""}${it.icon && seen ? " is-seen" : ""}`} style={style} aria-roledescription="slide" aria-label={`${k + 1} of ${n}`} aria-hidden={Math.abs(rel) > 1}>
-              {!it.icon && (
-                <div className="ol-slide-media"><img src={it.image} alt={it.alt} loading="lazy" draggable={false} /></div>
-              )}
-              <div className={`ol-slide-content${it.icon ? " ol-slide-content--icon" : ""}`}>
-                <h3 className="ol-slide-title">{it.title}</h3>
-                {it.icon && (
-                  <span className="ol-slide-icon" aria-hidden><LineIcon name={it.icon} className="ol-slide-mark" draw /></span>
+        <div
+          className="ol-slider-stage"
+          style={{
+            transform: `translate3d(${activeLeft - step * unit + drag}px, 0, 0)`,
+            "--dur": dragging ? "0ms" : "900ms",
+          } as CSSProperties}
+        >
+          {slots.map((slot) => {
+            const k = ((slot % n) + n) % n;
+            const it = items[k];
+            const rel = slot - step;
+            const style = {
+              width: sw,
+              transform: `translate3d(${slot * unit}px, 0, 0)`,
+              "--sp": clamp(rel, -1.5, 1.5).toFixed(4),
+              "--i": Math.abs(rel),
+            } as CSSProperties;
+            return (
+              <article key={slot} className={`ol-slide${it.icon ? " ol-slide--icon" : ""}${it.icon && seen ? " is-seen" : ""}`} style={style} aria-roledescription="slide" aria-label={`${k + 1} of ${n}`} aria-hidden={Math.abs(rel) > 1}>
+                {!it.icon && (
+                  <div className="ol-slide-media"><img src={it.image} alt={it.alt} loading="lazy" draggable={false} /></div>
                 )}
-                <p className="ol-slide-text">{it.text}</p>
-              </div>
-            </article>
-          );
-        })}
+                <div className={`ol-slide-content${it.icon ? " ol-slide-content--icon" : ""}`}>
+                  <h3 className="ol-slide-title">{it.title}</h3>
+                  {it.icon && (
+                    <span className="ol-slide-icon" aria-hidden><LineIcon name={it.icon} className="ol-slide-mark" draw /></span>
+                  )}
+                  <p className="ol-slide-text">{it.text}</p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
       <div className="ol-slider-pagination" aria-hidden>
         <span style={{ transform: `scaleX(${(active + 1) / n})` }} />
