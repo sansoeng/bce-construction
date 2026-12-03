@@ -92,6 +92,7 @@ export default function QualityPage({ fromCapabilities = false }: { fromCapabili
 
   // Built during render so edits made in the admin replace the defaults on the next bootstrap.
   const hsePractice = quality.hsePractice;
+  const [practiceTab, setPracticeTab] = useState<"standards" | "ppe" | "inspections">("standards");
   const hseItems: StickyItem[] = quality.hse.items.map(({ lines, text, image, imageAlt }) => ({
     title: lines.join(" "),
     text,
@@ -251,45 +252,82 @@ export default function QualityPage({ fromCapabilities = false }: { fromCapabili
             keeps its own ink ground, which gives the certificates above a deliberate break. */}
         <StickyValues id="hse" label={quality.hse.label} heading={quality.hse.heading} items={hseItems} dark />
 
-        {/* 05b HSE in practice: the methods, the PPE and the inspections behind the commitments above. */}
+        {/* 05b HSE in practice: Technical-capabilities header rhythm + Blog-style segmented tab switch. */}
         <section id="hse-practice" data-header-title="HSE in practice" aria-labelledby="q-hse-practice" className="site-pad border-t border-[#111]/10 py-20 md:py-28">
           <div className="mx-auto max-w-[1200px]">
-            <p className="ol-label">{hsePractice.label}</p>
-            <h2 id="q-hse-practice" data-split className="mt-4 max-w-[20ch] text-[clamp(1.9rem,3vw,44px)] font-medium leading-[1.05] tracking-[-.03em]">
-              {hsePractice.title}
-            </h2>
-            <p data-split="content" className="mt-4 max-w-[56ch] text-[16px] leading-[1.6] text-[#111]/55">
-              {hsePractice.copy}
-            </p>
+            <div className="flex flex-col items-center text-center">
+              <p data-split="content" className="ol-label">{hsePractice.label}</p>
+              <h2 id="q-hse-practice" data-split className="ol-onboard-heading mt-6 uppercase">
+                {hsePractice.title}
+              </h2>
+              <p data-split="content" className="mt-5 max-w-[56ch] text-[16px] leading-[1.6] text-[#111]/55">
+                {hsePractice.copy}
+              </p>
 
-            <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-              <div>
-                <h3 className="font-mono text-[12px] uppercase tracking-[0.08em] text-[#111]/45">Methods & standards</h3>
-                <dl className="mt-4 divide-y divide-[#111]/10">
+              <div
+                className="mt-10 inline-flex flex-wrap items-center justify-center gap-1 rounded-[6px] bg-[#111]/10 p-[3px]"
+                role="tablist"
+                aria-label="HSE in practice sections"
+              >
+                {(
+                  [
+                    ["standards", "Methods & standards"],
+                    ["ppe", "PPE on every site"],
+                    ["inspections", "Inspections & reporting"],
+                  ] as const
+                ).map(([key, label]) => {
+                  const active = practiceTab === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setPracticeTab(key)}
+                      className={`h-9 rounded-[4px] px-4 font-mono text-[14px] uppercase leading-none tracking-[0.08em] transition-colors duration-200 ${
+                        active ? "bg-[#111] text-white" : "text-[#111]/60 hover:text-[#111]"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div role="tabpanel" className="mx-auto mt-10 max-w-[780px]">
+              {practiceTab === "standards" && (
+                <dl className="divide-y divide-[#111]/10 border-y border-[#111]/10">
                   {hsePractice.standards.map((item) => (
-                    <div key={item.method} className="py-3">
-                      <dt className="text-[15px] font-medium leading-snug">{item.method}</dt>
-                      <dd className="mt-1 text-[14px] leading-[1.55] text-[#111]/55">{item.use}</dd>
+                    <div key={item.method} className="grid gap-2 py-4 sm:grid-cols-[200px_1fr] sm:items-baseline sm:gap-6">
+                      <dt className="text-[15px] font-medium leading-snug text-[#111]">{item.method}</dt>
+                      <dd className="text-[15px] leading-[1.55] text-[#111]/65">{item.use}</dd>
                     </div>
                   ))}
                 </dl>
-              </div>
-              <div>
-                <h3 className="font-mono text-[12px] uppercase tracking-[0.08em] text-[#111]/45">PPE on every site</h3>
-                <ul className="mt-4 divide-y divide-[#111]/10">
-                  {hsePractice.ppe.map((item) => (
-                    <li key={item} className="py-3 text-[14px] leading-[1.55] text-[#111]/70">{item}</li>
+              )}
+
+              {practiceTab === "ppe" && (
+                <ul className="divide-y divide-[#111]/10 border-y border-[#111]/10">
+                  {hsePractice.ppe.map((item, idx) => (
+                    <li key={item} className="flex items-baseline gap-5 py-4 text-[15px] leading-[1.55] text-[#111]/80">
+                      <span className="font-mono text-[12px] text-[#111]/40">{pad(idx + 1)}</span>
+                      <span>{item}</span>
+                    </li>
                   ))}
                 </ul>
-              </div>
-              <div>
-                <h3 className="font-mono text-[12px] uppercase tracking-[0.08em] text-[#111]/45">Inspections & reporting</h3>
-                <ul className="mt-4 divide-y divide-[#111]/10">
-                  {hsePractice.inspections.map((item) => (
-                    <li key={item} className="py-3 text-[14px] leading-[1.55] text-[#111]/70">{item}</li>
+              )}
+
+              {practiceTab === "inspections" && (
+                <ul className="divide-y divide-[#111]/10 border-y border-[#111]/10">
+                  {hsePractice.inspections.map((item, idx) => (
+                    <li key={item} className="flex items-baseline gap-5 py-4 text-[15px] leading-[1.55] text-[#111]/80">
+                      <span className="font-mono text-[12px] text-[#111]/40">{pad(idx + 1)}</span>
+                      <span>{item}</span>
+                    </li>
                   ))}
                 </ul>
-              </div>
+              )}
             </div>
           </div>
         </section>

@@ -96,16 +96,18 @@ const querySuffix = (values: URLSearchParams) => {
 export const pathFor = (href: string): string => {
   if (!href) return href;
   if (!href.startsWith("/?") && !href.startsWith("?")) return href;
-  const [rawPath, rawQuery = ""] = href.split("?");
+  const [beforeHash, rawHash] = href.split("#");
+  const hash = rawHash ? `#${rawHash}` : "";
+  const [rawPath, rawQuery = ""] = beforeHash.split("?");
   const input = params(rawQuery);
-  const prefix = rawPath === "" ? "" : rawPath;
+  const prefix = rawPath === "" || rawPath === "/" ? "" : rawPath.replace(/\/+$/, "");
   const detail = Object.entries(DETAIL_FLAGS).find(([flag]) => input.get(flag));
   if (detail) {
     const [flag, base] = detail;
     const slug = input.get(flag)!;
     input.delete(flag);
     input.delete("admin");
-    return `${prefix}${base}/${encodeURIComponent(slug)}${querySuffix(carryOver(input))}`;
+    return `${prefix}${base}/${encodeURIComponent(slug)}${querySuffix(carryOver(input))}${hash}`;
   }
   for (const flag of FLAGS) {
     if (!input.has(flag)) continue;
@@ -113,7 +115,7 @@ export const pathFor = (href: string): string => {
     if (!base) continue;
     input.delete(flag);
     input.delete("admin");
-    return `${prefix}${base}${querySuffix(carryOver(input))}`;
+    return `${prefix}${base}${querySuffix(carryOver(input))}${hash}`;
   }
   return href;
 };

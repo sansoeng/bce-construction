@@ -38,6 +38,7 @@ const TOP_NAV: NavLinkItem[] = [
   { label: "Coverage", href: "/coverage" },
   { label: "Resources", href: "/resources" },
   { label: "Careers", href: "/careers" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 

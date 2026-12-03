@@ -82,7 +82,7 @@ export default function Footer({ phones, tel, base = "" }: { phones: string[]; t
   const email = siteSettings.contact.email;
   // Links are editable in the admin, so a stored document may still carry an old `/?page` address.
   const href = (h: string) => {
-    const clean = pathFor(h);
+    const clean = pathFor(h).replace(/^\/{2,}/, "/");
     return clean.startsWith("/") ? clean : base ? base + (clean === "#" ? "" : clean) : clean;
   };
 
