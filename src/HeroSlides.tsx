@@ -19,15 +19,11 @@ import type { HeroSlide } from "./homepage";
 const IMAGE_HOLD_MS = 6500;
 const TRANSITION_MS = 1400;
 const KHMER = /[\u1780-\u17FF]/;
-type WordSegmenter = { segment(text: string): Iterable<{ segment: string }> };
-const SegmenterCtor = (Intl as unknown as { Segmenter?: new (l: string, o: { granularity: "word" }) => WordSegmenter }).Segmenter;
-const khmerWords: WordSegmenter | null = SegmenterCtor ? new SegmenterCtor("km", { granularity: "word" }) : null;
 
 function splitLabelUnits(label: string): string[] {
   if (!label) return [];
-  if (KHMER.test(label)) {
-    return khmerWords ? [...khmerWords.segment(label)].map((s) => s.segment) : [label];
-  }
+  // Keep Khmer labels as a single span so coeng subscripts and vowel ligatures are never split.
+  if (KHMER.test(label)) return [label];
   return [...label];
 }
 
