@@ -3,7 +3,7 @@ import ArrowButton from "./ArrowButton";
 import { offerings } from "./company";
 import { homepage } from "./homepage";
 import { siteSettings } from "./siteSettings";
-import { translate } from "./i18n";
+import { getLang, translate } from "./i18n";
 import { pathFor } from "./routes";
 
 // Footer after olympic.no's: navigation columns with grey headings (accordions on phones), a ruled row with the
@@ -63,18 +63,26 @@ export default function Footer({ phones, tel, base = "" }: { phones: string[]; t
     socialLabel,
     creditLabel,
   } = homepage.footer;
+  const isKm = getLang() === "km";
   const navColumns: [string, Link[]][] = columns.map((column) => [
     column.title,
     column.links
       // A "Get directions" link used to point at Google Maps; drop it wherever an older document still carries it.
       .filter((link) => link.href !== "MAPS")
       .map((link) => {
-        // Keep the "Our businesses" column in step with names edited under Home services.
+        // Keep column labels aligned with their route targets across EN/KM overlays and older D1 rows.
         const target = pathFor(link.href);
         const business = target.startsWith("/business/")
           ? offerings.find((item) => `/business/${item.slug}` === target)
           : undefined;
-        return [business?.name ?? link.label, link.href] as Link;
+        let label = business?.name ?? link.label;
+        if (!business && isKm) {
+          if (target === "/quality#laboratory") label = translate("Laboratory");
+          else if (target === "/fleet") label = translate("Equipment & fleet");
+          else if (target === "/coverage") label = translate("Coverage");
+          else if (target === "/quality" && link.label === translate("Laboratory")) label = translate("Quality & HSE");
+        }
+        return [label, link.href] as Link;
       }),
   ]);
   const addressLines = siteSettings.contact.address.split(",").map((line) => line.trim()).filter(Boolean);
