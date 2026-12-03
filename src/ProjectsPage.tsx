@@ -166,7 +166,7 @@ export default function ProjectsPage() {
 
       {/* Hero banner: the full-bleed photograph with the statement over it, drifting with the scroll exactly as the
           other page covers do. */}
-      <section className="pl-banner" data-px="hero" data-header-title="Projects">
+      <section className="pl-banner" data-px="hero" data-nav-dark data-header-title="Projects">
         <div className="pl-banner__frame">
           <div className="pl-banner__media">
             <img src="/Image/bce/about-hero-banner.webp" alt="" fetchPriority="high" decoding="async" />

@@ -57,7 +57,13 @@ const KM: Record<string, string> = {
   "The address may be old or mistyped. Start from the home page, or call":
     "អាសយដ្ឋានអាចចាស់ ឬវាយខុស។ សូមចាប់ផ្តើមពីទំព័រដើម ឬទូរសព្ទទៅ",
   "About": "អំពីយើង",
+  "About Us": "អំពីយើង",
   "About BCE": "អំពី BCE",
+  "Fleet": "កងគ្រឿងចក្រ",
+  "Clients & Partners": "អតិថិជន និងដៃគូ",
+  "Vision & values": "ចក្ខុវិស័យ និងគុណតម្លៃ",
+  "Company": "ក្រុមហ៊ុន",
+  "Core divisions": "ផ្នែកអាជីវកម្មស្នូល",
   "Businesses": "អាជីវកម្ម",
   "Expertise": "ជំនាញ",
   "Expertises": "ជំនាញរបស់យើង",

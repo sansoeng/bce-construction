@@ -1414,227 +1414,413 @@ html[lang="km"] .glance-num > span {
 }
 
 /* ==========================================================================
-/* ==========================================================================
-   Navigation after dalco.ch: one floating, inset glass bar. The BCE lockup
-   sits at the left, the five tabs are centred (About, Business, Projects,
-   Quality & Lab, More) and the language switch plus the quote button close the
-   right. A tab with children expands a panel under the bar — the narrow icon
-   list for About, Projects, Quality & Lab and More, a full-width card array for
-   Business — on hover, on focus or on the first click. On phones the tabs
-   collapse into a burger and the same items open as accordions in a sheet.
-   Over the first 800px of scroll the surface narrows and slides up.
+   Navigation after cognesense.com: two-row fixed header.
+   Top utility pill (Coverage, Resources, Careers, Contact, EN / ខ្មែរ) sits
+   right-aligned in #FFFFFF (over dark hero) or #F0F1F5 (light pages) and
+   collapses on scroll, handing the language switch to .cg-second-bar.
+   Bottom row places the BCE lockup left and the 6 primary links + outlined
+   GET A QUOTE CTA on the right; dropdown items reveal full-width white mega
+   panels with downward clip-path wipe.
    ========================================================================== */
 :root {
-  --ls-ease: cubic-bezier(.16, 1, .3, 1);
-  --ls-ease-soft: cubic-bezier(.22, 1, .36, 1);
+  --cg-mono: "IBM Plex Mono", "Hanuman", "Kantumruy Pro", "Noto Sans Khmer", ui-monospace, monospace;
+  --cg-sans: "Inter", "TT Commons Pro", "Hanuman", "Kantumruy Pro", "Noto Sans Khmer", -apple-system, BlinkMacSystemFont, sans-serif;
+  --cg-ease: cubic-bezier(.2, .8, .2, 1);
 }
 
-/* A phone sheet owns the screen: the page underneath must not scroll with it. */
+/* Mobile overlay owns the screen: stop underlying page scroll while open. */
 html.ls-lock,
 html.ls-lock body { overflow: hidden; }
 
-.ls-nav {
-  --ls-ink: var(--ink-editorial);
-  --ls-hairline: rgb(30 34 38 / .12);
-  --ls-compact: max(0px, (100vw - 1180px) / 2 - var(--page-gutter));
+.cg-nav {
   position: fixed;
-  z-index: 210;
+  top: 0;
   left: 0;
   right: 0;
-  top: calc(8px + 10px * (1 - var(--ls-p, 0)));
-  color: var(--ls-ink);
-  pointer-events: none;
-  transition: opacity .5s ease, transform .6s var(--ls-ease);
+  z-index: 210;
+  background: transparent;
+  color: #111;
+  transition: background-color .35s ease, box-shadow .35s ease, border-color .35s ease, opacity .5s ease, transform .45s var(--cg-ease);
 }
-.ls-nav:not(.is-in) { opacity: 0; transform: translateY(-10px); }
-
-/* One clipped surface: the bar sits on the page gutter (the same 20/24/32/48px as the pages, capped at 1680px) and
-   narrows and slides up over the first 800px of scroll. */
-.ls-nav-surface {
-  position: relative;
-  display: block;
-  width: calc(100% - 2 * var(--page-gutter) - 2 * var(--ls-compact) * var(--ls-p, 0));
-  max-width: var(--page-max);
-  height: 54px;
-  margin: 0 auto;
-  overflow: hidden;
-  /* The reference's bar glass: 60% white, a half-pixel #eee hairline, a 10px corner, 32px blur and no shadow. */
-  border: .5px solid #eee;
-  border-radius: 10px;
-  background: hsl(0 0% 100% / .6);
-  -webkit-backdrop-filter: blur(32px);
-  backdrop-filter: blur(32px);
-  pointer-events: auto;
-  transition: width .7s var(--ls-ease), background-color .4s ease, border-color .4s ease, color .3s ease;
-}
-/* A panel or the phone sheet needs a light surface underneath it, even over a dark cover; the bar takes the
-   reference's 70% white while a dropdown is open. */
-.ls-nav.is-solid .ls-nav-surface,
-.ls-nav.is-sheet-open .ls-nav-surface {
-  color: var(--ls-ink);
-  background: hsl(0 0% 100% / .7);
-  border-color: #eee;
-  -webkit-backdrop-filter: blur(32px);
-  backdrop-filter: blur(32px);
+.cg-nav:not(.is-in) { opacity: 0; transform: translateY(-10px); }
+.cg-nav.is-white { color: #fff; }
+.cg-nav.is-solid {
+  background: #fff;
+  color: #000;
+  box-shadow: 0 1px 0 rgb(0 0 0 / .08);
 }
 
-/* Lockup left · tabs centred · language and quote right. The two 1fr columns keep the tabs optically centred in the
-   page, not centred between the lockup and the buttons, which is how the reference's bar reads. */
-.ls-nav-bar {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+.cg-wrap {
+  width: 100%;
+  padding: 12px 24px;
+}
+
+/* ── Top utility bar ──────────────────────────────────────────────────────── */
+.cg-top-bar {
+  display: flex;
   align-items: center;
-  height: 54px;
-  padding: 0 10px 0 14px;
-  column-gap: 16px;
+  justify-content: flex-end;
+  gap: 32px;
+  max-height: 80px;
+  margin-bottom: 4px;
+  overflow: visible;
+  transition: max-height .35s ease, opacity .25s ease, margin-bottom .35s ease;
+}
+.cg-nav.is-scrolled .cg-top-bar {
+  max-height: 0;
+  opacity: 0;
+  margin-bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-.ls-nav-center { display: flex; justify-content: center; min-width: 0; }
-.ls-nav-links { display: flex; align-items: center; gap: 24px; }
-.ls-nav-item { position: relative; display: flex; }
-
-/* The reference's tab: plain text that turns brand orange, no underline and no caret. */
-.ls-link {
-  display: inline-block;
-  padding: 6px 0;
-  color: inherit;
-  font-size: 15px;
+.cg-top-menu {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 10px 20px;
+  border-radius: 2px;
+  background: #F0F1F5;
+  color: #000;
+  font-family: var(--cg-mono);
+  font-size: 13px;
+  font-weight: 500;
   line-height: 1;
-  white-space: nowrap;
-  transition: color .3s ease;
+  text-transform: uppercase;
+  transition: background-color .3s ease;
 }
-.ls-link:hover,
-.ls-nav-item.is-active .ls-link { color: var(--brand); }
+.cg-nav.is-white .cg-top-menu {
+  background: #fff;
+}
 
-/* The BCE lockup: the mark and wordmark artwork, which scales down with the scroll, as the reference's wordmark
-   does. The navigation takes the ink variant of the file because its bar is light; the footer uses the white one. */
-.ls-logo {
+.cg-top-link {
+  color: #000;
+  font-family: var(--cg-mono);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: opacity .2s ease;
+}
+.cg-top-link:hover { opacity: .65; }
+
+.cg-lang {
   display: inline-flex;
   align-items: center;
-  justify-self: start;
-  color: inherit;
-  transform: scale(calc(1 - .06 * var(--ls-p, 0)));
-  transform-origin: left center;
+  gap: 6px;
+  font-family: var(--cg-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .04em;
+  white-space: nowrap;
 }
-.ls-logo-img { display: block; width: auto; height: 40px; max-width: none; }
-
-.ls-nav-right { display: flex; align-items: center; justify-content: flex-end; gap: 14px; min-width: 0; }
-.ls-nav-sep { width: 1px; height: 16px; background: currentColor; opacity: .18; }
-
-.ls-lang { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 13px; letter-spacing: .06em; }
-.ls-lang-btn { padding: 2px 0; border: 0; background: none; color: inherit; opacity: .45; transition: opacity .25s ease; }
-.ls-lang-btn.is-current,
-.ls-lang-btn:hover { opacity: .95; }
-.ls-lang-divider { opacity: .3; }
-
-/* The quote button keeps the site's BaseButton but a size that fits the 54px bar. */
-.ls-nav .ls-quote { flex: none; height: 38px; padding: 0 18px; font-size: 14px; }
-
-/* Burger: two hairlines that fold into a cross while the sheet is open. */
-.ls-burger {
-  position: relative;
-  display: none;
-  width: 38px;
-  height: 38px;
-  flex: none;
-  padding: 0;
-  border: 1px solid transparent;
-  border-radius: var(--radius);
+.cg-lang-btn {
+  padding: 2px 0;
+  border: 0;
   background: none;
   color: inherit;
+  opacity: .42;
+  transition: opacity .2s ease;
 }
-.ls-burger span {
-  position: absolute;
-  left: 9px;
-  right: 9px;
-  height: 1.5px;
-  background: currentColor;
-  transition: transform .4s var(--ls-ease);
-}
-.ls-burger span:first-child { top: 15px; }
-.ls-burger span:last-child { bottom: 14px; }
-.ls-nav.is-sheet-open .ls-burger span:first-child { transform: translateY(4px) rotate(45deg); }
-.ls-nav.is-sheet-open .ls-burger span:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+.cg-lang-btn.is-current,
+.cg-lang-btn:hover { opacity: 1; }
+.cg-lang-sep { opacity: .28; }
 
-/* --------------------------------------------------------------------------
-   Panels: outside the clipped surface so corners and shadows survive; the
-   layer spans the page gutter and the panels align inside it.
-   -------------------------------------------------------------------------- */
-.ls-panels {
+/* ── Bottom primary row ───────────────────────────────────────────────────── */
+.cg-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 46px;
+}
+
+.cg-logo {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+.cg-logo:hover { opacity: 1; }
+.cg-logo-img {
+  display: block;
+  width: auto;
+  height: 40px;
+  max-width: none;
+}
+
+.cg-nav-main {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 8px 0;
+  min-width: 0;
+}
+
+.cg-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.cg-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+/* Invisible hover bridge below mega triggers so pointer never drops between link and panel. */
+.cg-nav-item.has-mega::after {
+  content: "";
   position: absolute;
+  left: -8px;
+  right: -8px;
   top: 100%;
+  height: 36px;
+}
+
+.cg-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  color: #000;
+  font-family: var(--cg-mono);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: opacity .2s ease, color .2s ease;
+}
+.cg-nav.is-white .cg-link { color: #fff; }
+.cg-link:hover { opacity: .72; }
+
+.cg-plus {
+  display: inline-block;
+  width: 9px;
+  text-align: center;
+  opacity: .4;
+  transition: opacity .2s ease;
+}
+.cg-nav-item.has-mega:hover .cg-plus,
+.cg-nav-item.has-mega.is-active .cg-plus { opacity: .75; }
+
+/* CTA button: Cognesense rectangular 2px-radius outlined button with 5x5 square dot & return arrow. */
+.cg-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex: none;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 2px;
+  border: 1px solid rgb(0 0 0 / .35);
+  background: rgb(0 0 0 / .04);
+  color: #000;
+  font-family: var(--cg-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.cg-cta:hover {
+  opacity: 1;
+  background: rgb(0 0 0 / .08);
+}
+.cg-nav.is-white .cg-cta {
+  border-color: #fff;
+  background: rgb(255 255 255 / 0);
+  color: #fff;
+}
+.cg-nav.is-white .cg-cta:hover {
+  background: rgb(255 255 255 / .15);
+  color: #fff;
+}
+.cg-cta-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.cg-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  flex: none;
+  background: currentColor;
+}
+.cg-cta-arrow {
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* Scrolled compact language pill sitting beside CTA once .cg-top-bar collapses. */
+.cg-second-bar {
+  display: none;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 2px;
+  background: #F0F1F5;
+  color: #000;
+}
+.cg-nav.is-scrolled .cg-second-bar { display: inline-flex; }
+
+/* Mobile/tablet MENU trigger (<1024px): 7x7 dot + uppercase mono label. */
+.cg-mobile-toggle {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  color: #000;
+  font-family: var(--cg-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.cg-nav.is-white .cg-mobile-toggle { color: #fff; }
+.cg-mobile-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ── Full-width mega-menu layer ───────────────────────────────────────────── */
+.cg-mega-layer {
+  position: fixed;
+  top: var(--cg-panel-top, 112px);
   left: 0;
   right: 0;
-  padding-top: 10px;
+  z-index: 205;
   pointer-events: none;
 }
-.ls-panels-inner {
-  position: relative;
-  width: calc(100% - 2 * var(--page-gutter) - 2 * var(--ls-compact) * var(--ls-p, 0));
-  max-width: var(--page-max);
-  margin: 0 auto;
-}
-
-/* The reference's dropdown: 78% white glass, 32px blur, a half-pixel #eee hairline, a 10px corner and no shadow.
-   It fades in while dropping 10px, over 350ms, and closes the same way. */
-.ls-panel {
+.cg-mega-panel {
   position: absolute;
   top: 0;
-  visibility: hidden;
+  left: 0;
+  right: 0;
+  width: 100vw;
+  background: rgb(255 255 255 / .97);
+  border-top: 1px solid rgb(0 0 0 / .08);
+  border-bottom: 1px solid rgb(0 0 0 / .1);
+  box-shadow: 0 22px 60px rgb(0 0 0 / .2);
+  clip-path: inset(0 0 100% 0);
   opacity: 0;
-  color: var(--ls-ink);
-  background: hsl(0 0% 100% / .78);
-  -webkit-backdrop-filter: blur(32px);
-  backdrop-filter: blur(32px);
-  border: .5px solid #eee;
-  border-radius: 10px;
-  box-shadow: none;
+  visibility: hidden;
   pointer-events: none;
-  transform: translateY(-10px);
-  transition: opacity .5s ease, transform .7s cubic-bezier(.4, 0, .2, 1), visibility .7s ease;
+  transition: clip-path .45s var(--cg-ease), opacity .3s ease, visibility 0s linear .45s;
 }
-.ls-panel.is-open { z-index: 2; visibility: visible; opacity: 1; pointer-events: auto; }
-.ls-panel--default {
-  --pw: min(380px, calc(100vw - 2 * var(--page-gutter)));
-  width: var(--pw);
-  left: clamp(calc(var(--pw) / 2), var(--ls-panel-x, 50%), calc(100% - var(--pw) / 2));
-  transform: translateX(-50%) translateY(-10px);
+.cg-mega-panel.is-open {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: clip-path .45s var(--cg-ease), opacity .25s ease, visibility 0s;
 }
-.ls-panel--default.is-open { transform: translateX(-50%) translateY(0); }
-.ls-panel--mega,
-.ls-panel--columns { left: 0; right: 0; }
-.ls-panel--mega.is-open,
-.ls-panel--columns.is-open { transform: translateY(0); }
 
-/* Narrow list (About, Projects, More): 40/32/32 padding, 20px titles, 24px apart. */
-.ls-drop { padding: 40px 32px 32px; }
-.ls-drop-list { display: flex; flex-direction: column; gap: 24px; margin: 0; padding: 0; list-style: none; }
-.ls-drop-link {
+.cg-mega-wrap {
+  display: grid;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.cg-mega-wrap--cols { grid-template-columns: 280px 1fr 1fr; }
+.cg-mega-wrap--media { grid-template-columns: 280px 1fr 360px; }
+
+.cg-mega-left {
+  padding: 26px 28px 30px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+.cg-mega-col {
+  padding: 26px 28px 30px;
+  border-left: 1px solid #d9d9d9;
+}
+.cg-mega-col--media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cg-mega-kicker {
   display: block;
-  color: #191919;
-  font-size: 20px;
+  margin-bottom: 14px;
+  color: #717171;
+  font-family: var(--cg-mono);
+  font-size: 11px;
   font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -.4px;
-  transition: color .3s ease;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
 }
-.ls-drop-link:hover { color: var(--brand); }
+.cg-mega-kicker--link:hover { color: #000; opacity: 1; }
 
-/* Media panel (Business): a 309×279 photo on the left that cross-fades to the hovered title, and the titles in two
-   columns of three, as the reference's product menu. */
-.ls-mega { display: flex; gap: 50px; padding: 50px; }
-.ls-mega-media {
+.cg-mega-overview {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 2px;
+  background: #F0F1F5;
+  color: #000;
+  font-family: var(--cg-mono);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: uppercase;
+  transition: background-color .2s ease;
+}
+.cg-mega-overview:hover {
+  opacity: 1;
+  background: #e4e6ec;
+}
+
+.cg-mega-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cg-mega-link {
+  display: inline-block;
+  padding: 8px 0;
+  color: #161616;
+  font-family: var(--cg-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: -.02em;
+  transition: color .2s ease;
+}
+.cg-mega-link:hover {
+  opacity: 1;
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cg-mega-media {
   position: relative;
   width: 309px;
-  height: 279px;
-  flex: none;
+  height: 230px;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 2px;
   background: var(--paper-media);
 }
-.ls-mega-media img {
+.cg-mega-media img {
   position: absolute;
   inset: 0;
   display: block;
@@ -1642,145 +1828,182 @@ html.ls-lock body { overflow: hidden; }
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transition: opacity .45s ease;
+  transition: opacity .35s ease;
 }
-.ls-mega-media img.is-active { opacity: 1; }
-.ls-mega-list {
-  display: grid;
-  grid-auto-flow: column;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(3, auto);
-  align-content: start;
-  gap: 24px 167px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.ls-mega-link {
-  display: block;
-  color: #191919;
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -.4px;
-  transition: color .3s ease;
-}
-.ls-mega-link:hover { color: var(--brand); }
+.cg-mega-media img.is-active { opacity: 1; }
 
-/* Group panel (Quality & Lab): one column per titled link list, as the reference's services menu. It auto-fits so the
-   panel still balances when a group is added or removed. */
-.ls-columns {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-  gap: 50px;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 50px;
-}
-.ls-col-title {
-  display: block;
-  padding-bottom: 16px;
-  border-bottom: 1px solid rgb(25 25 25 / .2);
-  color: #191919;
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -.4px;
-  transition: color .3s ease;
-}
-.ls-col-title:hover { color: var(--brand); }
-.ls-col-list { display: flex; flex-direction: column; gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; }
-.ls-col-link { color: #191919; font-size: 15px; line-height: 1.4; transition: color .3s ease; }
-.ls-col-link:hover { color: var(--brand); }
-
-/* --------------------------------------------------------------------------
-   Phone sheet: the same tabs, accordion style, behind the burger.
-   -------------------------------------------------------------------------- */
-.ls-sheet {
+/* ── Mobile & Tablet (<1024px) overlay ────────────────────────────────────── */
+.cg-mobile-overlay {
   position: fixed;
   inset: 0;
-  z-index: -1;
-  display: flex;
-  flex-direction: column;
-  padding: calc(54px + 30px) var(--page-gutter) 32px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  background: rgb(248 248 249 / .97);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-  color: var(--ls-ink);
+  z-index: 220;
+  background: rgb(0 0 0 / .18);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(-6px);
-  transition: opacity .45s ease, transform .6s cubic-bezier(.4, 0, .2, 1), visibility .6s ease;
+  transition: opacity .3s ease, visibility 0s linear .3s;
 }
-.ls-sheet.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
-.ls-sheet-inner { width: 100%; max-width: 720px; margin: 0 auto; }
-.ls-sheet-item { border-bottom: 1px solid var(--line); }
-.ls-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.ls-sheet-link { flex: 1; padding: 16px 0; font-size: 22px; font-weight: 500; line-height: 1.25; color: inherit; }
-.ls-sheet-toggle {
+.cg-mobile-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity .3s ease, visibility 0s;
+}
+
+.cg-mobile-box {
+  position: absolute;
+  inset: 12px;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 4px;
+  background: #F0F1F5;
+  color: #000;
+}
+.cg-mobile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgb(0 0 0 / .1);
+}
+.cg-mobile-close {
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  color: #000;
+  font-family: var(--cg-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cg-mobile-body {
+  flex: 1;
+  padding: 16px 0 24px;
+}
+.cg-mobile-primary {
+  display: flex;
+  flex-direction: column;
+}
+.cg-mobile-item {
+  border-bottom: 1px solid rgb(0 0 0 / .1);
+}
+.cg-mobile-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cg-mobile-link {
+  flex: 1;
+  padding: 14px 0;
+  color: #000;
+  font-family: var(--cg-mono);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.cg-mobile-acc {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  flex: none;
-  padding: 0;
-  border: 1px solid var(--ls-hairline);
-  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  border: 0;
   background: none;
-  color: inherit;
+  color: #000;
+  font-family: var(--cg-mono);
+  font-size: 18px;
+  line-height: 1;
+  opacity: .55;
 }
-.ls-sheet-toggle svg { width: 16px; height: 16px; transition: transform .35s var(--ls-ease); }
-.ls-sheet-item.is-open .ls-sheet-toggle { border-color: var(--brand); color: var(--brand); }
-.ls-sheet-item.is-open .ls-sheet-toggle svg { transform: rotate(45deg); }
-.ls-sheet-sub { display: flex; flex-direction: column; gap: 2px; padding: 0 0 14px; }
-.ls-sheet-sub[hidden] { display: none; }
-.ls-sheet-group { display: flex; flex-direction: column; }
-.ls-sheet-group + .ls-sheet-group { margin-top: 10px; }
-.ls-sheet-group-title {
-  padding: 6px 0 2px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--ink-caption);
+.cg-mobile-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 0 14px 12px;
 }
-.ls-sheet-sublink { padding: 9px 0; font-size: 15px; color: var(--ink-meta); transition: color .25s ease; }
-.ls-sheet-sublink:hover { color: var(--brand); }
-.ls-sheet-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 26px; }
-.ls-sheet-quote { flex: none; }
+.cg-mobile-sublink {
+  padding: 7px 0;
+  color: rgb(0 0 0 / .72);
+  font-family: var(--cg-sans);
+  font-size: 15px;
+  line-height: 1.35;
+}
+.cg-mobile-sublink:hover { color: #000; opacity: 1; }
 
+.cg-mobile-utility {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 22px;
+}
+.cg-mobile-util-link {
+  color: rgb(0 0 0 / .72);
+  font-family: var(--cg-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.cg-mobile-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid rgb(0 0 0 / .1);
+}
+.cg-cta--mobile {
+  height: 36px;
+  padding: 0 16px;
+}
+
+/* ── Breakpoints ──────────────────────────────────────────────────────────── */
+@media (max-width: 1499px) {
+  .cg-nav-links { gap: 22px; }
+}
 @media (max-width: 1279px) {
-  .ls-nav-links { gap: 18px; }
-  .ls-link { font-size: 14px; }
-  .ls-mega { gap: 32px; padding: 40px; }
-  .ls-mega-media { width: 240px; height: 217px; }
-  .ls-mega-list { gap: 24px 60px; }
-  .ls-columns { gap: 32px; padding: 40px; }
+  .cg-top-menu { gap: 20px; padding: 9px 16px; }
+  .cg-nav-main { gap: 16px; }
+  .cg-nav-links { gap: 16px; }
+  .cg-link, .cg-top-link { font-size: 12px; }
+  .cg-cta { gap: 14px; padding: 0 12px; }
+  .cg-mega-wrap--cols { grid-template-columns: 230px 1fr 1fr; }
+  .cg-mega-wrap--media { grid-template-columns: 230px 1fr 300px; }
+  .cg-mega-media { width: 250px; height: 190px; }
 }
-@media (max-width: 1099px) {
-  .ls-nav-links { gap: 14px; }
-  .ls-nav .ls-quote { padding: 0 14px; font-size: 13px; }
+@media (max-width: 1023px) {
+  .cg-nav-links,
+  .cg-nav-main > .cg-cta,
+  .cg-second-bar { display: none !important; }
+  .cg-mobile-toggle { display: inline-flex; }
+  .cg-top-bar { justify-content: center; margin-bottom: 10px; }
+  .cg-top-menu {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 8px;
+    column-gap: 16px;
+    padding: 9px 14px;
+  }
+  .cg-logo-img { height: 34px; }
 }
-/* Below the tab breakpoint: lockup, language, quote and burger on one line; the sheet carries the tabs. */
-@media (max-width: 999px) {
-  .ls-nav-center { display: none; }
-  .ls-nav-bar { grid-template-columns: minmax(0, 1fr) auto; padding: 0 8px 0 12px; }
-  .ls-burger { display: inline-flex; }
-}
-@media (max-width: 639px) {
-  .ls-nav-right { gap: 8px; }
-  .ls-nav .ls-quote, .ls-nav-sep { display: none; }
-  .ls-lang { font-size: 12px; }
-  .ls-logo-img { height: 32px; }
-  .ls-sheet { padding-top: calc(54px + 22px); }
-  .ls-sheet-link { font-size: 19px; padding: 14px 0; }
+@media (max-width: 767px) {
+  .cg-wrap { padding: 12px 12px; }
+  .cg-logo-img { height: 32px; }
+  .cg-mobile-box { inset: 0; border-radius: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ls-nav, .ls-nav-surface, .ls-panel, .ls-sheet, .ls-mega-media img, .ls-burger span { transition: none !important; }
+  .cg-nav, .cg-top-bar, .cg-mega-panel, .cg-mobile-overlay, .cg-mega-media img { transition: none !important; }
 }
 
 /* ==========================================================================
@@ -3824,9 +4047,10 @@ html[lang="km"] .fg-btn :is(.fg-btn-label, .fg-btn-line) {
   height: 1.75em !important;
   line-height: 1.75em !important;
 }
-/* The bar's tabs and the sheet's links take a roomier line box too: Khmer stacks above and below the baseline. */
-html[lang="km"] .ls-link {
+/* The bar's tabs and links take a roomier line box too: Khmer stacks above and below the baseline. */
+html[lang="km"] :is(.cg-link, .cg-top-link, .cg-cta, .cg-mobile-link) {
   line-height: 1.5;
+  letter-spacing: 0;
 }
 html[lang="km"] .qc-btn-label {
   height: 22px;
@@ -4096,12 +4320,19 @@ html[lang="km"] .ab-msg-text { line-height: 1.45; letter-spacing: 0; }
   position: relative;
   display: block;
   grid-column: 8 / 13;
+  justify-self: end;
+  align-self: start;
+  width: 100%;
+  aspect-ratio: 576 / 780;
   overflow: hidden;
   border-radius: var(--radius) !important;
   -webkit-corner-smoothing: 60% !important;
   corner-smoothing: 60% !important;
 }
-@media (min-width: 1280px) { .abv.is-live .abv-values-content { grid-column: 9 / 13; } }
+@media (min-width: 1280px) {
+  .abv.is-live .abv-values-content { grid-column: 9 / 13; }
+  .abv.is-live .abv-vision-images { width: 576px; height: 780px; aspect-ratio: auto; }
+}
 .abv-group, .abv-overlay, .abv-image, .abv-mask { position: absolute; inset: 0; }
 .abv-group { will-change: transform; }
 .abv-overlay { background: var(--ink-pure); opacity: 0; }
@@ -4470,25 +4701,34 @@ html[lang="km"] .ol-hero-title, html[lang="km"] .ol-tm-title, html[lang="km"] .o
 .abv--dark .abv-card-services-head { color: var(--brand); }
 .abv--dark .abv-card-services li { color: rgb(255 255 255 / .82); }
 @media (prefers-reduced-motion: reduce) { .abv-intro, .abv-intro.is-active { transition: none; } }
-/* 01 and 02 photos at the HSE sequence's image size on desktop: five columns wide and the screen's height less the
-   header band (6.25rem above, 1.25rem below), as .abv-vision-images. */
+/* 01 and 02 photos at the HSE sequence's image size on desktop: 576px x 780px from 1280px up (keeping the same
+   576:780 ratio on 1024-1279px so the sticky photo stays clear of the text column), as .abv-vision-images. */
 @media (min-width: 1024px) {
   .qx-lab-photo, .qx-split--media .qx-photo {
-    height: calc(100vh - 7.5rem);
-    aspect-ratio: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 576 / 780;
     border-radius: var(--radius) !important;
     -webkit-corner-smoothing: 60% !important;
     corner-smoothing: 60% !important;
     overflow: hidden;
   }
-  .qx-lab-photo { top: 6.25rem; }
-  .qx-split--media .qx-photo { position: sticky; top: 6.25rem; grid-column: 1 / span 5; }
+  .qx-lab-photo { top: 6.25rem; justify-self: end; }
+  .qx-split--media .qx-photo { position: sticky; top: 6.25rem; grid-column: 1 / span 5; justify-self: start; }
   /* Title and copy aligned as the HSE sequence's text column: a block the photo's height with the same inset,
      the title at its top and the copy pinned to its foot; the lists follow below. */
   .qx-lead { display: flex; flex-direction: column; min-height: calc(100vh - 7.5rem); padding-block: clamp(3rem, 6.7vw, 6rem); }
   .qx-lead .qx-copy { margin-top: auto; padding-top: 2.5rem; }
   .qx-split--media .qx-body { grid-column: 8 / -1; }
   .qx-lead + .qx-list-label { margin-top: 0; }
+}
+@media (min-width: 1280px) {
+  .qx-lab-photo, .qx-split--media .qx-photo {
+    width: 576px;
+    height: 780px;
+    aspect-ratio: auto;
+  }
+  .qx-lead { min-height: 780px; }
 }
 @media (max-width: 1023px) {
   .qx-head { grid-column: 1 / span 6; }
