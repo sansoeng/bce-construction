@@ -4066,9 +4066,9 @@ html[lang="km"] .ab-msg-text { line-height: 1.45; letter-spacing: 0; }
 .abv.is-live .abv-values-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.25rem; }
 .abv.is-live .abv-values-head { grid-column: 1 / 6; align-self: start; }
 .abv.is-live .abv-values-content { grid-column: 8 / 13; align-self: end; max-width: none; }
-.abv.is-live .abv-vision { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.25rem; padding: 6.25rem var(--page-gutter) 1.25rem; pointer-events: none; }
-.abv.is-live .abv-vision-left { grid-column: 1 / 6; display: flex; flex-direction: column; justify-content: flex-start; padding-block: clamp(3rem, 6.7vw, 6rem); }
-.abv.is-live .abv-cards { position: relative; display: block; flex: 1; margin-top: 24px; }
+.abv.is-live .abv-vision { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.25rem; padding: 5.5rem var(--page-gutter) 1.5rem; pointer-events: none; }
+.abv.is-live .abv-vision-left { grid-column: 1 / 6; min-height: 0; display: flex; flex-direction: column; justify-content: flex-start; padding-block: clamp(1.25rem, 3vw, 3rem); }
+.abv.is-live .abv-cards { position: relative; display: block; flex: 1; min-height: 0; margin-top: 24px; }
 /* As the Our Businesses panels: label and title at the top of the column, the text pinned to its foot. */
 .abv.is-live .abv-card { position: absolute; inset: 0; display: flex; flex-direction: column; }
 .abv.is-live .abv-card-text { margin-top: auto; }
@@ -4080,6 +4080,7 @@ html[lang="km"] .ab-msg-text { line-height: 1.45; letter-spacing: 0; }
   justify-self: end;
   align-self: start;
   width: 100%;
+  max-height: calc(100vh - 7rem);
   aspect-ratio: 576 / 780;
   overflow: hidden;
   border-radius: var(--radius) !important;
@@ -4088,7 +4089,12 @@ html[lang="km"] .ab-msg-text { line-height: 1.45; letter-spacing: 0; }
 }
 @media (min-width: 1280px) {
   .abv.is-live .abv-values-content { grid-column: 9 / 13; }
-  .abv.is-live .abv-vision-images { width: 576px; height: 780px; aspect-ratio: auto; }
+  .abv.is-live .abv-vision-images {
+    width: auto;
+    max-width: 100%;
+    height: min(780px, calc(100vh - 7rem));
+    aspect-ratio: 576 / 780;
+  }
 }
 .abv-group, .abv-overlay, .abv-image, .abv-mask { position: absolute; inset: 0; }
 .abv-group { will-change: transform; }

@@ -88,7 +88,6 @@ export default function StickyValues({
       const measure = () => {
         vh = innerHeight
         root.style.height = `${vh * (1 + CARD * items.length)}px`
-        cardsWrap.style.height = `${Math.max(...cards.map((c) => c.offsetHeight))}px`
       }
 
       let smooth = NaN,
@@ -254,6 +253,7 @@ export default function StickyValues({
           <div className="abv-vision-images" aria-hidden>
             <div className="abv-base">
               <img
+                data-no-parallax
                 src={items[0].image}
                 alt=""
                 loading="lazy"
@@ -265,7 +265,7 @@ export default function StickyValues({
                 <div className="abv-overlay" />
                 <div className="abv-image">
                   <div className="abv-mask">
-                    <img src={v.image} alt="" loading="lazy" decoding="async" />
+                    <img data-no-parallax src={v.image} alt="" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>

@@ -132,7 +132,6 @@ export default function AboutValues() {
         vh = innerHeight
         root.style.height = `${vh * (2 + TRIGGER + CARD * values.length)}px`
         marker.style.top = `${vh * (1 + TRIGGER)}px`
-        cardsWrap.style.height = `${Math.max(...cards.map((c) => c.offsetHeight))}px`
         const s = sticky.getBoundingClientRect(),
           w = imageWrap.getBoundingClientRect()
         clip = {
@@ -381,6 +380,7 @@ export default function AboutValues() {
                 <div className="abv-image">
                   <div className="abv-mask">
                     <img
+                      data-no-parallax
                       className="no-radius"
                       src={photo(v.id, 1600)}
                       alt=""
