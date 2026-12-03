@@ -5482,14 +5482,14 @@ a.post-tile:focus-visible .post-tile__image { transform: scale(1.06); }
 .fg-btn.is-outline,
 .fg-btn.is-alpha {
   --btn-bg: transparent;
+  --btn-border: rgb(17 17 17 / .3);
   --btn-fg: var(--ink-editorial);
-  border: 1px solid rgb(17 17 17 / .3);
 }
 
 .fg-btn.is-outline-white {
   --btn-bg: transparent;
+  --btn-border: rgb(255 255 255 / .45);
   --btn-fg: var(--paper);
-  border: 1px solid rgb(255 255 255 / .45);
 }
 
 .fg-btn.is-black::before,
@@ -5521,6 +5521,7 @@ a.post-tile:focus-visible .post-tile__image { transform: scale(1.06); }
 .fg-btn.is-alpha::before,
 .fg-btn.is-outline-white::before {
   background: var(--btn-bg);
+  border: 1px solid var(--btn-border, transparent);
   transform: scale(1);
   transition: transform 0.3s cubic-bezier(0, 0.25, 0, 1) calc(0.3s / 1.8);
 }
@@ -5692,14 +5693,10 @@ html[lang="km"] .fg-btn.is-outline-white {
    hairline rule, no fill, white label; hover floods it white. */
 .fg-btn.is-tile.is-outline-white {
   --btn-bg: transparent;
+  --btn-border: rgb(255 255 255 / .45);
   --btn-fg: var(--paper);
   --btn-bg-hover: #000;
   --btn-fg-hover: #fff;
-  border: 1px solid rgb(255 255 255 / .45);
-}
-/* Keep the hairline while the white flood rises, instead of the shared hover's transparent border. */
-@media (hover: hover) {
-  .fg-btn.is-tile.is-outline-white:hover { border-color: #000 !important; }
 }
 
 /* Coverage page (/?coverage): the homepage map's information as a detail page — the figures on the ink ground, an
