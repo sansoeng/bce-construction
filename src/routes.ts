@@ -70,16 +70,18 @@ const carryOver = (input: URLSearchParams) => {
 };
 
 /** The clean path for a legacy query string, or null when the query has no page flag. */
-export const legacyPath = (search: string): string | null => {
+export const legacyPath = (search: string, hash = ""): string | null => {
   const input = params(search);
   for (const [flag, base] of Object.entries(DETAIL_FLAGS)) {
     const slug = input.get(flag);
-    if (slug) return `${base}/${encodeURIComponent(slug)}${querySuffix(carryOver(input))}`;
+    if (slug) return `${base}/${encodeURIComponent(slug)}${querySuffix(carryOver(input))}${hash}`;
   }
   for (const flag of FLAGS) {
     if (!input.has(flag)) continue;
     const base = FLAG_PATHS[flag];
-    if (base) return `${base}${querySuffix(carryOver(input))}`;
+    if (!base) continue;
+    if (base === ROUTES.quality && hash === "#equipment-fleet") return `${ROUTES.fleet}${querySuffix(carryOver(input))}`;
+    return `${base}${querySuffix(carryOver(input))}${hash}`;
   }
   return null;
 };
@@ -95,6 +97,13 @@ const querySuffix = (values: URLSearchParams) => {
  */
 export const pathFor = (href: string): string => {
   if (!href) return href;
+  if (href === "/quality#equipment-fleet" || href === "/capabilities#equipment-fleet") return ROUTES.fleet;
+  if (href.startsWith("/quality?") && href.endsWith("#equipment-fleet")) {
+    return `${ROUTES.fleet}${href.slice("/quality".length, -"#equipment-fleet".length)}`;
+  }
+  if (href.startsWith("/capabilities?") && href.endsWith("#equipment-fleet")) {
+    return `${ROUTES.fleet}${href.slice("/capabilities".length, -"#equipment-fleet".length)}`;
+  }
   if (!href.startsWith("/?") && !href.startsWith("?")) return href;
   const [beforeHash, rawHash] = href.split("#");
   const hash = rawHash ? `#${rawHash}` : "";
@@ -115,6 +124,7 @@ export const pathFor = (href: string): string => {
     if (!base) continue;
     input.delete(flag);
     input.delete("admin");
+    if (base === ROUTES.quality && hash === "#equipment-fleet") return `${prefix}${ROUTES.fleet}${querySuffix(carryOver(input))}`;
     return `${prefix}${base}${querySuffix(carryOver(input))}${hash}`;
   }
   return href;

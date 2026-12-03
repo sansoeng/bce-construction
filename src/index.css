@@ -2833,7 +2833,7 @@ html[lang="km"] .wb-mask { white-space: nowrap; word-break: keep-all; }
 .ft-text { color: rgb(255 255 255 / .8); }
 .ft-dim { color: rgb(255 255 255 / .45); }
 
-.ft-nav { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); padding-block: 53px 82px; }
+.ft-nav { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); padding-block: 48px 56px; }
 .ft-col { grid-column: span 2; }
 .ft-col:nth-child(4) { grid-column: 9 / 11; }
 .ft-links { display: flex; flex-direction: column; gap: 10px; }
@@ -2842,7 +2842,7 @@ html[lang="km"] .wb-mask { white-space: nowrap; word-break: keep-all; }
   .ft-links:has(a:hover) a:not(:hover) { color: rgb(255 255 255 / .45); }
 }
 
-.ft-container { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "enquiry . office"; column-gap: var(--g); padding-block: 82px; border-top: 1px solid rgb(255 255 255 / .1); }
+.ft-container { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "enquiry . office"; column-gap: var(--g); padding-block: 52px; border-top: 1px solid rgb(255 255 255 / .1); }
 .ft-enquiry { grid-area: enquiry; display: flex; flex-direction: column; }
 .ft-enquiry .ft-text { max-width: 22rem; }
 .ft-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 40px; }
@@ -2865,7 +2865,7 @@ html[lang="km"] .wb-mask { white-space: nowrap; word-break: keep-all; }
 
 /* The legal bar, after olympic.no's footer bottom: the BCE lockup at the left, then the cookie and privacy links,
    the design credit and the copyright, all in their small mono uppercase. */
-.ft-bar { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); align-items: center; padding-block: 64px 50px; border-top: 1px solid rgb(255 255 255 / .1); color: rgb(255 255 255 / .45); font-family: var(--font-mono); font-size: .75rem; font-weight: 500; line-height: 1.5833; letter-spacing: .02em; text-transform: uppercase; }
+.ft-bar { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); align-items: center; padding-block: 40px 36px; border-top: 1px solid rgb(255 255 255 / .1); color: rgb(255 255 255 / .45); font-family: var(--font-mono); font-size: .75rem; font-weight: 500; line-height: 1.5833; letter-spacing: .02em; text-transform: uppercase; }
 .ft-bar a { transition: color .4s ease; }
 .ft-bar a:hover, .ft-bar a:focus-visible { color: var(--paper); }
 .ft-bar-logo { grid-column: 1 / span 2; display: flex; align-items: center; }

@@ -43,9 +43,17 @@ const AdminApp = lazy(() => import('./admin/AdminApp'))
 
 /** Rewrite an old `/projects`-style address to its clean path before anything renders or a crawler reads it. */
 function normaliseAddress() {
+  if (
+    location.hash === '#equipment-fleet' &&
+    (location.pathname.replace(/\/+$/, '') === '/quality' ||
+      location.pathname.replace(/\/+$/, '') === '/capabilities')
+  ) {
+    history.replaceState(null, '', '/fleet' + location.search)
+    return
+  }
   if (!isLegacyAddress(location.search)) return
-  const next = legacyPath(location.search)
-  if (next) history.replaceState(null, '', next + location.hash)
+  const next = legacyPath(location.search, location.hash)
+  if (next) history.replaceState(null, '', next)
 }
 
 function Page() {
