@@ -18,6 +18,18 @@ import type { HeroSlide } from "./homepage";
 
 const IMAGE_HOLD_MS = 6500;
 const TRANSITION_MS = 1400;
+const KHMER = /[\u1780-\u17FF]/;
+type WordSegmenter = { segment(text: string): Iterable<{ segment: string }> };
+const SegmenterCtor = (Intl as unknown as { Segmenter?: new (l: string, o: { granularity: "word" }) => WordSegmenter }).Segmenter;
+const khmerWords: WordSegmenter | null = SegmenterCtor ? new SegmenterCtor("km", { granularity: "word" }) : null;
+
+function splitLabelUnits(label: string): string[] {
+  if (!label) return [];
+  if (KHMER.test(label)) {
+    return khmerWords ? [...khmerWords.segment(label)].map((s) => s.segment) : [label];
+  }
+  return [...label];
+}
 
 export function HeroBanner({ slides, aside }: { slides: HeroSlide[]; aside?: ReactNode }) {
   const [active, setActive] = useState(0);
@@ -193,9 +205,9 @@ export function HeroBanner({ slides, aside }: { slides: HeroSlide[]; aside?: Rea
             <div className={`hb-copy${live ? " is-live" : ""}`} key={`${slide.label}-${index}`} aria-hidden={!live}>
               <div className="hb-copy-inner" key={live ? `${index}-${cycle}` : `${index}-idle`}>
                 <span className="hb-label" aria-hidden="true">
-                  {[...(slide.label ?? "")].map((char, charIndex) => (
+                  {splitLabelUnits(slide.label ?? "").map((unit, charIndex) => (
                     <span className="hb-char" style={{ "--i": charIndex } as React.CSSProperties} key={charIndex}>
-                      {char === " " ? "\u00a0" : char}
+                      {unit === " " ? "\u00a0" : unit}
                     </span>
                   ))}
                 </span>

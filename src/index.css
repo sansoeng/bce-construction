@@ -3845,6 +3845,9 @@ html[lang="km"] .qx-label {
 html[lang="km"] .vt-mask {
   padding-bottom: .15em;
 }
+html[lang="km"] :is(.hb-label, .hb-title) {
+  letter-spacing: 0;
+}
 
 /* Language switch (src/SiteHeader.tsx). */
 .fx-lang { display: flex; align-items: center; gap: .4rem; margin-right: 1.5rem; font-family: var(--font-ui-mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; }
