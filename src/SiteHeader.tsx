@@ -227,7 +227,7 @@ export default function SiteHeader({ base = "" }: SiteHeaderProps) {
               <ArrowButton
                 href={linkHref("/quote")}
                 label="Get a quote"
-                theme={isWhite ? "white" : "black"}
+                theme={isWhite ? "outline-white" : "outline"}
                 className="cg-quote"
               />
 

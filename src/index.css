@@ -4249,7 +4249,6 @@ html[lang="km"] .ol-hero-title, html[lang="km"] .ol-tm-title, html[lang="km"] .o
 
 /* Buttons: the homepage's ArrowButton; the slider arrows are black squares in the same style. */
 .ol-arrow-btn { align-self: flex-start; }
-.ol-dk .fg-btn.is-white:hover { background: rgb(255 255 255 / .3); }
 .ol-nav-btn { display: grid; place-items: center; width: 44px; height: 40px; border-radius: var(--radius) !important; background: var(--ink-pure); color: var(--paper); transition: background-color .4s ease; }
 .ol-nav-btn:hover { background: var(--ink-hover); }
 .ol-nav-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -4883,14 +4882,7 @@ html[lang="km"] .qf-label { font-family: var(--font-sans); font-size: 11px; lett
 .ab-tile-label { font-family: var(--font-mono); font-size: 14px; font-weight: 500; line-height: 1.4; letter-spacing: .02em; text-transform: uppercase; color: var(--brand); }
 .ab-tile-title { max-width: 26rem; margin-top: 24px; font-size: clamp(2.1rem, 3.4vw, 44px); font-weight: 500; line-height: 1.04; letter-spacing: -.025em; text-shadow: 0 2px 28px rgb(0 0 0 / .42); }
 .ab-tile-btn { margin-top: auto; }
-/* Keep the tile buttons white on hover; only the label and arrow animate. */
-.ab-tile .fg-btn.is-white:hover {
-  background: var(--paper);
-  border-color: var(--paper);
-  color: var(--ink);
-  transform: none;
-  box-shadow: none;
-}
+/* Keep the tile buttons turning all-black on hover via the shared .fg-btn sweep. */
 @media (max-width: 767px) {
   .ab-tiles { grid-template-columns: 1fr; gap: 16px; }
   .ab-tile { aspect-ratio: 343 / 489; }
@@ -5460,9 +5452,9 @@ a.post-tile:focus-visible .post-tile__image { transform: scale(1.06); }
 .fg-btn.is-alpha,
 .fg-btn.is-outline-white {
   --btn-bg: #f3f3f3;
-  --btn-bg-hover: var(--ink-editorial);
+  --btn-bg-hover: #000;
   --btn-fg: var(--ink-editorial);
-  --btn-fg-hover: #f3f3f3;
+  --btn-fg-hover: #fff;
   height: 32px !important;
   padding: 0 16px;
   border: 0;
@@ -5481,7 +5473,20 @@ a.post-tile:focus-visible .post-tile__image { transform: scale(1.06); }
   overflow: hidden;
   transform: none !important;
   box-shadow: none !important;
-  transition: color 0.4s ease 0.2s;
+  transition: color 0.4s ease 0.2s, border-color 0.3s ease;
+}
+
+.fg-btn.is-outline,
+.fg-btn.is-alpha {
+  --btn-bg: transparent;
+  --btn-fg: var(--ink-editorial);
+  border: 1px solid rgb(17 17 17 / .3);
+}
+
+.fg-btn.is-outline-white {
+  --btn-bg: transparent;
+  --btn-fg: var(--paper);
+  border: 1px solid rgb(255 255 255 / .45);
 }
 
 .fg-btn.is-black::before,
@@ -5503,8 +5508,8 @@ a.post-tile:focus-visible .post-tile__image { transform: scale(1.06); }
 }
 
 .fg-btn.is-white {
-  --btn-bg-hover: var(--brand);
-  --btn-fg-hover: var(--ink-editorial);
+  --btn-bg-hover: #000;
+  --btn-fg-hover: #fff;
 }
 
 .fg-btn.is-black::before,
@@ -5579,9 +5584,12 @@ a.post-tile:focus-visible .post-tile__image { transform: scale(1.06); }
   .fg-btn.is-outline-white:hover {
     color: var(--btn-fg-hover) !important;
     background: transparent !important;
-    border-color: transparent !important;
+    border-color: #000 !important;
     transform: none !important;
     box-shadow: none !important;
+  }
+  .fg-btn.is-outline-white:hover {
+    border-color: rgb(255 255 255 / .45) !important;
   }
 
   .fg-btn.is-black:hover::before,
@@ -5652,7 +5660,7 @@ html[lang="km"] .fg-btn.is-outline-white {
 .fg-btn.is-black.contact-send,
 .fg-btn.is-black.apply-send {
   --btn-bg: #111;
-  --btn-bg-hover: #2b2b2b;
+  --btn-bg-hover: #000;
   --btn-fg: #fff;
   --btn-fg-hover: #fff;
 }
@@ -5685,8 +5693,8 @@ html[lang="km"] .fg-btn.is-outline-white {
 .fg-btn.is-tile.is-outline-white {
   --btn-bg: transparent;
   --btn-fg: var(--paper);
-  --btn-bg-hover: var(--paper);
-  --btn-fg-hover: var(--ink);
+  --btn-bg-hover: #000;
+  --btn-fg-hover: #fff;
   border: 1px solid rgb(255 255 255 / .45);
 }
 /* Keep the hairline while the white flood rises, instead of the shared hover's transparent border. */
