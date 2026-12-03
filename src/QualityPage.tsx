@@ -5,8 +5,9 @@ import Footer from "./Footer";
 import FluidCursor from "./FluidCursor";
 import QuoteCta from "./QuoteCta";
 import { useMediaReveal, usePageSetup } from "./usePageSetup";
-import { LabelCopy, OlButton, ParallaxHero, TextMedia, useScrollParallax } from "./ServiceBlocks";
+import { CardSlider, LabelCopy, OlButton, ParallaxHero, TextMedia, useScrollParallax, type SlideItem } from "./ServiceBlocks";
 import StickyValues, { type StickyItem } from "./StickyValues";
+import { translate } from "./i18n";
 import { quoteHref, unsplash } from "./company";
 import { quality } from "./quality";
 
@@ -252,85 +253,78 @@ export default function QualityPage({ fromCapabilities = false }: { fromCapabili
             keeps its own ink ground, which gives the certificates above a deliberate break. */}
         <StickyValues id="hse" label={quality.hse.label} heading={quality.hse.heading} items={hseItems} dark />
 
-        {/* 05b HSE in practice: Technical-capabilities header rhythm + Blog-style segmented tab switch. */}
-        <section id="hse-practice" data-header-title="HSE in practice" aria-labelledby="q-hse-practice" className="site-pad border-t border-[#111]/10 py-20 md:py-28">
-          <div className="mx-auto max-w-[1200px]">
-            <div className="flex flex-col items-center text-center">
-              <p data-split="content" className="ol-label">{hsePractice.label}</p>
-              <h2 id="q-hse-practice" data-split className="ol-onboard-heading mt-6 uppercase">
-                {hsePractice.title}
-              </h2>
-              <p data-split="content" className="mt-5 max-w-[56ch] text-[16px] leading-[1.6] text-[#111]/55">
-                {hsePractice.copy}
-              </p>
+        {/* 05b HSE in practice: Technical-capabilities header + Blog-style segmented tabs + Technical-capabilities CardSlider. */}
+        {(() => {
+          const STANDARD_ICONS = ["lab", "layers", "shield", "record"] as const;
+          const PPE_ICONS = ["helmet", "goggles", "lift", "hearing", "buoy"] as const;
+          const INSPECTION_ICONS = ["record", "crane", "pump", "helmet", "shield"] as const;
+          const practiceTabs = [
+            ["standards", "Methods & standards"],
+            ["ppe", "PPE on every site"],
+            ["inspections", "Inspections & reporting"],
+          ] as const;
+          const practiceSlides: Record<"standards" | "ppe" | "inspections", SlideItem[]> = {
+            standards: hsePractice.standards.map((item, idx) => ({
+              title: item.method,
+              text: item.use,
+              icon: STANDARD_ICONS[idx % STANDARD_ICONS.length],
+            })),
+            ppe: hsePractice.ppe.map((item, idx) => ({
+              title: `${translate("PPE on every site")} · ${pad(idx + 1)}`,
+              text: item,
+              icon: PPE_ICONS[idx % PPE_ICONS.length],
+            })),
+            inspections: hsePractice.inspections.map((item, idx) => ({
+              title: `${translate("Inspections & reporting")} · ${pad(idx + 1)}`,
+              text: item,
+              icon: INSPECTION_ICONS[idx % INSPECTION_ICONS.length],
+            })),
+          };
+          const activeTabLabel = translate(
+            practiceTabs.find(([key]) => key === practiceTab)?.[1] ?? "Methods & standards",
+          );
+          return (
+            <section id="hse-practice" data-header-title="HSE in practice" aria-labelledby="q-hse-practice" className="ol-onboard q-hse-practice border-t border-[#111]/10">
+              <div className="ol-onboard-header">
+                <p data-split="content" className="ol-label">{hsePractice.label}</p>
+                <h2 id="q-hse-practice" data-split className="ol-onboard-heading uppercase">
+                  {hsePractice.title}
+                </h2>
+                <p data-split="content" className="max-w-[56ch] text-[16px] leading-[1.6] text-[#111]/55">
+                  {hsePractice.copy}
+                </p>
 
-              <div
-                className="mt-10 inline-flex flex-wrap items-center justify-center gap-1 rounded-[6px] bg-[#111]/10 p-[3px]"
-                role="tablist"
-                aria-label="HSE in practice sections"
-              >
-                {(
-                  [
-                    ["standards", "Methods & standards"],
-                    ["ppe", "PPE on every site"],
-                    ["inspections", "Inspections & reporting"],
-                  ] as const
-                ).map(([key, label]) => {
-                  const active = practiceTab === key;
-                  return (
-                    <button
-                      key={key}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setPracticeTab(key)}
-                      className={`h-9 rounded-[4px] px-4 font-mono text-[14px] uppercase leading-none tracking-[0.08em] transition-colors duration-200 ${
-                        active ? "bg-[#111] text-white" : "text-[#111]/60 hover:text-[#111]"
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  );
-                })}
+                <div
+                  className="mt-4 inline-flex flex-wrap items-center justify-center gap-1 rounded-[6px] bg-[#111]/10 p-[3px]"
+                  role="tablist"
+                  aria-label="HSE in practice sections"
+                >
+                  {practiceTabs.map(([key, label]) => {
+                    const active = practiceTab === key;
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setPracticeTab(key)}
+                        className={`h-9 rounded-[4px] px-4 font-mono text-[14px] uppercase leading-none tracking-[0.08em] transition-colors duration-200 ${
+                          active ? "bg-[#111] text-white" : "text-[#111]/60 hover:text-[#111]"
+                        }`}
+                      >
+                        {translate(label)}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
 
-            <div role="tabpanel" className="mx-auto mt-10 max-w-[780px]">
-              {practiceTab === "standards" && (
-                <dl className="divide-y divide-[#111]/10 border-y border-[#111]/10">
-                  {hsePractice.standards.map((item) => (
-                    <div key={item.method} className="grid gap-2 py-4 sm:grid-cols-[200px_1fr] sm:items-baseline sm:gap-6">
-                      <dt className="text-[15px] font-medium leading-snug text-[#111]">{item.method}</dt>
-                      <dd className="text-[15px] leading-[1.55] text-[#111]/65">{item.use}</dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-
-              {practiceTab === "ppe" && (
-                <ul className="divide-y divide-[#111]/10 border-y border-[#111]/10">
-                  {hsePractice.ppe.map((item, idx) => (
-                    <li key={item} className="flex items-baseline gap-5 py-4 text-[15px] leading-[1.55] text-[#111]/80">
-                      <span className="font-mono text-[12px] text-[#111]/40">{pad(idx + 1)}</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              {practiceTab === "inspections" && (
-                <ul className="divide-y divide-[#111]/10 border-y border-[#111]/10">
-                  {hsePractice.inspections.map((item, idx) => (
-                    <li key={item} className="flex items-baseline gap-5 py-4 text-[15px] leading-[1.55] text-[#111]/80">
-                      <span className="font-mono text-[12px] text-[#111]/40">{pad(idx + 1)}</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-        </section>
+              <div role="tabpanel" className="w-full">
+                <CardSlider key={practiceTab} items={practiceSlides[practiceTab]} label={activeTabLabel} />
+              </div>
+            </section>
+          );
+        })()}
 
         {/* 06 Engineering capability: the people and figures behind the mix designs, with the coverage figure linking
             to the map on the homepage rather than repeating it here. */}

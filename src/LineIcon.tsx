@@ -24,7 +24,10 @@ export type LineIconName =
   | "loader"
   | "crane"
   | "tower"
-  | "lift";
+  | "lift"
+  | "goggles"
+  | "hearing"
+  | "buoy";
 
 const shapes: Record<LineIconName, ReactNode> = {
   // Batching plant: mixing hall beside a silo.
@@ -179,6 +182,31 @@ const shapes: Record<LineIconName, ReactNode> = {
       <path d="M13 41l9-8M32 41l-9-8" />
       <path d="M14 33h21v-5H14z" />
       <path d="M16 28v-4h17v4" />
+    </>
+  ),
+  // Eye protection: safety goggles.
+  goggles: (
+    <>
+      <rect x="6.5" y="18" width="15" height="12" rx="4" />
+      <rect x="27.5" y="18" width="15" height="12" rx="4" />
+      <path d="M21.5 23h6" />
+      <path d="M6.5 22H4M42.5 22H45" />
+    </>
+  ),
+  // Hearing protection: ear defenders.
+  hearing: (
+    <>
+      <path d="M11 26v-3a13.5 13.5 0 0 1 27 0v3" />
+      <rect x="7" y="25" width="7" height="13" rx="3.5" />
+      <rect x="35" y="25" width="7" height="13" rx="3.5" />
+    </>
+  ),
+  // Water safety: lifebuoy ring.
+  buoy: (
+    <>
+      <circle cx="24.5" cy="24.5" r="16" />
+      <circle cx="24.5" cy="24.5" r="7.5" />
+      <path d="M13.2 13.2l6 6M35.8 13.2l-6 6M13.2 35.8l6-6M35.8 35.8l-6-6" />
     </>
   ),
 };

@@ -9,8 +9,7 @@ import { usePageSetup } from "./usePageSetup";
 import { businessDetailHref, businessDetails, findBusinessDetail, type BusinessDetail } from "./businessDetails";
 import { offerings, quoteHref, unsplash } from "./company";
 import { findProject, projectHref } from "./projects";
-import { LabelCopy, ParallaxHero, useScrollParallax } from "./ServiceBlocks";
-import { LineIcon } from "./LineIcon";
+import { CardSlider, LabelCopy, ParallaxHero, useScrollParallax } from "./ServiceBlocks";
 import FleetFigures from "./FleetFigures";
 
 // One page per core business (/business/<slug>), after Skanska's service pages: full-screen cover, overview with
@@ -217,22 +216,12 @@ export default function BusinessDetailPage({ slug }: { slug: string }) {
           {business.intro}
         </LabelCopy>
 
-        <section id="values" data-header-title={business.valuesTitle} aria-labelledby="biz-values" className="ol-values">
-          <div className="ol-values-head">
+        <section id="values" data-header-title={business.valuesTitle} aria-labelledby="biz-values" className="ol-onboard biz-values-band">
+          <div className="ol-onboard-header">
             <p data-split="content" className="ol-label">{business.valuesKicker}</p>
-            <h2 id="biz-values" data-split className="ol-values-title">{business.valuesTitle}</h2>
+            <h2 id="biz-values" data-split className="ol-onboard-heading">{business.valuesTitle}</h2>
           </div>
-          <ul className="ol-values-grid">
-            {business.values.map((v) => (
-              <li key={v.title} data-reveal className="ol-value">
-                <span className="ol-value-icon" aria-hidden>
-                  <LineIcon name={v.icon} className="size-full" />
-                </span>
-                <h3 className="ol-value-title">{v.title}</h3>
-                <p className="ol-value-text">{v.text}</p>
-              </li>
-            ))}
-          </ul>
+          <CardSlider items={business.values} label={business.valuesTitle} />
         </section>
 
         <section id="solutions" data-header-title={business.solutionsTitle} aria-labelledby="biz-solutions" className="ol-solutions">

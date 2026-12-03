@@ -5010,10 +5010,11 @@ html[lang="km"] .abz-title { line-height: 1.45; font-weight: 600 !important; }
 /* Our Businesses (hub) and every business detail page: the section headings sit at the Quality & HSE page's
    44px and stay in full caps at every width, instead of the 60px (3.75rem) they shared with the Capabilities
    page. The hero and the capabilities slider heading are deliberately left at their own sizes. */
-.ol-biz :is(.ol-tm-title, .ol-values-title, .ol-solutions-title, .ol-capacity-title, .ol-work-title) {
+.ol-biz :is(.ol-tm-title, .ol-values-title, .biz-values-band .ol-onboard-heading, .ol-solutions-title, .ol-capacity-title, .ol-work-title) {
   font-size: clamp(2.1rem, 3.4vw, 44px);
   text-transform: uppercase;
 }
+.ol-onboard.biz-values-band { padding-top: clamp(7rem, 12vw, 12.5rem); padding-bottom: 0; }
 /* "What to send us" on the business pages, after the calibration block on Quality & HSE: the section itself is the
    split grid, so it carries the gap above the eyebrow instead of a top border. */
 .biz-prepare { padding-top: clamp(5rem, 9vw, 9rem); }
@@ -5223,12 +5224,14 @@ html[lang="km"] .abz-title { line-height: 1.45; font-weight: 600 !important; }
 /* Fleet by job runs as the HSE sticky sequence (src/StickyValues.tsx), so it only needs the break from the ink band
    above; its label, copy and photos come from the shared .abv-* styles. */
 #fleet-jobs { margin-top: clamp(4rem, 8vw, 8rem); }
-/* The maintenance grid closes the page now that mobilisation is gone, so it carries the gap down to the quotation
+/* The maintenance slider closes the page now that mobilisation is gone, so it carries the gap down to the quotation
    band's top hairline (the band's own padding starts below it). */
-.ol-values.fl-maintenance { padding-bottom: clamp(6rem, 10vw, 10rem); }
+.ol-onboard.fl-maintenance { padding-top: clamp(6rem, 10vw, 10rem); padding-bottom: clamp(6rem, 10vw, 10rem); }
 /* The maintenance heading takes the page's all-caps display case, like the figures and pinned job titles; its old
    sentence case made it the odd one out. */
-.ol-values.fl-maintenance .ol-values-title { text-transform: uppercase; }
+.ol-onboard.fl-maintenance .ol-onboard-heading { text-transform: uppercase; }
+/* Quality & HSE practice slider: keeps compact vertical rhythm between the sticky HSE band and Engineering. */
+.ol-onboard.q-hse-practice { row-gap: clamp(3rem, 5vw, 4.5rem); padding: clamp(5rem, 8vw, 8rem) 0 clamp(6rem, 9vw, 9rem); }
 
 @media (max-width: 1023px) {
   .fl-glance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

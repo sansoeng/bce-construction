@@ -5,8 +5,7 @@ import Footer from "./Footer"
 import FluidCursor from "./FluidCursor"
 import QuoteCta from "./QuoteCta"
 import { useMediaReveal, usePageSetup } from "./usePageSetup"
-import { LabelCopy, ParallaxHero, useScrollParallax } from "./ServiceBlocks"
-import { LineIcon } from "./LineIcon"
+import { CardSlider, LabelCopy, ParallaxHero, useScrollParallax } from "./ServiceBlocks"
 import { quality } from "./quality"
 import FleetFigures from "./FleetFigures"
 import StickyValues from "./StickyValues"
@@ -109,32 +108,22 @@ export default function FleetPage() {
           }))}
         />
 
-        {/* Maintenance, operators and mobilisation, using the business pages' value columns. */}
+        {/* Maintenance, operators and mobilisation, matching Technical capabilities' card carousel. */}
         <section
           id="fleet-maintenance"
           data-header-title={fleet.maintenanceTitle}
           aria-labelledby="fl-maintenance"
-          className="ol-values fl-maintenance"
+          className="ol-onboard fl-maintenance"
         >
-          <div className="ol-values-head">
+          <div className="ol-onboard-header">
             <p data-split="content" className="ol-label">
               {fleet.maintenanceLabel}
             </p>
-            <h2 id="fl-maintenance" data-split className="ol-values-title">
+            <h2 id="fl-maintenance" data-split className="ol-onboard-heading">
               {fleet.maintenanceTitle}
             </h2>
           </div>
-          <ul className="ol-values-grid">
-            {fleet.maintenance.map((item) => (
-              <li key={item.title} data-reveal className="ol-value">
-                <span className="ol-value-icon" aria-hidden>
-                  <LineIcon name={item.icon} className="size-full" />
-                </span>
-                <h3 className="ol-value-title">{item.title}</h3>
-                <p className="ol-value-text">{item.text}</p>
-              </li>
-            ))}
-          </ul>
+          <CardSlider items={fleet.maintenance} label={fleet.maintenanceTitle} />
         </section>
       </div>
 
