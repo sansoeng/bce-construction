@@ -16,7 +16,7 @@ const SCALE = 1.12; // 6% of overscan on each side, so a ±5% drift never shows 
 const DRIFT = 5; // % of the frame's height, each way
 const MIN_WIDTH = 280;
 const MIN_HEIGHT = 140;
-const SKIP = "[data-no-parallax], [data-loader], .lb, .ls-nav, .cg-nav, .cg-mega-panel, .cg-mobile-overlay, .fg-header, .bce-admin";
+const SKIP = "[data-no-parallax], [data-loader], .lb, .ls-nav, .cg-nav, .cg-mobile-overlay, .fg-header, .bce-admin";
 
 type Item = { el: HTMLImageElement; drift: number };
 
