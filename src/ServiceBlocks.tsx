@@ -138,12 +138,153 @@ export function OlButton({ label, href, onClick, dark = false, className = "", i
   return <button type="button" onClick={onClick} className={`ol-nav-btn ${className}`} aria-label={label}>{icon}</button>;
 }
 
+export type PhotoSlide = { src: string; alt: string };
+
+const PHOTO_HOLD_MS = 5000;
+const PHOTO_LEAVE_MS = 900;
+
+/** Deduplicate slides by URL and cap at 4 images so the rail stays compact. */
+export function dedupeSlides(slides: PhotoSlide[]): PhotoSlide[] {
+  const seen = new Set<string>();
+  const out: PhotoSlide[] = [];
+  for (const slide of slides) {
+    if (!slide.src || seen.has(slide.src)) continue;
+    seen.add(slide.src);
+    out.push(slide);
+    if (out.length >= 4) break;
+  }
+  return out;
+}
+
+/**
+ * Auto-advancing photo deck for split portrait/media frames, matching the homepage HeroBanner's progress rail.
+ * Only advances while the frame is visible in the viewport and the tab is active.
+ */
+export function PhotoAutoSlider({ slides, label = "Section photos" }: { slides: PhotoSlide[]; label?: string }) {
+  const list = dedupeSlides(slides);
+  const [active, setActive] = useState(0);
+  const [leaving, setLeaving] = useState<number | null>(null);
+  const [inView, setInView] = useState(false);
+  const [reduced] = useState(
+    () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const hostRef = useRef<HTMLDivElement>(null);
+  const fills = useRef<(HTMLSpanElement | null)[]>([]);
+  const activeRef = useRef(0);
+  const startRef = useRef(0);
+  const leaveTimer = useRef<number | undefined>(undefined);
+
+  const go = useCallback(
+    (index: number) => {
+      if (list.length < 2) return;
+      const next = ((index % list.length) + list.length) % list.length;
+      if (next === activeRef.current) return;
+      startRef.current = performance.now();
+      const previous = activeRef.current;
+      setLeaving(previous);
+      activeRef.current = next;
+      setActive(next);
+      window.clearTimeout(leaveTimer.current);
+      leaveTimer.current = window.setTimeout(() => setLeaving(null), PHOTO_LEAVE_MS);
+    },
+    [list.length],
+  );
+
+  useEffect(() => {
+    const el = hostRef.current;
+    if (!el || list.length < 2) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.15 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [list.length]);
+
+  useEffect(() => {
+    fills.current.forEach((fill, index) => {
+      if (index === active || !fill) return;
+      fill.style.transform = "scaleX(0)";
+    });
+  }, [active]);
+
+  useEffect(() => {
+    if (reduced || !inView || list.length < 2) return;
+    let frame = 0;
+    const step = (now: number) => {
+      frame = requestAnimationFrame(step);
+      if (document.hidden) {
+        startRef.current = now;
+        return;
+      }
+      const progress = (now - startRef.current) / PHOTO_HOLD_MS;
+      const fill = fills.current[activeRef.current];
+      if (fill) fill.style.transform = `scaleX(${Math.min(progress, 1).toFixed(4)})`;
+      if (progress >= 1) go(activeRef.current + 1);
+    };
+    frame = requestAnimationFrame(step);
+    startRef.current = performance.now();
+    return () => cancelAnimationFrame(frame);
+  }, [go, inView, list.length, reduced]);
+
+  useEffect(() => () => window.clearTimeout(leaveTimer.current), []);
+
+  if (list.length <= 1) {
+    return (
+      <div className="ol-px-media">
+        <img src={list[0]?.src ?? ""} alt={list[0]?.alt ?? ""} loading="lazy" />
+      </div>
+    );
+  }
+
+  return (
+    <div ref={hostRef} className="ol-photo-slider" data-no-parallax>
+      <div className="ol-px-media ol-photo-deck">
+        {list.map((slide, index) => (
+          <img
+            key={slide.src}
+            src={slide.src}
+            alt={slide.alt}
+            loading={index === 0 ? "eager" : "lazy"}
+            data-no-parallax
+            className={`ol-photo-slide${index === active ? " is-active" : ""}${index === leaving ? " is-leaving" : ""}`}
+          />
+        ))}
+      </div>
+      <div className="ol-photo-rail-wrap">
+        <div className="ol-photo-rail" role="tablist" aria-label={label}>
+          {list.map((slide, index) => (
+            <button
+              key={slide.src}
+              type="button"
+              role="tab"
+              aria-selected={index === active}
+              aria-label={`Photo ${index + 1} of ${list.length}`}
+              className={`hb-rail-item${index === active ? " is-active" : ""}`}
+              onClick={() => go(index)}
+            >
+              <span className="hb-rail-index">{String(index + 1).padStart(2, "0")}</span>
+              <span className="hb-rail-track" aria-hidden>
+                <span
+                  ref={(node) => { fills.current[index] = node; }}
+                  className="hb-rail-fill"
+                />
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 type PanelProps = {
   id?: string;
   kicker: string;
   title: string;
   image: string;
   alt: string;
+  images?: PhotoSlide[];
   reverse?: boolean;
   /** Copy paragraphs, pinned to the bottom of the text column. */
   copy: string[];
@@ -152,8 +293,9 @@ type PanelProps = {
   className?: string;
 };
 
-export function TextMedia({ id, kicker, title, image, alt, reverse = false, copy, children, className = "" }: PanelProps) {
+export function TextMedia({ id, kicker, title, image, alt, images, reverse = false, copy, children, className = "" }: PanelProps) {
   const hid = id ? `${id}-title` : undefined;
+  const slides = images?.length ? images : [{ src: image, alt }];
   return (
     <section id={id} data-header-title={title} aria-labelledby={hid} className={`ol-tm ${reverse ? "ol-tm--reverse" : ""} ${className}`}>
       <div data-px="media" className="ol-tm-grid">
@@ -164,7 +306,7 @@ export function TextMedia({ id, kicker, title, image, alt, reverse = false, copy
           {children}
         </div>
         <div className="ol-tm-media">
-          <div className="ol-px-media"><img src={image} alt={alt} loading="lazy" /></div>
+          <PhotoAutoSlider slides={slides} label={title} />
         </div>
       </div>
     </section>

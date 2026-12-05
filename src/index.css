@@ -4220,6 +4220,17 @@ html[lang="km"] .ol-hero-title, html[lang="km"] .ol-tm-title, html[lang="km"] .o
 .ol-tm--reverse .ol-tm-content { grid-column: 8 / span 4; margin-right: 0; }
 .ol-px-media { position: absolute; left: 0; top: 0; width: 100%; height: 115%; transform: translate3d(0, calc(-15% * (1 - var(--p, 0))), 0); will-change: transform; }
 .ol-px-media img { width: 100%; height: 100%; object-fit: cover; }
+.ol-photo-slider { position: absolute; inset: 0; }
+.ol-photo-deck { overflow: hidden; }
+.ol-photo-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .9s cubic-bezier(.22, 1, .36, 1), transform 1.2s cubic-bezier(.22, 1, .36, 1); z-index: 0; }
+.ol-photo-slide.is-leaving { opacity: 0; transform: scale(1); z-index: 1; }
+.ol-photo-slide.is-active { opacity: 1; transform: scale(1); z-index: 2; }
+.ol-photo-rail-wrap { position: absolute; inset: auto 0 0 0; z-index: 5; padding: 36px 22px 18px; background: linear-gradient(0deg, rgb(0 0 0 / .48) 0%, rgb(0 0 0 / 0) 100%); pointer-events: none; }
+.ol-photo-rail { display: flex; gap: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  .ol-photo-slide { transition: opacity .25s linear; transform: none; }
+  .ol-photo-rail-wrap .hb-rail-item.is-active .hb-rail-fill { transform: scaleX(1) !important; }
+}
 .ol-tm-label { margin-bottom: 24px; }
 .ol-tm-title { max-width: 30rem; font-size: clamp(2.1rem, 3.4vw, 44px); font-weight: 500; line-height: 1.04; letter-spacing: -.025em; }
 .ol-tm-copy { display: flex; flex-direction: column; gap: 1.2em; max-width: 26rem; margin-top: auto; padding-top: 48px; font-size: 1.1rem; line-height: 1.45; color: rgb(17 17 17 / .68); }
