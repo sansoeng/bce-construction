@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 // Fluid Glass's BaseButton (fluid.glass): mono uppercase label with an L-shaped arrow ending in a diamond head.
 // On hover the label rolls up to its twin, the arrow's line retracts and its chevron sweeps round into a full
 // diamond (DrawSVG "0% 50%" -> "50% 150%"), all over 1s power3.out. The motion lives in index.css (.fg-btn).
@@ -6,11 +8,12 @@ type Theme = "black" | "white" | "alpha" | "outline" | "outline-white" | "glass"
 // Without `href` it renders a <button> (`type` defaults to "button"), e.g. a form's submit.
 // `tile` turns it into the homepage's wide CTA card (after harkcap.com): 120px tall, full width, label bottom-left,
 // arrow bottom-right. Only the About and Quality & HSE actions on the homepage use it.
-export default function ArrowButton({ href, label, theme = "black", className = "", onClick, tabIndex, type = "button", disabled, tile = false }: {
+export default function ArrowButton({ href, label, theme = "black", className = "", style, onClick, tabIndex, type = "button", disabled, tile = false }: {
   href?: string;
   label: string;
   theme?: Theme;
   className?: string;
+  style?: CSSProperties;
   onClick?: () => void;
   tabIndex?: number;
   type?: "button" | "submit";
@@ -31,10 +34,10 @@ export default function ArrowButton({ href, label, theme = "black", className = 
   );
   if (!href) {
     return (
-      <button type={type} data-keep-height={tile ? "" : undefined} className={`fg-btn is-${theme}${tile ? " is-tile" : ""} ${className}`} onClick={onClick} tabIndex={tabIndex} disabled={disabled}>{inner}</button>
+      <button type={type} data-keep-height={tile ? "" : undefined} className={`fg-btn is-${theme}${tile ? " is-tile" : ""} ${className}`} style={style} onClick={onClick} tabIndex={tabIndex} disabled={disabled}>{inner}</button>
     );
   }
   return (
-    <a href={href} data-keep-height={tile ? "" : undefined} className={`fg-btn is-${theme}${tile ? " is-tile" : ""} ${className}`} onClick={onClick} tabIndex={tabIndex}>{inner}</a>
+    <a href={href} data-keep-height={tile ? "" : undefined} className={`fg-btn is-${theme}${tile ? " is-tile" : ""} ${className}`} style={style} onClick={onClick} tabIndex={tabIndex}>{inner}</a>
   );
 }
