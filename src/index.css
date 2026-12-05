@@ -5548,7 +5548,7 @@ a.post-tile:focus-visible .post-tile__image { transform: scale(1.06); }
   --btn-bg-hover: #000;
   --btn-border-hover: #000;
   --btn-fg-hover: #fff;
-  height: 32px !important;
+  height: 32px;
   padding: 0 16px;
   border: 0;
   border-radius: 4px !important;
