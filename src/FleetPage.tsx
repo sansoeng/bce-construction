@@ -54,16 +54,21 @@ export default function FleetPage() {
   const fleet = quality.fleet
   const jobs = fleet.jobs
   const [lightbox, setLightbox] = useState<number | null>(null)
+  const galleryLabel = fleet.galleryLabel || translate("Fleet gallery")
+  const galleryTitle = fleet.galleryTitle || translate("Every machine in our fleet.")
+  const galleryLead =
+    fleet.galleryLead ||
+    translate("Owned, operated and maintained in-house across 13 provinces and Phnom Penh.")
   const galleryItems = [
     ...fleet.rows.map((row, index) => ({
       title: row.label,
       subtitle: `${row.value}${row.note && !row.value.includes(row.note) ? ` · ${row.note}` : ""}`,
-      image: FLEET_PHOTOS[index] ?? "/Image/bce/fleet/01-batching.jpg",
+      image: row.image || FLEET_PHOTOS[index] || "/Image/bce/fleet/01-batching.jpg",
     })),
     {
-      title: translate("Laboratory testing"),
-      subtitle: translate("Slump, compressive strength and material testing"),
-      image: "/Image/bce/fleet/08-lab.jpg",
+      title: fleet.galleryLabTitle || translate("Laboratory testing"),
+      subtitle: fleet.galleryLabSubtitle || translate("Slump, compressive strength and material testing"),
+      image: fleet.galleryLabImage || "/Image/bce/fleet/08-lab.jpg",
     },
   ]
 
@@ -156,17 +161,17 @@ export default function FleetPage() {
         {/* Fleet gallery: 3-column 4:3 visual showcase of every owned machine and test unit, opening in the Lightbox. */}
         <section
           id="fleet-gallery"
-          data-header-title={translate("Fleet gallery")}
+          data-header-title={galleryLabel}
           aria-labelledby="fl-gallery-title"
           className="ol-solutions fl-gallery"
         >
           <div className="ol-solutions-head">
-            <p data-split="content" className="ol-label">{translate("Fleet gallery")}</p>
+            <p data-split="content" className="ol-label">{galleryLabel}</p>
             <h2 id="fl-gallery-title" data-split className="ol-solutions-title">
-              {translate("Every machine in our fleet.")}
+              {galleryTitle}
             </h2>
             <p data-split="content" className="ol-solutions-lead">
-              {translate("Owned, operated and maintained in-house across 13 provinces and Phnom Penh.")}
+              {galleryLead}
             </p>
           </div>
           <ul className="ol-solutions-grid">

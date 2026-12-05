@@ -1765,7 +1765,7 @@ const KM: Record<string, string> = {
   "Application received": "បានទទួលពាក្យសុំបម្រើការងារ",
   "Thank you — HR has your application and will reply if your experience matches the role.": "សូមអរគុណ — ផ្នែកធនធានមនុស្សបានទទួលពាក្យសុំរបស់អ្នកហើយ និងនឹងទាក់ទងទៅអ្នកប្រសិនបើបទពិសោធន៍របស់អ្នកសមស្របនឹងមុខតំណែង។",
   "Send request": "ផ្ញើសំណើ",
-  "Sending…": "កំពុងផ្ញើ…",
+  "Please wait a moment.": "សូមរង់ចាំបន្តិច។",
   "Done": "រួចរាល់",
   "Please add your name and a phone number.":
     "សូមបញ្ចូលឈ្មោះ និងលេខទូរស័ព្ទ។",

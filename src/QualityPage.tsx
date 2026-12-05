@@ -102,24 +102,53 @@ export default function QualityPage({ fromCapabilities = false }: { fromCapabili
   }));
 
   const { engineering } = quality;
-  const labSlides = dedupeSlides([
-    { src: unsplash(quality.laboratory.image, 1400), alt: quality.laboratory.imageAlt },
-    { src: unsplash("/Image/bce/cert_mix_design.webp", 1400), alt: "Concrete test specimens side by side" },
-    { src: unsplash("/Image/bce/laboratory_qa.webp", 1400), alt: "BCE laboratory compression testing machine" },
-    { src: unsplash("/Image/bce/project_page_14.webp", 1400), alt: "Aggregate and concrete cube specimens" },
-  ]);
-  const materialSlides = dedupeSlides([
-    { src: unsplash(quality.materials.image, 1200), alt: quality.materials.imageAlt },
-    { src: unsplash("/Image/bce/about-zoom-batching.webp", 1200), alt: "BCE batching plant silos and material hoppers" },
-    { src: unsplash("/Image/bce/photos/pile-reinforcement.webp", 1200), alt: "Certified reinforcement steel prepared on site" },
-    { src: unsplash("/Image/bce/cert_mix_design.webp", 1200), alt: "Certified mix design specimens" },
-  ]);
-  const engineeringSlides = dedupeSlides([
-    { src: unsplash(engineering.image, 1600), alt: engineering.imageAlt },
-    { src: unsplash("/Image/bce/about-business-banner.webp", 1600), alt: "BCE engineers inspecting a concrete slab on site" },
-    { src: unsplash("/Image/bce/project_page_17.webp", 1600), alt: "Construction engineering team collaborating on site" },
-    { src: unsplash("/Image/bce/about-zoom-rebar-crew.webp", 1600), alt: "Engineers supervising reinforcement installation" },
-  ]);
+  const toSlides = (
+    primaryImage: string,
+    primaryAlt: string,
+    extras: { image: string; imageAlt: string }[] | undefined,
+    fallbackExtras: { image: string; imageAlt: string }[],
+    width: number,
+  ) =>
+    dedupeSlides([
+      { src: unsplash(primaryImage, width), alt: primaryAlt },
+      ...(extras && extras.length > 0 ? extras : fallbackExtras).map((item) => ({
+        src: unsplash(item.image, width),
+        alt: item.imageAlt,
+      })),
+    ]).slice(0, 4);
+
+  const labSlides = toSlides(
+    quality.laboratory.image,
+    quality.laboratory.imageAlt,
+    quality.laboratory.photos,
+    [
+      { image: "/Image/bce/laboratory_qa.webp", imageAlt: "BCE laboratory compression testing machine" },
+      { image: "/Image/bce/project_page_14.webp", imageAlt: "Aggregate and concrete cube specimens" },
+    ],
+    1400,
+  );
+  const materialSlides = toSlides(
+    quality.materials.image,
+    quality.materials.imageAlt,
+    quality.materials.photos,
+    [
+      { image: "/Image/bce/about-zoom-batching.webp", imageAlt: "BCE batching plant silos and material hoppers" },
+      { image: "/Image/bce/photos/pile-reinforcement.webp", imageAlt: "Certified reinforcement steel prepared on site" },
+      { image: "/Image/bce/cert_mix_design.webp", imageAlt: "Certified mix design specimens" },
+    ],
+    1200,
+  );
+  const engineeringSlides = toSlides(
+    engineering.image,
+    engineering.imageAlt,
+    engineering.photos,
+    [
+      { image: "/Image/bce/about-business-banner.webp", imageAlt: "BCE engineers inspecting a concrete slab on site" },
+      { image: "/Image/bce/project_page_17.webp", imageAlt: "Construction engineering team collaborating on site" },
+      { image: "/Image/bce/about-zoom-rebar-crew.webp", imageAlt: "Engineers supervising reinforcement installation" },
+    ],
+    1600,
+  );
 
   // Topic labels for the on-page index, read from the content the sections render.
   const topicLabel: Record<(typeof TOPICS)[number][1], string> = {

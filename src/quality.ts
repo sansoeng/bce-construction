@@ -37,6 +37,7 @@ export type QualityContent = {
     tests: { label: string; value: string }[];
     image: string;
     imageAlt: string;
+    photos?: { image: string; imageAlt: string }[];
   };
   materials: {
     title: string;
@@ -45,6 +46,7 @@ export type QualityContent = {
     items: { name: string; certificate: string }[];
     image: string;
     imageAlt: string;
+    photos?: { image: string; imageAlt: string }[];
   };
   calibration: {
     title: string;
@@ -70,6 +72,7 @@ export type QualityContent = {
     title: string;
     image: string;
     imageAlt: string;
+    photos?: { image: string; imageAlt: string }[];
     copy: string[];
     rows: { label: string; value: string }[];
   };
@@ -93,7 +96,13 @@ export type QualityContent = {
     maintenanceLabel: string;
     maintenanceTitle: string;
     maintenance: { icon: string; title: string; text: string }[];
-    rows: { label: string; value: string; note: string }[];
+    rows: { label: string; value: string; note: string; image?: string }[];
+    galleryLabel?: string;
+    galleryTitle?: string;
+    galleryLead?: string;
+    galleryLabTitle?: string;
+    galleryLabSubtitle?: string;
+    galleryLabImage?: string;
     ctaLabel: string;
     ctaHref: string;
   };
@@ -148,6 +157,10 @@ export const DEFAULT_QUALITY: QualityContent = {
     ],
     image: "/Image/bce/cert_mix_design.webp",
     imageAlt: "Concrete test specimens side by side",
+    photos: [
+      { image: "/Image/bce/laboratory_qa.webp", imageAlt: "BCE laboratory compression testing machine" },
+      { image: "/Image/bce/project_page_14.webp", imageAlt: "Aggregate and concrete cube specimens" },
+    ],
   },
   materials: {
     title: "Raw material certificates",
@@ -163,6 +176,11 @@ export const DEFAULT_QUALITY: QualityContent = {
     ],
     image: "/Image/bce/project_page_14.webp",
     imageAlt: "Concrete specimens and raw materials",
+    photos: [
+      { image: "/Image/bce/about-zoom-batching.webp", imageAlt: "BCE batching plant silos and material hoppers" },
+      { image: "/Image/bce/photos/pile-reinforcement.webp", imageAlt: "Certified reinforcement steel prepared on site" },
+      { image: "/Image/bce/cert_mix_design.webp", imageAlt: "Certified mix design specimens" },
+    ],
   },
   calibration: {
     title: "Calibration certificates",
@@ -242,6 +260,11 @@ export const DEFAULT_QUALITY: QualityContent = {
     title: "Engineering capability",
     image: "/Image/bce/stats_fleet.webp",
     imageAlt: "An engineer inspecting reinforcement on site",
+    photos: [
+      { image: "/Image/bce/about-business-banner.webp", imageAlt: "BCE engineers inspecting a concrete slab on site" },
+      { image: "/Image/bce/project_page_17.webp", imageAlt: "Construction engineering team collaborating on site" },
+      { image: "/Image/bce/about-zoom-rebar-crew.webp", imageAlt: "Engineers supervising reinforcement installation" },
+    ],
     copy: [
       "Our engineers plan, design and supervise every project, from mix design and piling programmes to site supervision and handover records.",
     ],
@@ -349,15 +372,21 @@ export const DEFAULT_QUALITY: QualityContent = {
       },
     ],
     rows: [
-      { label: "Batching plants", value: "04  /  70 m³/hr each", note: "70 m³/hr each" },
-      { label: "Mixer trucks", value: "41", note: "13 provinces + Phnom Penh" },
-      { label: "Pump trucks", value: "08", note: "Placing and boom pumps" },
-      { label: "Wheel loaders", value: "07", note: "Loading and material handling" },
-      { label: "Piling rigs", value: "07", note: "Bore and hammer rigs" },
-      { label: "Crane trucks", value: "06", note: "Lifting on site" },
-      { label: "Tower cranes", value: "08", note: "High-rise construction" },
-      { label: "Lifts", value: "05", note: "Work at height" },
+      { label: "Batching plants", value: "04  /  70 m³/hr each", note: "70 m³/hr each", image: "/Image/bce/fleet/01-batching.jpg" },
+      { label: "Mixer trucks", value: "41", note: "13 provinces + Phnom Penh", image: "/Image/bce/fleet/03-mixer.jpg" },
+      { label: "Pump trucks", value: "08", note: "Placing and boom pumps", image: "/Image/bce/fleet/02-pump.jpg" },
+      { label: "Wheel loaders", value: "07", note: "Loading and material handling", image: "/Image/bce/fleet/04-loader.jpg" },
+      { label: "Piling rigs", value: "07", note: "Bore and hammer rigs", image: "/Image/bce/fleet/05-piling.jpg" },
+      { label: "Crane trucks", value: "06", note: "Lifting on site", image: "/Image/bce/fleet/06-crane-truck.jpg" },
+      { label: "Tower cranes", value: "08", note: "High-rise construction", image: "/Image/bce/fleet/07-tower-crane.jpg" },
+      { label: "Lifts", value: "05", note: "Work at height", image: "/Image/bce/fleet/09-lift.jpg" },
     ],
+    galleryLabel: "Fleet gallery",
+    galleryTitle: "Every machine in our fleet.",
+    galleryLead: "Owned, operated and maintained in-house across 13 provinces and Phnom Penh.",
+    galleryLabTitle: "Laboratory testing",
+    galleryLabSubtitle: "Slump, compressive strength and material testing",
+    galleryLabImage: "/Image/bce/fleet/08-lab.jpg",
     ctaLabel: "Hire our equipment",
     ctaHref: "/quote?service=equipment-rental",
   },

@@ -415,12 +415,12 @@ export const SCHEMAS: Record<string, ContentSchema> = {
     sections: [
       { id: "cover", title: "Cover", hint: "The banner label, headline and photo at the top of the page.", keys: ["cover"] },
       { id: "intro", title: "Introduction", hint: "The grey label, the opening statement and the on-page index.", keys: ["intro"] },
-      { id: "laboratory", title: "Laboratory & QA", hint: "The laboratory copy, the five-step process, what the lab tests and its photo.", keys: ["laboratory"] },
-      { id: "materials", title: "Raw material certificates", hint: "The certified materials and the photo beside them.", keys: ["materials"] },
+      { id: "laboratory", title: "Laboratory & QA", hint: "The laboratory copy, the five-step process, what the lab tests, and the auto-slider photos.", keys: ["laboratory"] },
+      { id: "materials", title: "Raw material certificates", hint: "The certified materials and the auto-slider photos beside them.", keys: ["materials"] },
       { id: "calibration", title: "Calibration", hint: "The calibrated equipment list.", keys: ["calibration"] },
       { id: "hse", title: "HSE commitment", hint: "The statements and the pinned photo shown with each one.", keys: ["hse"] },
       { id: "hse-practice", title: "HSE in practice", hint: "Methods and standards, PPE and inspections shown beneath the commitments.", keys: ["hsePractice"] },
-      { id: "engineering", title: "Engineering", hint: "Team size, engineers and coverage.", keys: ["engineering"] },
+      { id: "engineering", title: "Engineering", hint: "Team size, engineers, coverage and the auto-slider photos.", keys: ["engineering"] },
       { id: "documents", title: "Documents & grades", hint: "The mix design, licence and certificate cards, the concrete grades section, and the request link.", keys: ["documents"] },
     ],
     fields: [
@@ -448,8 +448,12 @@ export const SCHEMAS: Record<string, ContentSchema> = {
           { key: "label", label: "Test", type: "text" },
           { key: "value", label: "How often / result", type: "text" },
         ] },
-        { key: "image", label: "Photo", type: "image", wide: true, aspect: "4 / 3" },
-        { key: "imageAlt", label: "Photo alt text", type: "text", wide: true },
+        { key: "image", label: "Primary photo", type: "image", wide: true, aspect: "4 / 3" },
+        { key: "imageAlt", label: "Primary photo alt text", type: "text", wide: true },
+        { key: "photos", label: "Extra slider photos (max 4 slides total)", type: "objectList", itemLabel: "Slide", itemFields: [
+          { key: "image", label: "Photo", type: "image", aspect: "4 / 3" },
+          { key: "imageAlt", label: "Photo alt text", type: "text" },
+        ] },
       ] },
 
       { key: "materials", label: "", type: "group", fields: [
@@ -460,8 +464,12 @@ export const SCHEMAS: Record<string, ContentSchema> = {
           { key: "name", label: "Material", type: "text" },
           { key: "certificate", label: "Certificate", type: "text" },
         ] },
-        { key: "image", label: "Photo", type: "image", wide: true, aspect: "5 / 6" },
-        { key: "imageAlt", label: "Photo alt text", type: "text", wide: true },
+        { key: "image", label: "Primary photo", type: "image", wide: true, aspect: "5 / 6" },
+        { key: "imageAlt", label: "Primary photo alt text", type: "text", wide: true },
+        { key: "photos", label: "Extra slider photos (max 4 slides total)", type: "objectList", itemLabel: "Slide", itemFields: [
+          { key: "image", label: "Photo", type: "image", aspect: "5 / 6" },
+          { key: "imageAlt", label: "Photo alt text", type: "text" },
+        ] },
       ] },
 
       { key: "calibration", label: "", type: "group", fields: [
@@ -477,8 +485,12 @@ export const SCHEMAS: Record<string, ContentSchema> = {
       { key: "engineering", label: "", type: "group", fields: [
         { key: "kicker", label: "Kicker", type: "text" },
         { key: "title", label: "Heading", type: "text" },
-        { key: "image", label: "Photo", type: "image", wide: true, aspect: "16 / 9" },
-        { key: "imageAlt", label: "Photo alt text", type: "text", wide: true },
+        { key: "image", label: "Primary photo", type: "image", wide: true, aspect: "16 / 9" },
+        { key: "imageAlt", label: "Primary photo alt text", type: "text", wide: true },
+        { key: "photos", label: "Extra slider photos (max 4 slides total)", type: "objectList", itemLabel: "Slide", itemFields: [
+          { key: "image", label: "Photo", type: "image", aspect: "16 / 9" },
+          { key: "imageAlt", label: "Photo alt text", type: "text" },
+        ] },
         { key: "copy", label: "Copy", type: "list", hint: "One paragraph per row.", wide: true },
         { key: "rows", label: "Figures", type: "objectList", itemLabel: "Row", itemFields: [
           { key: "label", label: "Label", type: "text" },
@@ -549,9 +561,10 @@ export const SCHEMAS: Record<string, ContentSchema> = {
     defaults: () => JSON.parse(JSON.stringify(DEFAULT_QUALITY.fleet)) as Record<string, unknown>,
     sections: [
       { id: "cover", title: "Cover & overview", hint: "The banner headline, photo, intro copy and dispatch note.", keys: ["kicker", "title", "image", "imageAlt", "copy", "note"] },
-      { id: "figures", title: "Key figures", hint: "The dark capacity figures band (shared with Truck & Equipment Rental).", keys: ["figuresLabel", "figuresTitle", "rows"] },
+      { id: "figures", title: "Key figures", hint: "The dark capacity figures band (shared with Truck & Equipment Rental) and each machine’s gallery photo.", keys: ["figuresLabel", "figuresTitle", "rows"] },
       { id: "jobs", title: "Fleet by job", hint: "The four equipment groups shown in the sticky showcase.", keys: ["jobsLabel", "jobsTitle", "jobsCopy", "jobs"] },
       { id: "maintenance", title: "Maintenance & operators", hint: "The four cards at the bottom of /fleet and the hire button.", keys: ["maintenanceLabel", "maintenanceTitle", "maintenance", "ctaLabel", "ctaHref"] },
+      { id: "gallery", title: "Fleet gallery", hint: "Heading, lead copy, and the laboratory testing card in the 3-column Fleet gallery.", keys: ["galleryLabel", "galleryTitle", "galleryLead", "galleryLabTitle", "galleryLabSubtitle", "galleryLabImage"] },
     ],
     fields: [
       { key: "kicker", label: "Kicker", type: "text" },
@@ -566,6 +579,7 @@ export const SCHEMAS: Record<string, ContentSchema> = {
         { key: "label", label: "Label", type: "text" },
         { key: "value", label: "Count / capacity", type: "text" },
         { key: "note", label: "Subtitle", type: "text" },
+        { key: "image", label: "Gallery photo", type: "image", aspect: "4 / 3" },
       ] },
       { key: "jobsLabel", label: "Jobs label", type: "text" },
       { key: "jobsTitle", label: "Jobs heading", type: "text", wide: true },
@@ -587,6 +601,12 @@ export const SCHEMAS: Record<string, ContentSchema> = {
       ] },
       { key: "ctaLabel", label: "Button label", type: "text" },
       { key: "ctaHref", label: "Button link", type: "text", locale: false },
+      { key: "galleryLabel", label: "Gallery label", type: "text" },
+      { key: "galleryTitle", label: "Gallery heading", type: "text", wide: true },
+      { key: "galleryLead", label: "Gallery lead", type: "textarea", rows: 2, wide: true },
+      { key: "galleryLabTitle", label: "Lab testing card title", type: "text" },
+      { key: "galleryLabSubtitle", label: "Lab testing card subtitle", type: "text" },
+      { key: "galleryLabImage", label: "Lab testing card photo", type: "image", wide: true, aspect: "4 / 3" },
     ],
   },
 
