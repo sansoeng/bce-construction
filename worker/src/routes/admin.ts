@@ -614,6 +614,51 @@ export const deleteLead = async (request: Request, env: Env, id: string) => {
   return json({ ok: true, deleted: true });
 };
 
+export const replyLead = async (request: Request, env: Env, id: string) => {
+  const admin = await requireAdmin(request, env);
+  const body = await parseBody<{ subject?: string; message?: string }>(request);
+  const message = cleanString(body.message, 4000);
+  if (!message) throw new HttpError(400, "Add a reply message", "empty_reply");
+
+  const row = await env.DB.prepare(`SELECT id, kind, status, name, email, notes FROM leads WHERE id = ?`)
+    .bind(id)
+    .first<{ id: string; kind: string; status: string; name: string | null; email: string | null; notes: string | null }>();
+  if (!row) throw new HttpError(404, "Lead not found", "not_found");
+  if (!row.email) throw new HttpError(400, "This lead has no email address", "missing_email");
+
+  if (!env.RESEND_API_KEY) {
+    return json({ ok: true, sent: false, reason: "email_not_configured" });
+  }
+
+  const subject = cleanString(body.subject, 200) || `Re: BCE ${row.kind} enquiry`;
+  const replyTo = row.kind === "careers" ? env.HR_EMAIL || "bce.hr.1990@gmail.com" : undefined;
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
+    body: JSON.stringify({
+      from: env.LEADS_EMAIL_FROM || "BCE Operations <onboarding@resend.dev>",
+      to: [row.email],
+      subject,
+      text: message,
+      ...(replyTo ? { reply_to: replyTo } : {}),
+    }),
+  });
+  if (!res.ok) {
+    const detail = await res.text().catch(() => "");
+    throw new HttpError(502, detail ? `Email provider error: ${detail.slice(0, 140)}` : "Could not send email", "email_failed");
+  }
+
+  const now = nowIso();
+  const entry = `[${now.slice(0, 16).replace("T", " ")} UTC] Replied to ${row.email}:\n${subject}\n${message}`;
+  const nextNotes = row.notes ? `${row.notes}\n\n${entry}` : entry;
+  const nextStatus = row.status === "new" ? "contacted" : row.status;
+  await env.DB.prepare(`UPDATE leads SET status = ?, notes = ?, updated_at = ?, updated_by = ? WHERE id = ?`)
+    .bind(nextStatus, nextNotes, now, admin.email, id)
+    .run();
+  await audit(env, admin, "lead:reply", "leads", id, { to: row.email, subject });
+  return json({ ok: true, sent: true, status: nextStatus, notes: nextNotes });
+};
+
 export const getSettings = async (request: Request, env: Env) => {
   await requireAdmin(request, env);
   const rows = await env.DB.prepare(

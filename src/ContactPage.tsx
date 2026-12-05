@@ -6,6 +6,7 @@ import QuoteCta from "./QuoteCta";
 import ArrowButton from "./ArrowButton";
 import { Turnstile } from "./turnstile";
 import { submitLead } from "./leads";
+import SubmissionFeedback from "./SubmissionFeedback";
 import { siteSettings } from "./siteSettings";
 import { usePageSetup } from "./usePageSetup";
 
@@ -156,6 +157,9 @@ export default function ContactPage() {
         turnstileToken: token,
       });
       setSent(true);
+      setForm({});
+      setToken("");
+      setTurnstileKey((key) => key + 1);
     } catch (err) {
       setError(
         err instanceof Error && err.message
@@ -266,28 +270,6 @@ export default function ContactPage() {
                 className="box-24 rounded-[24px] bg-[#F8F8F9] p-6 sm:p-8 shadow-[0_1px_2px_rgba(16,24,40,0.04)]"
                 style={{ WebkitCornerSmoothing: "60%", cornerSmoothing: "60%" } as Record<string, string>}
               >
-                {sent ? (
-                  <div className="py-10 text-center">
-                    <span className="mx-auto mb-5 flex size-12 items-center justify-center rounded-full bg-[#111] text-white">
-                      <svg viewBox="0 0 16 16" className="size-4 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                        <path d="M3 8l3.5 3.5L13 5" />
-                      </svg>
-                    </span>
-                    <h2 className="text-[22px] sm:text-[26px] font-semibold tracking-[-0.02em] text-[#111]">
-                      Message sent
-                    </h2>
-                    <p className="mt-2 text-[16px] text-[#111]/55 max-w-[320px] mx-auto leading-[1.55]">
-                      Thank you. Our team will be in touch shortly.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={reset}
-                      className="mt-6 inline-flex items-center justify-center rounded-full bg-[#111] px-6 py-3 text-[13px] font-medium text-white transition-colors hover:bg-black"
-                    >
-                      Send another message
-                    </button>
-                  </div>
-                ) : (
                   <form onSubmit={send} noValidate>
                     <h2 className="text-[22px] sm:text-[26px] font-semibold tracking-[-0.02em] text-[#111]">
                       Send us a message
@@ -383,8 +365,15 @@ export default function ContactPage() {
                       </p>
                     </div>
                   </form>
-                )}
               </div>
+              <SubmissionFeedback
+                sending={sending}
+                open={sent}
+                title="Message sent"
+                message="Thank you. Our team will be in touch shortly."
+                buttonLabel="Send another message"
+                onClose={reset}
+              />
             </div>
           </div>
         </section>

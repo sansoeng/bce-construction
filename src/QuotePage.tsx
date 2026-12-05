@@ -8,6 +8,7 @@ import { usePageSetup } from "./usePageSetup";
 import { offerings } from "./company";
 import { Turnstile } from "./turnstile";
 import { submitLead, LEAD_FILE_ACCEPT, LEAD_FILE_LIMIT, describeFileProblem, formatFileSize } from "./leads";
+import SubmissionFeedback from "./SubmissionFeedback";
 
 // Request a Quote (website brief, sections 8 and 9): choose a BCE service first, estimate the concrete with the
 // volume calculator (its result fills the request), then service-specific project details and contact.
@@ -182,15 +183,17 @@ export default function QuotePage() {
         files,
       });
       setSent(message);
+      setForm({});
+      setFiles([]);
+      setFileError("");
       setServerNote(
         files.length ? "Received by BCE with your files. Our team will contact you shortly." : "Received by BCE. Our team will contact you shortly.",
       );
     } catch (err) {
-      setSent(message);
-      setServerNote(
+      setError(
         err instanceof Error && err.message
-          ? `${err.message} You can still copy the request or send it by Telegram below.`
-          : "We could not reach the server. Copy the request or send it by Telegram below.",
+          ? err.message
+          : "We could not send your request. Please call 012 932 700 or message us on Telegram.",
       );
     } finally {
       setSending(false);
@@ -351,27 +354,20 @@ export default function QuotePage() {
             </p>
           )}
           <Turnstile onToken={setToken} resetKey={turnstileKey} action="quote" />
-          <ArrowButton type="submit" label={sending ? "Sending…" : "Prepare my request"} disabled={sending} className="mt-6" />
+          <ArrowButton type="submit" label={sending ? "Sending…" : "Send request"} disabled={sending} className="mt-6" />
           <p className="mt-3 max-w-[34rem] text-[13px] leading-[1.6] text-black/45">
             By sending this request you agree to our{" "}
             <a href="/privacy" className="underline underline-offset-4 hover:text-black">Privacy policy</a>.
           </p>
 
-          {sent && (
-            <div className="qf-sent" role="status">
-              <p className="pd-statement">Your request is ready.</p>
-              <p className="mt-3 text-[1rem] leading-[1.45] text-black/55">
-                {serverNote || "Send it to our team and we’ll come back to you with a quotation."}
-              </p>
-              <pre className="qf-summary">{sent}</pre>
-              <div className="mt-8 flex flex-wrap gap-3">
-                {quoteEmail && <ArrowButton href={`mailto:${quoteEmail}?subject=${encodeURIComponent(`Quotation request: ${biz?.name ?? ""}`)}&body=${encodeURIComponent(sent)}`} label="Send by email" />}
-                {quoteTelegram && <ArrowButton href={`https://t.me/${quoteTelegram}`} label="Open Telegram" />}
-                <ArrowButton label={copied ? "Copied" : "Copy request"} onClick={copy} theme={quoteEmail ? "alpha" : "black"} />
-                <ArrowButton href={tel(phones[0])} label={`Call ${phones[0]}`} theme="alpha" />
-              </div>
-            </div>
-          )}
+          <SubmissionFeedback
+            sending={sending}
+            open={Boolean(sent)}
+            title="Request received"
+            message={serverNote || "Received by BCE. Our team will contact you shortly."}
+            buttonLabel="Done"
+            onClose={() => setSent(null)}
+          />
         </Step>
       </form>
 

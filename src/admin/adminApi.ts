@@ -215,6 +215,14 @@ export const api = {
       method: "PATCH",
       body: JSON.stringify(body),
     }),
+  replyLead: (id: string, body: { subject: string; message: string }) =>
+    request<{ ok: true; sent: boolean; reason?: string; status?: string; notes?: string }>(
+      `/api/admin/leads/${encodeURIComponent(id)}/reply`,
+      {
+        method: "POST",
+        body: JSON.stringify(body),
+      },
+    ),
   deleteLead: (id: string) =>
     request<{ ok: true }>(`/api/admin/leads/${encodeURIComponent(id)}`, { method: "DELETE" }),
 

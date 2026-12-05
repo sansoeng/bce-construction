@@ -3,6 +3,7 @@ import ArrowButton from "./ArrowButton";
 import { Turnstile } from "./turnstile";
 import { submitLead, LEAD_FILE_ACCEPT, describeFileProblem, formatFileSize } from "./leads";
 import { siteSettings } from "./siteSettings";
+import SubmissionFeedback from "./SubmissionFeedback";
 
 // In-page application form for a vacancy: name, contact, a short note and a CV. The CV is stored under `leads/…` in
 // R2 (private) with the lead, and HR gets the same Telegram/email alert as a quotation request. The mailto links on
@@ -79,18 +80,6 @@ export default function ApplyForm({ role }: { role: string }) {
     }
   };
 
-  if (sentTo) {
-    return (
-      <div className="border border-[#111]/10 p-6">
-        <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#FB290E]">Application received</p>
-        <h3 className="mt-3 text-[20px] font-medium leading-snug">Thank you — HR has your application.</h3>
-        <p className="mt-2 max-w-[38ch] text-[15px] leading-[1.6] text-[#111]/55">
-          We will reply to {sentTo} if your experience matches the role. For anything urgent, call 012 932 700.
-        </p>
-      </div>
-    );
-  }
-
   return (
     <form onSubmit={send} noValidate aria-label={`Apply for ${role}`}>
       <div className="grid gap-5 sm:grid-cols-2">
@@ -141,6 +130,15 @@ export default function ApplyForm({ role }: { role: string }) {
         <a href="/privacy" className="underline underline-offset-4 hover:text-[#111]">Privacy policy</a>{" "}
         for how we use candidate information.
       </p>
+
+      <SubmissionFeedback
+        sending={sending}
+        open={Boolean(sentTo)}
+        title="Application received"
+        message="Thank you — HR has your application and will reply if your experience matches the role."
+        buttonLabel="Done"
+        onClose={() => setSentTo("")}
+      />
     </form>
   );
 }

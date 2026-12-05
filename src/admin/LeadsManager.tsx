@@ -38,6 +38,54 @@ const csvEscape = (value: unknown) => {
   return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 };
 
+const IGNORED_PAYLOAD_KEYS = new Set([
+  "kind",
+  "name",
+  "email",
+  "phone",
+  "service",
+  "project",
+  "location",
+  "message",
+  "summary",
+  "source",
+  "files",
+  "turnstileToken",
+  "website",
+]);
+
+const PAYLOAD_LABELS: Record<string, string> = {
+  role: "Role applied for",
+  company: "Company",
+  grade: "Concrete grade",
+  volume: "Estimated volume (m³)",
+  pump: "Pump required",
+  date: "Preferred date",
+  duration: "Duration",
+  piles: "Number of piles",
+  diameter: "Pile diameter",
+  depth: "Pile depth",
+};
+
+const extractLeadExtras = (raw?: string): { label: string; value: string }[] => {
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return [];
+    const out: { label: string; value: string }[] = [];
+    for (const [key, value] of Object.entries(parsed)) {
+      if (IGNORED_PAYLOAD_KEYS.has(key)) continue;
+      if (value === undefined || value === null || value === "") continue;
+      if (typeof value === "object") continue;
+      const label = PAYLOAD_LABELS[key] ?? key.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
+      out.push({ label, value: String(value) });
+    }
+    return out;
+  } catch {
+    return [];
+  }
+};
+
 export default function LeadsManager() {
   const [items, setItems] = useState<Lead[]>([]);
   const [total, setTotal] = useState(0);
@@ -48,6 +96,9 @@ export default function LeadsManager() {
   const [offset, setOffset] = useState(0);
   const [selected, setSelected] = useState<LeadDetail | null>(null);
   const [notes, setNotes] = useState("");
+  const [replySubject, setReplySubject] = useState("");
+  const [replyBody, setReplyBody] = useState("");
+  const [replying, setReplying] = useState(false);
   const [saving, setSaving] = useState(false);
   const [confirmState, setConfirmState] = useState<{
     title: string;
@@ -85,8 +136,45 @@ export default function LeadsManager() {
       const result = await api.getLead(lead.id);
       setSelected(result.lead);
       setNotes(result.lead.notes ?? "");
+      setReplySubject(`Re: BCE ${result.lead.kind} — ${result.lead.name || "Enquiry"}`);
+      setReplyBody("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not open lead");
+    }
+  };
+
+  const sendReply = async () => {
+    if (!selected?.email) return;
+    if (!replyBody.trim()) {
+      toast.error("Write a reply message before sending.");
+      return;
+    }
+    setReplying(true);
+    setError("");
+    try {
+      const result = await api.replyLead(selected.id, {
+        subject: replySubject.trim() || `Re: BCE ${selected.kind} enquiry`,
+        message: replyBody.trim(),
+      });
+      if (result.sent) {
+        toast.success(`Email sent to ${selected.email}.`);
+        setReplyBody("");
+        setSelected({
+          ...selected,
+          status: result.status ?? selected.status,
+          notes: result.notes ?? selected.notes,
+        });
+        if (result.notes !== undefined) setNotes(result.notes);
+        await load(offset);
+      } else {
+        toast.info("Email provider not configured — opening your Mail app instead.");
+        const mailto = `mailto:${selected.email}?subject=${encodeURIComponent(replySubject.trim())}&body=${encodeURIComponent(replyBody.trim())}`;
+        window.open(mailto, "_blank");
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not send email reply");
+    } finally {
+      setReplying(false);
     }
   };
 
@@ -291,7 +379,9 @@ export default function LeadsManager() {
                 <Detail label="Location" value={selected.location} />
                 <Detail label="Received" value={formatDate(selected.created_at)} />
                 <Detail label="Source" value={selected.source} />
-                <Detail label="User agent" value={selected.user_agent} />
+                {extractLeadExtras(selected.payload).map((extra) => (
+                  <Detail key={extra.label} label={extra.label} value={extra.value} />
+                ))}
               </div>
               <div>
                 <p className="adm-label">Message</p>
@@ -335,18 +425,42 @@ export default function LeadsManager() {
                 );
               })()}
               <Separator />
-              <div>
-                <p className="adm-label">Original payload</p>
-                <pre className="adm-code mt-1 max-h-52 overflow-auto">
-                  {(() => {
-                    try {
-                      return JSON.stringify(JSON.parse(selected.payload ?? "{}"), null, 2);
-                    } catch {
-                      return selected.payload ?? "—";
-                    }
-                  })()}
-                </pre>
-              </div>
+              {selected.email ? (
+                <div className="flex flex-col gap-3">
+                  <p className="adm-label">Reply by email ({selected.email})</p>
+                  <TextInput
+                    value={replySubject}
+                    onChange={(event) => setReplySubject(event.target.value)}
+                    placeholder="Email subject"
+                  />
+                  <TextArea
+                    rows={4}
+                    value={replyBody}
+                    onChange={(event) => setReplyBody(event.target.value)}
+                    placeholder={`Write your reply to ${selected.name || selected.email}…`}
+                  />
+                  <div className="adm-actions">
+                    <Button variant="primary" onClick={() => void sendReply()} disabled={replying || !replyBody.trim()}>
+                      {replying ? "Sending…" : "Send email"}
+                    </Button>
+                    <a
+                      href={`mailto:${selected.email}?subject=${encodeURIComponent(replySubject)}&body=${encodeURIComponent(replyBody)}`}
+                      className="inline-flex items-center px-2 text-[12.5px] text-[color:var(--adm-blue)] hover:underline"
+                    >
+                      Open in Mail app ↗
+                    </a>
+                  </div>
+                </div>
+              ) : (
+                <p className="text-[12.5px] text-[color:var(--adm-faint)]">
+                  No email address provided — contact via{" "}
+                  {selected.phone ? (
+                    <a href={`tel:${selected.phone.replace(/\s/g, "")}`} className="text-[color:var(--adm-blue)] hover:underline">
+                      {selected.phone}
+                    </a>
+                  ) : "phone"}.
+                </p>
+              )}
             </div>
             <div className="flex flex-col gap-4">
               <label className="adm-field">

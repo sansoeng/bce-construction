@@ -19,6 +19,7 @@ import {
   publishStaging,
   putSettings,
   reorderContent,
+  replyLead,
   revalidate,
   upsertContent,
 } from "./routes/admin";
@@ -148,6 +149,9 @@ const route = async (request: Request, env: Env, ctx: ExecutionContext): Promise
       return serveLeadFile(request, env, tail.slice(2).join("/"));
     }
     if (tail[0] === "leads" && !tail[1] && method === "GET") return listLeads(request, env);
+    if (tail[0] === "leads" && tail[1] && tail[2] === "reply" && method === "POST") {
+      return replyLead(request, env, tail[1]);
+    }
     if (tail[0] === "leads" && tail[1]) {
       if (method === "GET") return getLead(request, env, tail[1]);
       if (method === "PATCH") return patchLead(request, env, tail[1]);
