@@ -1484,7 +1484,7 @@ html.ls-lock body { overflow: hidden; }
   background: transparent;
   color: rgb(17 17 17 / .55);
   font-family: var(--cg-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1;
   text-transform: uppercase;
@@ -1505,7 +1505,7 @@ html.ls-lock body { overflow: hidden; }
   position: relative;
   color: inherit;
   font-family: var(--cg-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1;
   text-transform: uppercase;
@@ -1576,7 +1576,7 @@ html.ls-lock body { overflow: hidden; }
 .cg-nav-main {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 14px;
   padding: 8px 0;
   min-width: 0;
 }
@@ -1586,16 +1586,18 @@ html.ls-lock body { overflow: hidden; }
   display: flex;
   align-items: center;
   gap: 24px;
-  padding: 9px 18px;
+  height: 44px;
+  padding: 0 20px;
   border-radius: 4px;
   background: #F0F1F5;
-  transition: background-color .3s ease, padding .3s ease;
+  transition: background-color .3s ease, padding .3s ease, height .3s ease;
 }
 .cg-nav.is-white .cg-nav-links {
   background: #fff;
 }
 .cg-nav.is-scrolled .cg-nav-links {
-  padding: 7px 16px;
+  height: 44px;
+  padding: 0 18px;
 }
 
 .cg-nav-item {
@@ -1611,7 +1613,7 @@ html.ls-lock body { overflow: hidden; }
   padding: 4px 0;
   color: #111;
   font-family: var(--cg-mono);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1;
   letter-spacing: 0;
@@ -1650,7 +1652,7 @@ html.ls-lock body { overflow: hidden; }
 }
 
 /* Get a quote CTA uses the site's ArrowButton (.fg-btn). */
-.cg-nav .cg-quote { flex: none; }
+.cg-nav .cg-quote { flex: none; height: 44px !important; }
 
 /* Scrolled compact language pill (kept hidden now that .cg-top-bar stays visible on desktop scroll-up). */
 .cg-second-bar {
@@ -1796,9 +1798,9 @@ html.ls-lock body { overflow: hidden; }
 @media (max-width: 1279px) {
   .cg-top-menu { gap: 18px; }
   .cg-nav-main { gap: 14px; }
-  .cg-nav-links { gap: 14px; padding: 7px 14px; }
-  .cg-link { font-size: 12px; }
-  .cg-top-link { font-size: 11px; }
+  .cg-nav-links { gap: 14px; padding: 0 14px; }
+  .cg-link { font-size: 12.5px; }
+  .cg-top-link { font-size: 11.5px; }
 }
 @media (max-width: 1023px) {
   .cg-nav-links,
