@@ -641,18 +641,17 @@ a.kp-item:focus-visible .kp-name {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   color: var(--paper);
-  border: 1px solid rgb(255 255 255 / .22);
+  border: none;
   box-shadow: none;
   cursor: pointer;
   user-select: none;
   white-space: nowrap;
   vertical-align: middle;
-  transition: background-color 0.75s cubic-bezier(0.22, 1, 0.36, 1), color 0.75s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+  transition: background-color 0.75s cubic-bezier(0.22, 1, 0.36, 1), color 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (hover: hover) {
   .fg-btn.is-glass:hover {
     background-color: rgba(45, 54, 66, 0.95);
-    border-color: rgb(255 255 255 / .42);
     color: var(--paper);
   }
 }
@@ -5486,12 +5485,13 @@ a.post-tile:focus-visible .post-tile__image { transform: scale(1.06); }
 .fg-btn.is-outline,
 .fg-btn.is-alpha,
 .fg-btn.is-outline-white {
-  --btn-bg: var(--ink);
-  --btn-border: var(--ink);
-  --btn-bg-hover: var(--ink-hover);
-  --btn-border-hover: var(--ink-hover);
-  --btn-fg: var(--paper);
-  --btn-fg-hover: var(--paper);
+  /* Primary: light-grey fill, no stroke; hover floods pure black with white type. */
+  --btn-bg: #f3f3f3;
+  --btn-border: transparent;
+  --btn-fg: var(--ink-editorial);
+  --btn-bg-hover: #000;
+  --btn-border-hover: #000;
+  --btn-fg-hover: #fff;
   height: 32px !important;
   padding: 0 16px;
   border: 0;
@@ -5513,36 +5513,25 @@ a.post-tile:focus-visible .post-tile__image { transform: scale(1.06); }
   transition: color 0.4s ease 0.2s, border-color 0.3s cubic-bezier(0, 0.25, 0, 1) calc(0.3s / 1.8);
 }
 
+/* Secondary on light grounds: stroke only, no fill; hover floods black. */
 .fg-btn.is-outline,
 .fg-btn.is-alpha {
-  --btn-bg: rgb(255 255 255 / .78);
-  --btn-border: rgb(17 17 17 / .38);
+  --btn-bg: transparent;
+  --btn-border: rgb(17 17 17 / .45);
   --btn-fg: var(--ink-editorial);
-  --btn-bg-hover: var(--ink);
-  --btn-border-hover: var(--ink);
-  --btn-fg-hover: var(--paper);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  --btn-bg-hover: #000;
+  --btn-border-hover: #000;
+  --btn-fg-hover: #fff;
 }
 
-.fg-btn.is-white {
-  --btn-bg: var(--paper);
-  --btn-border: var(--paper);
-  --btn-fg: var(--ink-editorial);
-  --btn-bg-hover: var(--ink);
-  --btn-border-hover: rgb(255 255 255 / .8);
-  --btn-fg-hover: var(--paper);
-}
-
+/* Secondary over photos and dark solid grounds: white stroke only, no fill; hover floods white. */
 .fg-btn.is-outline-white {
-  --btn-bg: rgb(17 17 17 / .38);
-  --btn-border: rgb(255 255 255 / .65);
+  --btn-bg: transparent;
+  --btn-border: rgb(255 255 255 / .7);
   --btn-fg: var(--paper);
-  --btn-bg-hover: var(--paper);
-  --btn-border-hover: var(--paper);
+  --btn-bg-hover: #fff;
+  --btn-border-hover: #fff;
   --btn-fg-hover: var(--ink-editorial);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 
 .fg-btn.is-black::before,
@@ -5709,12 +5698,19 @@ html[lang="km"] .fg-btn.is-outline-white {
 /* Contact and careers forms: the shared button skin defaults to light grey, so the send actions get a true black fill
    (#111, the site's ink) with white type, keeping the same two-layer sweep on hover. */
 .fg-btn.is-black.contact-send,
-.fg-btn.is-black.apply-send {
+.fg-btn.is-black.apply-send,
+.fg-btn.is-black.form-send {
+  /* Third button: sits on the grey form panels (Contact, Quotation, Careers). Black at rest, white on hover. */
   --btn-bg: #111;
-  --btn-bg-hover: #000;
+  --btn-border: #111;
   --btn-fg: #fff;
-  --btn-fg-hover: #fff;
+  --btn-bg-hover: #fff;
+  --btn-border-hover: #111;
+  --btn-fg-hover: var(--ink-editorial);
 }
+.fg-btn.contact-send:disabled,
+.fg-btn.apply-send:disabled,
+.fg-btn.form-send:disabled { opacity: .5; cursor: not-allowed; }
 
 /* Wide CTA card (harkcap.com's "Our Story" / "Explore Our Solutions" buttons), used only by the homepage's
    "See more about us" and "Explore Quality & HSE" actions: 120px tall, full column width, 16px padding, the label
@@ -5739,19 +5735,10 @@ html[lang="km"] .fg-btn.is-outline-white {
   width: 100%;
   max-width: 440px;
 }
-.fg-btn.is-tile.is-black {
-  --btn-bg: #f3f3f3;
-  --btn-border: rgb(17 17 17 / .12);
-  --btn-fg: var(--ink-editorial);
-  --btn-bg-hover: var(--ink);
-  --btn-border-hover: var(--ink);
-  --btn-fg-hover: var(--paper);
-}
-/* The HSE action sits on the dark commitments photo, so its card is the outline form of harkcap's button:
-   hairline rule, subtle dark translucent backing over photo, white label; hover floods it white. */
+/* The HSE action sits on the dark commitments photo: the secondary white stroke, no fill; hover floods it white. */
 .fg-btn.is-tile.is-outline-white {
-  --btn-bg: rgb(17 17 17 / .36);
-  --btn-border: rgb(255 255 255 / .55);
+  --btn-bg: transparent;
+  --btn-border: rgb(255 255 255 / .7);
   --btn-fg: var(--paper);
   --btn-bg-hover: var(--paper);
   --btn-border-hover: var(--paper);

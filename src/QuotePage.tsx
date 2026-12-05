@@ -275,7 +275,7 @@ export default function QuotePage() {
                   <p className="qf-result-num" aria-live="polite">{total.toFixed(2)}<span className="pd-unit">m³</span></p>
                   {withWaste && num(waste) > 0 && base > 0 && <p className="text-[.9rem] text-black/45">{base.toFixed(2)} m³ + {waste}% wastage</p>}
                 </div>
-                <ArrowButton label="Use in my request" onClick={useVolume} disabled={total <= 0} className="qf-use" />
+                <ArrowButton label="Use in my request" onClick={useVolume} disabled={total <= 0} className="qf-use form-send" />
               </div>
             </div>
           </Step>
@@ -354,7 +354,7 @@ export default function QuotePage() {
             </p>
           )}
           <Turnstile onToken={setToken} resetKey={turnstileKey} action="quote" />
-          <ArrowButton type="submit" label={sending ? "Sending…" : "Send request"} disabled={sending} className="mt-6" />
+          <ArrowButton type="submit" label={sending ? "Sending…" : "Send request"} disabled={sending} className="mt-6 form-send" />
           <p className="mt-3 max-w-[34rem] text-[13px] leading-[1.6] text-black/45">
             By sending this request you agree to our{" "}
             <a href="/privacy" className="underline underline-offset-4 hover:text-black">Privacy policy</a>.

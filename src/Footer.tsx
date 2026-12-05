@@ -242,20 +242,14 @@ export default function Footer({ phones, tel, base = "" }: { phones: string[]; t
                   target="_blank"
                   rel="noopener"
                   aria-label={`Scan or open Telegram @${telegram}`}
-                  className="ft-telegram-qr mt-3 inline-flex items-center gap-3 rounded-[12px] border border-white/15 bg-white/5 p-2 pr-3.5 transition-colors hover:border-white/35 hover:bg-white/10"
+                  className="ft-telegram-qr mt-4 block w-fit rounded-[12px] bg-white p-2.5 transition-opacity hover:opacity-90"
                 >
-                  <span className="block size-14 shrink-0 overflow-hidden rounded-[8px] bg-white p-1">
-                    <img
-                      src="/Image/bce/telegram-qr.jpg"
-                      alt={`Telegram QR code for @${telegram}`}
-                      className="size-full object-contain"
-                      loading="lazy"
-                    />
-                  </span>
-                  <span className="flex flex-col text-left">
-                    <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-white/55">Telegram QR</span>
-                    <span className="mt-0.5 text-[13px] font-medium text-white">@{telegram}</span>
-                  </span>
+                  <img
+                    src="/Image/bce/telegram-qr.jpg"
+                    alt={`Telegram QR code for @${telegram}`}
+                    className="block size-32 object-contain"
+                    loading="lazy"
+                  />
                 </a>
               </div>
             </div>

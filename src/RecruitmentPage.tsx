@@ -1,5 +1,5 @@
 import { siteSettings } from "./siteSettings";
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import SiteHeader from "./SiteHeader";
 import Footer from "./Footer";
 import FluidCursor from "./FluidCursor";
@@ -185,30 +185,42 @@ export default function RecruitmentPage() {
     applyPageSeo(currentJob ? `${currentJob.title} | BCE Careers` : translate("Construction Jobs in Battambang | BCE Careers"));
   }, [currentJob]);
 
+  // Jump to the top of the new view once it has rendered. Scrolling before React commits left the job page at the
+  // list's scroll offset (landing mid-page), and Lenis ignores scrollTo while locked unless forced.
   const scrollTop = () => {
     const lenis = (
-      window as unknown as { __lenis?: { scrollTo: (target: number, opts?: { immediate?: boolean }) => void } }
+      window as unknown as {
+        __lenis?: { scrollTo: (target: number, opts?: { immediate?: boolean; force?: boolean }) => void } | null;
+      }
     ).__lenis;
-    if (lenis) lenis.scrollTo(0, { immediate: true });
-    else window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
+    lenis?.scrollTo(0, { immediate: true, force: true });
   };
+  const pendingTop = useRef(false);
+  useLayoutEffect(() => {
+    if (!pendingTop.current) return;
+    pendingTop.current = false;
+    scrollTop();
+    const raf = requestAnimationFrame(scrollTop);
+    return () => cancelAnimationFrame(raf);
+  }, [selectedJobId]);
 
   const selectJob = (id: string) =>
     transitionView(() => {
+      pendingTop.current = true;
       setSelectedJobId(id);
       const url = new URL(window.location.href);
       url.searchParams.set("job", id);
       window.history.pushState(null, "", url.toString());
-      scrollTop();
     });
 
   const backToList = () =>
     transitionView(() => {
+      pendingTop.current = true;
       setSelectedJobId(null);
       const url = new URL(window.location.href);
       url.searchParams.delete("job");
       window.history.pushState(null, "", url.toString());
-      scrollTop();
     });
 
   const filtered = useMemo(() => openVacancies.filter((v) => group === "All roles" || groupOf(v) === group), [group, openVacancies]);

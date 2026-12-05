@@ -115,8 +115,21 @@ export default function SiteHeader({ base = "" }: SiteHeaderProps) {
       setHasDarkHero(darkAtTop);
     };
     checkHero();
-    const raf = requestAnimationFrame(checkHero);
-    return () => cancelAnimationFrame(raf);
+    let raf = requestAnimationFrame(checkHero);
+    // Pages that swap views in place (e.g. Careers list → job detail) change whether a dark hero sits under the
+    // header, so re-check whenever the page height changes or history moves.
+    const recheck = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(checkHero);
+    };
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(recheck) : null;
+    observer?.observe(document.body);
+    addEventListener("popstate", recheck);
+    return () => {
+      cancelAnimationFrame(raf);
+      observer?.disconnect();
+      removeEventListener("popstate", recheck);
+    };
   }, []);
 
   // Track scroll position and direction: stay visible at top, hide on scroll down, stick back on scroll up.

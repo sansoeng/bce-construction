@@ -241,7 +241,7 @@ export default function ContactPage() {
                   target="_blank"
                   rel="noopener"
                   aria-label={`Scan or open Telegram @${telegram}`}
-                  className="mt-4 inline-flex flex-col items-center rounded-[14px] border border-[#111]/10 bg-white p-2.5 shadow-xs transition-colors hover:border-[#111]/25"
+                  className="mt-4 inline-flex rounded-[14px] border border-[#111]/10 bg-white p-2.5 transition-colors hover:border-[#111]/25"
                 >
                   <img
                     src="/Image/bce/telegram-qr.jpg"
@@ -249,7 +249,6 @@ export default function ContactPage() {
                     className="size-28 rounded-[8px] object-contain"
                     loading="lazy"
                   />
-                  <span className="mt-1.5 text-[11px] font-medium text-[#111]/55">Scan to chat on Telegram</span>
                 </a>
               </ChannelCard>
 
