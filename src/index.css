@@ -1459,8 +1459,8 @@ html.ls-lock body { overflow: hidden; }
   transition: padding .3s ease;
 }
 .cg-nav.is-scrolled .cg-wrap {
-  padding-top: 0;
-  padding-bottom: 0;
+  padding-top: 8px;
+  padding-bottom: 6px;
 }
 
 /* ── Top utility bar ──────────────────────────────────────────────────────── */
@@ -1473,13 +1473,6 @@ html.ls-lock body { overflow: hidden; }
   margin-bottom: 4px;
   overflow: visible;
   transition: max-height .35s ease, opacity .25s ease, margin-bottom .35s ease;
-}
-.cg-nav.is-scrolled .cg-top-bar {
-  max-height: 0;
-  opacity: 0;
-  margin-bottom: 0;
-  overflow: hidden;
-  pointer-events: none;
 }
 
 .cg-top-menu {
@@ -1606,7 +1599,7 @@ html.ls-lock body { overflow: hidden; }
 /* Get a quote CTA uses the site's ArrowButton (.fg-btn). */
 .cg-nav .cg-quote { flex: none; }
 
-/* Scrolled compact language pill sitting beside CTA once .cg-top-bar collapses. */
+/* Scrolled compact language pill (kept hidden now that .cg-top-bar stays visible on desktop scroll-up). */
 .cg-second-bar {
   display: none;
   align-items: center;
@@ -1615,7 +1608,6 @@ html.ls-lock body { overflow: hidden; }
   background: #F0F1F5;
   color: #000;
 }
-.cg-nav.is-scrolled .cg-second-bar { display: inline-flex; }
 
 /* Mobile/tablet MENU trigger (<1024px): 7x7 dot + uppercase mono label. */
 .cg-mobile-toggle {
@@ -1760,6 +1752,13 @@ html.ls-lock body { overflow: hidden; }
   .cg-second-bar { display: none !important; }
   .cg-mobile-toggle { display: inline-flex; }
   .cg-top-bar { justify-content: center; margin-bottom: 10px; }
+  .cg-nav.is-scrolled .cg-top-bar {
+    max-height: 0;
+    opacity: 0;
+    margin-bottom: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
   .cg-top-menu {
     width: 100%;
     flex-wrap: wrap;
