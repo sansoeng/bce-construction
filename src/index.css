@@ -5765,6 +5765,7 @@ html[lang="km"] .fg-btn.is-outline-white {
   --btn-fg-hover: var(--ink-editorial);
 }
 .cg-nav .fg-btn.cg-quote {
+  --button-h: 44px;
   height: 44px !important;
   min-height: 44px !important;
   padding: 0 18px;

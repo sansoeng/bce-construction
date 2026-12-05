@@ -280,7 +280,6 @@ export default function SiteHeader({ base = "" }: SiteHeaderProps) {
                 label="Get a quote"
                 theme={isWhite ? "outline-white" : "outline"}
                 className="cg-quote"
-                style={{ height: 44, minHeight: 44 }}
               />
 
               {/* Revealed on scroll when the top bar collapses so language toggle stays reachable */}
