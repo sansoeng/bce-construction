@@ -111,7 +111,7 @@ export default function QualityPage({ fromCapabilities = false }: { fromCapabili
   const materialSlides = dedupeSlides([
     { src: unsplash(quality.materials.image, 1200), alt: quality.materials.imageAlt },
     { src: unsplash("/Image/bce/about-zoom-batching.webp", 1200), alt: "BCE batching plant silos and material hoppers" },
-    { src: unsplash("/Image/bce/pile-reinforcement.webp", 1200), alt: "Certified reinforcement steel prepared on site" },
+    { src: unsplash("/Image/bce/photos/pile-reinforcement.webp", 1200), alt: "Certified reinforcement steel prepared on site" },
     { src: unsplash("/Image/bce/cert_mix_design.webp", 1200), alt: "Certified mix design specimens" },
   ]);
   const engineeringSlides = dedupeSlides([
