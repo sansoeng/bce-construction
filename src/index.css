@@ -1459,7 +1459,7 @@ html.ls-lock body { overflow: hidden; }
   transition: padding .3s ease;
 }
 .cg-nav.is-scrolled .cg-wrap {
-  padding-top: 8px;
+  padding-top: 6px;
   padding-bottom: 6px;
 }
 
@@ -1492,6 +1492,12 @@ html.ls-lock body { overflow: hidden; }
 }
 .cg-nav.is-white .cg-top-menu {
   background: #fff;
+}
+.cg-nav.is-scrolled .cg-top-bar {
+  margin-bottom: 2px;
+}
+.cg-nav.is-scrolled .cg-top-menu {
+  padding: 7px 16px;
 }
 
 .cg-top-link {
@@ -1539,8 +1545,8 @@ html.ls-lock body { overflow: hidden; }
   transition: height .3s ease, min-height .3s ease;
 }
 .cg-nav.is-scrolled .cg-bottom-row {
-  height: 64px;
-  min-height: 64px;
+  height: 46px;
+  min-height: 46px;
 }
 
 .cg-logo {
