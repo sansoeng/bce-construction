@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 // Full-screen project gallery viewer, after kononenkogroup.com's work pages: clicking any project photo opens a dark
 // stage that wipes up from the bottom. Counter and caption on top, the photo contained in the middle, thumbnails
@@ -92,7 +93,7 @@ export default function Lightbox({ items, index, onIndex, onClose }: {
 
   if (!mounted) return null;
 
-  return (
+  return createPortal(
     <div
       className={`lb${shown ? " is-open" : ""}`}
       role="dialog"
@@ -136,6 +137,7 @@ export default function Lightbox({ items, index, onIndex, onClose }: {
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
