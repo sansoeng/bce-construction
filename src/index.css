@@ -641,17 +641,18 @@ a.kp-item:focus-visible .kp-name {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   color: var(--paper);
-  border: none;
+  border: 1px solid rgb(255 255 255 / .22);
   box-shadow: none;
   cursor: pointer;
   user-select: none;
   white-space: nowrap;
   vertical-align: middle;
-  transition: background-color 0.75s cubic-bezier(0.22, 1, 0.36, 1), color 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 0.75s cubic-bezier(0.22, 1, 0.36, 1), color 0.75s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
 }
 @media (hover: hover) {
   .fg-btn.is-glass:hover {
     background-color: rgba(45, 54, 66, 0.95);
+    border-color: rgb(255 255 255 / .42);
     color: var(--paper);
   }
 }
@@ -5485,10 +5486,12 @@ a.post-tile:focus-visible .post-tile__image { transform: scale(1.06); }
 .fg-btn.is-outline,
 .fg-btn.is-alpha,
 .fg-btn.is-outline-white {
-  --btn-bg: #f3f3f3;
-  --btn-bg-hover: #000;
-  --btn-fg: var(--ink-editorial);
-  --btn-fg-hover: #fff;
+  --btn-bg: var(--ink);
+  --btn-border: var(--ink);
+  --btn-bg-hover: var(--ink-hover);
+  --btn-border-hover: var(--ink-hover);
+  --btn-fg: var(--paper);
+  --btn-fg-hover: var(--paper);
   height: 32px !important;
   padding: 0 16px;
   border: 0;
@@ -5512,15 +5515,34 @@ a.post-tile:focus-visible .post-tile__image { transform: scale(1.06); }
 
 .fg-btn.is-outline,
 .fg-btn.is-alpha {
-  --btn-bg: transparent;
-  --btn-border: rgb(17 17 17 / .3);
+  --btn-bg: rgb(255 255 255 / .78);
+  --btn-border: rgb(17 17 17 / .38);
   --btn-fg: var(--ink-editorial);
+  --btn-bg-hover: var(--ink);
+  --btn-border-hover: var(--ink);
+  --btn-fg-hover: var(--paper);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.fg-btn.is-white {
+  --btn-bg: var(--paper);
+  --btn-border: var(--paper);
+  --btn-fg: var(--ink-editorial);
+  --btn-bg-hover: var(--ink);
+  --btn-border-hover: rgb(255 255 255 / .8);
+  --btn-fg-hover: var(--paper);
 }
 
 .fg-btn.is-outline-white {
-  --btn-bg: transparent;
-  --btn-border: rgb(255 255 255 / .45);
+  --btn-bg: rgb(17 17 17 / .38);
+  --btn-border: rgb(255 255 255 / .65);
   --btn-fg: var(--paper);
+  --btn-bg-hover: var(--paper);
+  --btn-border-hover: var(--paper);
+  --btn-fg-hover: var(--ink-editorial);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .fg-btn.is-black::before,
@@ -5541,11 +5563,6 @@ a.post-tile:focus-visible .post-tile__image { transform: scale(1.06); }
   pointer-events: none;
 }
 
-.fg-btn.is-white {
-  --btn-bg-hover: #000;
-  --btn-fg-hover: #fff;
-}
-
 .fg-btn.is-black::before,
 .fg-btn.is-white::before,
 .fg-btn.is-outline::before,
@@ -5554,7 +5571,7 @@ a.post-tile:focus-visible .post-tile__image { transform: scale(1.06); }
   background: var(--btn-bg);
   border: 1px solid var(--btn-border, transparent);
   transform: scale(1);
-  transition: transform 0.3s cubic-bezier(0, 0.25, 0, 1) calc(0.3s / 1.8);
+  transition: transform 0.3s cubic-bezier(0, 0.25, 0, 1) calc(0.3s / 1.8), border-color 0.2s ease;
 }
 
 .fg-btn.is-black::after,
@@ -5563,6 +5580,7 @@ a.post-tile:focus-visible .post-tile__image { transform: scale(1.06); }
 .fg-btn.is-alpha::after,
 .fg-btn.is-outline-white::after {
   background: var(--btn-bg-hover);
+  border: 1px solid var(--btn-border-hover, var(--btn-bg-hover));
   transform: translateY(calc(100% + 1px));
   transition: transform 0.3s cubic-bezier(0.9, 0, 1, 1);
 }
@@ -5619,7 +5637,7 @@ a.post-tile:focus-visible .post-tile__image { transform: scale(1.06); }
   .fg-btn.is-outline-white:hover {
     color: var(--btn-fg-hover) !important;
     background: transparent !important;
-    border-color: #000 !important;
+    border-color: transparent !important;
     transform: none !important;
     box-shadow: none !important;
   }
@@ -5630,6 +5648,7 @@ a.post-tile:focus-visible .post-tile__image { transform: scale(1.06); }
   .fg-btn.is-alpha:hover::before,
   .fg-btn.is-outline-white:hover::before {
     transform: scale(0.9);
+    border-color: transparent;
     transition-delay: 0s;
     transition-timing-function: cubic-bezier(0.9, 0, 1, 1);
   }
@@ -5720,14 +5739,23 @@ html[lang="km"] .fg-btn.is-outline-white {
   width: 100%;
   max-width: 440px;
 }
+.fg-btn.is-tile.is-black {
+  --btn-bg: #f3f3f3;
+  --btn-border: rgb(17 17 17 / .12);
+  --btn-fg: var(--ink-editorial);
+  --btn-bg-hover: var(--ink);
+  --btn-border-hover: var(--ink);
+  --btn-fg-hover: var(--paper);
+}
 /* The HSE action sits on the dark commitments photo, so its card is the outline form of harkcap's button:
-   hairline rule, no fill, white label; hover floods it white. */
+   hairline rule, subtle dark translucent backing over photo, white label; hover floods it white. */
 .fg-btn.is-tile.is-outline-white {
-  --btn-bg: transparent;
-  --btn-border: rgb(255 255 255 / .45);
+  --btn-bg: rgb(17 17 17 / .36);
+  --btn-border: rgb(255 255 255 / .55);
   --btn-fg: var(--paper);
-  --btn-bg-hover: #000;
-  --btn-fg-hover: #fff;
+  --btn-bg-hover: var(--paper);
+  --btn-border-hover: var(--paper);
+  --btn-fg-hover: var(--ink-editorial);
 }
 
 /* Coverage page (/?coverage): the homepage map's information as a detail page — the figures on the ink ground, an
