@@ -159,7 +159,6 @@ const KM: Record<string, string> = {
   "Methods & standards": "វិធីសាស្ត្រ និងស្តង់ដារ",
   "PPE on every site": "ឧបករណ៍ការពារនៅគ្រប់ការដ្ឋាន",
   "Inspections & reporting": "ការត្រួតពិនិត្យ និងរបាយការណ៍",
-  "Application received": "បានទទួលពាក្យសុំ",
   "Thank you — HR has your application.": "សូមអរគុណ — ផ្នែកធនធានមនុស្សបានទទួលពាក្យសុំរបស់អ្នក។",
   "CV / résumé": "ប្រវត្តិរូប / CV",
   "Experience summary": "សេចក្តីសង្ខេបបទពិសោធន៍",
@@ -434,7 +433,6 @@ const KM: Record<string, string> = {
   "Language selection": "ជ្រើសរើសភាសា",
 
   // Footer & Company
-  "Company": "ក្រុមហ៊ុន",
   "Our businesses": "អាជីវកម្មរបស់យើង",
   "Capabilities": "សមត្ថភាពបច្ចេកទេស",
   "Technical capabilities": "សមត្ថភាពបច្ចេកទេស",
