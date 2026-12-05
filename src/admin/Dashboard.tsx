@@ -117,11 +117,13 @@ export default function Dashboard({ me, onNavigate }: { me: Me; onNavigate: (has
   const newLeads = overview.leads.byStatus.new ?? 0;
   const today = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 
-  const chartData = Object.values(SCHEMAS).map((schema) => ({
-    name: schema.label.replace(" pages", "").replace(" services", ""),
-    live: overview.counts[schema.type]?.published ?? 0,
-    staged: overview.counts[schema.type]?.staged ?? 0,
-  }));
+  const chartData = Object.values(SCHEMAS)
+    .filter((schema) => !schema.storageType)
+    .map((schema) => ({
+      name: schema.label.replace(" pages", "").replace(" services", ""),
+      live: overview.counts[schema.type]?.published ?? 0,
+      staged: overview.counts[schema.type]?.staged ?? 0,
+    }));
   const chartConfig = {
     live: { label: "Live", color: "#111111" },
     staged: { label: "Staged", color: "#293e8a" },

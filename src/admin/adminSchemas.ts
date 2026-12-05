@@ -60,6 +60,12 @@ export type ContentSchema = {
   singleton?: boolean;
   /** Split the editor cards into tabs instead of one long scroll. */
   tabs?: boolean;
+  /** Underlying D1 document type when this editor manages a slice of another singleton (e.g. fleet inside quality). */
+  storageType?: string;
+  /** Property key inside the parent D1 document edited by this schema. */
+  sliceKey?: string;
+  /** Hide from top-level sidebar navigation (e.g. Home services, edited inside Homepage). */
+  hiddenFromNav?: boolean;
 };
 
 const projectCategories = [
@@ -101,6 +107,7 @@ export const SCHEMAS: Record<string, ContentSchema> = {
     icon: "◫",
     titleKey: "name",
     slugKey: "slug",
+    hiddenFromNav: true,
     defaults: () => ({
       slug: "",
       name: "",
@@ -292,6 +299,7 @@ export const SCHEMAS: Record<string, ContentSchema> = {
     icon: "▤",
     titleKey: "name",
     slugKey: "slug",
+    hiddenFromNav: true,
     defaults: () => ({
       slug: "",
       name: "",
@@ -364,6 +372,7 @@ export const SCHEMAS: Record<string, ContentSchema> = {
     icon: "▦",
     titleKey: "name",
     slugKey: "slug",
+    hiddenFromNav: true,
     defaults: () => ({
       slug: "",
       name: "",
@@ -404,21 +413,17 @@ export const SCHEMAS: Record<string, ContentSchema> = {
     defaults: () => ({ ...(JSON.parse(JSON.stringify(DEFAULT_QUALITY)) as Record<string, unknown>), title: "Quality, capability & HSE", slug: "home" }),
     skipKm: ["title", "slug"],
     sections: [
-      { id: "cover", title: "Cover", hint: "The banner label, headline and photo at the top of the page.", keys: ["title", "slug", "cover"] },
+      { id: "cover", title: "Cover", hint: "The banner label, headline and photo at the top of the page.", keys: ["cover"] },
       { id: "intro", title: "Introduction", hint: "The grey label, the opening statement and the on-page index.", keys: ["intro"] },
       { id: "laboratory", title: "Laboratory & QA", hint: "The laboratory copy, the five-step process, what the lab tests and its photo.", keys: ["laboratory"] },
       { id: "materials", title: "Raw material certificates", hint: "The certified materials and the photo beside them.", keys: ["materials"] },
       { id: "calibration", title: "Calibration", hint: "The calibrated equipment list.", keys: ["calibration"] },
       { id: "hse", title: "HSE commitment", hint: "The statements and the pinned photo shown with each one.", keys: ["hse"] },
       { id: "hse-practice", title: "HSE in practice", hint: "Methods and standards, PPE and inspections shown beneath the commitments.", keys: ["hsePractice"] },
-      { id: "fleet", title: "Equipment & fleet", hint: "Every /fleet section: key figures, fleet by job and maintenance.", keys: ["fleet"] },
       { id: "engineering", title: "Engineering", hint: "Team size, engineers and coverage.", keys: ["engineering"] },
       { id: "documents", title: "Documents & grades", hint: "The mix design, licence and certificate cards, the concrete grades section, and the request link.", keys: ["documents"] },
     ],
     fields: [
-      { key: "title", label: "Document title", type: "text", hint: "Shown in the admin list only; the page reads the fields below.", locale: false },
-      { key: "slug", label: "URL slug", type: "text", hint: "Keep this as “quality”.", locale: false },
-
       { key: "cover", label: "", type: "group", fields: [
         { key: "label", label: "Section label", type: "text" },
         { key: "title", label: "Headline", type: "text", wide: true },
@@ -481,42 +486,6 @@ export const SCHEMAS: Record<string, ContentSchema> = {
         ] },
       ] },
 
-      { key: "fleet", label: "", type: "group", fields: [
-        { key: "kicker", label: "Kicker", type: "text" },
-        { key: "title", label: "Heading", type: "text" },
-        { key: "image", label: "Photo", type: "image", wide: true, aspect: "16 / 9" },
-        { key: "imageAlt", label: "Photo alt text", type: "text", wide: true },
-        { key: "copy", label: "Copy", type: "list", hint: "One paragraph per row.", wide: true },
-        { key: "note", label: "Dispatch note", type: "textarea", rows: 3, wide: true, hint: "Where the fleet mobilises from and how hire is quoted." },
-        { key: "rows", label: "Equipment & fleet", type: "objectList", itemLabel: "Machine", itemFields: [
-          { key: "label", label: "Label", type: "text" },
-          { key: "value", label: "Count / capacity", type: "text" },
-          { key: "note", label: "Subtitle", type: "text" },
-        ] },
-        { key: "figuresLabel", label: "Figures label", type: "text" },
-        { key: "figuresTitle", label: "Figures heading", type: "text", wide: true },
-        { key: "jobsLabel", label: "Jobs label", type: "text" },
-        { key: "jobsTitle", label: "Jobs heading", type: "text", wide: true },
-        { key: "jobsCopy", label: "Jobs copy", type: "textarea", rows: 3, wide: true },
-        { key: "jobs", label: "Fleet by job", type: "objectList", itemLabel: "Job", itemFields: [
-          { key: "title", label: "Name", type: "text" },
-          { key: "text", label: "Description", type: "textarea", rows: 2 },
-          { key: "icon", label: "Icon", type: "select", options: machineIcons },
-          { key: "bullets", label: "Key services", type: "list", hint: "One point per row." },
-          { key: "image", label: "Photo", type: "image" },
-          { key: "imageAlt", label: "Photo alt text", type: "text" },
-        ] },
-        { key: "maintenanceLabel", label: "Maintenance label", type: "text" },
-        { key: "maintenanceTitle", label: "Maintenance heading", type: "text", wide: true },
-        { key: "maintenance", label: "Maintenance & operators", type: "objectList", itemLabel: "Point", itemFields: [
-          { key: "icon", label: "Icon", type: "select", options: valueIcons },
-          { key: "title", label: "Title", type: "text" },
-          { key: "text", label: "Text", type: "text" },
-        ] },
-        { key: "ctaLabel", label: "Button label", type: "text" },
-        { key: "ctaHref", label: "Button link", type: "text", locale: false },
-      ] },
-
       { key: "hse", label: "", type: "group", fields: [
         { key: "label", label: "Section label", type: "text" },
         { key: "heading", label: "Heading", type: "text", wide: true },
@@ -565,6 +534,62 @@ export const SCHEMAS: Record<string, ContentSchema> = {
     ],
   },
 
+  fleet: {
+    type: "fleet",
+    label: "Equipment & fleet",
+    singular: "Equipment & fleet",
+    description: "Every headline, figure, job group, maintenance card and photo on the Equipment & fleet (/fleet) page.",
+    icon: "▤",
+    titleKey: "title",
+    slugKey: "slug",
+    singleton: true,
+    tabs: true,
+    storageType: "quality",
+    sliceKey: "fleet",
+    defaults: () => JSON.parse(JSON.stringify(DEFAULT_QUALITY.fleet)) as Record<string, unknown>,
+    sections: [
+      { id: "cover", title: "Cover & overview", hint: "The banner headline, photo, intro copy and dispatch note.", keys: ["kicker", "title", "image", "imageAlt", "copy", "note"] },
+      { id: "figures", title: "Key figures", hint: "The dark capacity figures band (shared with Truck & Equipment Rental).", keys: ["figuresLabel", "figuresTitle", "rows"] },
+      { id: "jobs", title: "Fleet by job", hint: "The four equipment groups shown in the sticky showcase.", keys: ["jobsLabel", "jobsTitle", "jobsCopy", "jobs"] },
+      { id: "maintenance", title: "Maintenance & operators", hint: "The four cards at the bottom of /fleet and the hire button.", keys: ["maintenanceLabel", "maintenanceTitle", "maintenance", "ctaLabel", "ctaHref"] },
+    ],
+    fields: [
+      { key: "kicker", label: "Kicker", type: "text" },
+      { key: "title", label: "Heading", type: "text" },
+      { key: "image", label: "Photo", type: "image", wide: true, aspect: "16 / 9" },
+      { key: "imageAlt", label: "Photo alt text", type: "text", wide: true },
+      { key: "copy", label: "Copy", type: "list", hint: "One paragraph per row.", wide: true },
+      { key: "note", label: "Dispatch note", type: "textarea", rows: 3, wide: true, hint: "Where the fleet mobilises from and how hire is quoted." },
+      { key: "figuresLabel", label: "Figures label", type: "text" },
+      { key: "figuresTitle", label: "Figures heading", type: "text", wide: true },
+      { key: "rows", label: "Equipment & fleet", type: "objectList", itemLabel: "Machine", itemFields: [
+        { key: "label", label: "Label", type: "text" },
+        { key: "value", label: "Count / capacity", type: "text" },
+        { key: "note", label: "Subtitle", type: "text" },
+      ] },
+      { key: "jobsLabel", label: "Jobs label", type: "text" },
+      { key: "jobsTitle", label: "Jobs heading", type: "text", wide: true },
+      { key: "jobsCopy", label: "Jobs copy", type: "textarea", rows: 3, wide: true },
+      { key: "jobs", label: "Fleet by job", type: "objectList", itemLabel: "Job", itemFields: [
+        { key: "title", label: "Name", type: "text" },
+        { key: "text", label: "Description", type: "textarea", rows: 2 },
+        { key: "icon", label: "Icon", type: "select", options: machineIcons, locale: false },
+        { key: "bullets", label: "Key services", type: "list", hint: "One point per row." },
+        { key: "image", label: "Photo", type: "image" },
+        { key: "imageAlt", label: "Photo alt text", type: "text" },
+      ] },
+      { key: "maintenanceLabel", label: "Maintenance label", type: "text" },
+      { key: "maintenanceTitle", label: "Maintenance heading", type: "text", wide: true },
+      { key: "maintenance", label: "Maintenance & operators", type: "objectList", itemLabel: "Point", itemFields: [
+        { key: "icon", label: "Icon", type: "select", options: valueIcons, locale: false },
+        { key: "title", label: "Title", type: "text" },
+        { key: "text", label: "Text", type: "text" },
+      ] },
+      { key: "ctaLabel", label: "Button label", type: "text" },
+      { key: "ctaHref", label: "Button link", type: "text", locale: false },
+    ],
+  },
+
   about: {
     type: "about",
     label: "About BCE",
@@ -578,21 +603,18 @@ export const SCHEMAS: Record<string, ContentSchema> = {
     defaults: () => ({ ...(JSON.parse(JSON.stringify(DEFAULT_ABOUT)) as Record<string, unknown>), title: "About BCE", slug: "about" }),
     skipKm: ["title", "slug"],
     sections: [
-      { id: "cover", title: "Cover", hint: "The banner label, headline and photo.", keys: ["title", "slug", "cover"] },
+      { id: "cover", title: "Cover", hint: "The banner label, headline and photo.", keys: ["cover"] },
       { id: "intro", title: "Introduction", hint: "The opening statement and its two buttons.", keys: ["intro"] },
       { id: "leadership", title: "Leadership", hint: "The leadership list: each person's name, role, portrait and statement.", keys: ["leadership"] },
-      { id: "story", title: "Milestones", hint: "The horizontal milestones rail shown under Leadership: year, title, text and photo. The old history paragraph is no longer printed.", keys: ["story"] },
+      { id: "story", title: "Milestones", hint: "The horizontal milestones rail shown under Leadership: year, title, text and photo.", keys: ["story"] },
       { id: "vision", title: "Vision & mission", hint: "The two glass boxes over the photo.", keys: ["vision", "mission"] },
       { id: "values", title: "Core values", hint: "The four pillars, each with its photo.", keys: ["values"] },
-      { id: "strategy", title: "Future strategy", hint: "Five strategic pillars, each one a card in the slider: title, text, photo and alt text.", keys: ["strategy"] },
+      { id: "strategy", title: "Future strategy", hint: "Five strategic pillars, each one a card in the slider: title, text and line icon.", keys: ["strategy"] },
       { id: "careers", title: "Careers", hint: "The photo band promoting jobs at BCE, above the Explore tiles: kicker, headline, paragraph, photo and its two buttons.", keys: ["careers"] },
       { id: "zoom", title: "Who we are", hint: "The two statements revealed over the photo grid.", keys: ["zoom"] },
       { id: "explore", title: "Explore tiles", hint: "The two large tiles at the end of the page.", keys: ["explore"] },
     ],
     fields: [
-      { key: "title", label: "Document title", type: "text", hint: "Shown in the admin list only; the page reads the fields below.", locale: false },
-      { key: "slug", label: "URL slug", type: "text", hint: "Keep this as “about”.", locale: false },
-
       { key: "cover", label: "", type: "group", fields: [
         { key: "label", label: "Section label", type: "text" },
         { key: "title", label: "Headline", type: "text", wide: true },
@@ -620,14 +642,7 @@ export const SCHEMAS: Record<string, ContentSchema> = {
         ] },
       ] },
 
-      { key: "message", label: "", type: "group", fields: [
-        { key: "quote", label: "Pull quote", type: "textarea", rows: 4, wide: true },
-        { key: "attribution", label: "Attribution", type: "text" },
-      ] },
-
       { key: "story", label: "", type: "group", fields: [
-        { key: "title", label: "Heading", type: "text" },
-        { key: "text", label: "Paragraph", type: "textarea", rows: 4, wide: true },
         { key: "milestones", label: "Milestones (the rail)", type: "objectList", itemLabel: "Milestone", itemFields: [
           { key: "year", label: "Year", type: "text", locale: false },
           { key: "title", label: "Title", type: "text" },
@@ -710,10 +725,10 @@ export const SCHEMAS: Record<string, ContentSchema> = {
     defaults: () => ({ ...(JSON.parse(JSON.stringify(DEFAULT_HOMEPAGE)) as Record<string, unknown>), title: "Homepage", slug: "home" }),
     skipKm: ["title", "slug"],
     sections: [
-      { id: "hero", title: "Hero banner", hint: "The opening slide deck, the About reveal photo and the latest-news card.", keys: ["title", "slug", "hero"] },
-      { id: "loader", title: "Loading screen", hint: "The intro shown while the home page loads.", keys: ["loader"] },
+      { id: "hero", title: "Hero banner", hint: "The opening slide deck, the About reveal photo and the latest-news card.", keys: ["hero"] },
       { id: "about", title: "About introduction", hint: "The photo, opening paragraph and the core-business sentence.", keys: ["about"] },
       { id: "expertise", title: "Core business intro", hint: "The opening screen before the five service panels slide in.", keys: ["expertise"] },
+      { id: "services", title: "Home services", hint: "The five service cards used on the home page, Our Businesses, footer and quote form.", keys: [] },
       { id: "glance", title: "BCE at a glance", hint: "The counted figures and the partners heading. The logo register lives on Clients & partners.", keys: ["glance"] },
       { id: "commitments", title: "HSE & operational commitments", hint: "The pinned photo and the five commitment statements.", keys: ["commitments"] },
       { id: "projects", title: "Selected projects", hint: "The portfolio heading and its call to action. Project cards come from Projects.", keys: ["projects"] },
@@ -723,9 +738,6 @@ export const SCHEMAS: Record<string, ContentSchema> = {
       { id: "footer", title: "Footer", hint: "Navigation columns and the contact block. Phones and email come from Settings.", keys: ["footer"] },
     ],
     fields: [
-      { key: "title", label: "Document title", type: "text", hint: "Shown in the admin list only; the page reads the fields below.", locale: false },
-      { key: "slug", label: "URL slug", type: "text", hint: "Keep this as “home”.", locale: false },
-
       { key: "hero", label: "", type: "group", fields: [
         { key: "slides", label: "Banner slides", type: "objectList", itemLabel: "Slide", hint: "The panels of the opening banner, in order. Each holds for its own film or about 6.5 seconds; the rail at the foot of the banner advances them.", itemFields: [
           { key: "label", label: "Label", type: "text", hint: "Mono label above the headline, repeated on the slide rail." },
@@ -746,13 +758,6 @@ export const SCHEMAS: Record<string, ContentSchema> = {
         { key: "newsDownload", label: "Download filename", type: "text", hint: "Optional. Leave blank to open the link in the browser.", locale: false },
         { key: "newsImage", label: "News card image", type: "image", wide: true, aspect: "4 / 3" },
         { key: "newsAlt", label: "News card alt text", type: "text", wide: true },
-      ] },
-
-      { key: "loader", label: "", type: "group", fields: [
-        { key: "word", label: "Loader wordmark", type: "text" },
-        { key: "titleLines", label: "Title lines", type: "list" },
-        { key: "locationLines", label: "Location lines", type: "list" },
-        { key: "statusLines", label: "Status lines", type: "list", hint: "The last line becomes the animated counter." },
       ] },
 
       { key: "about", label: "", type: "group", fields: [
@@ -878,7 +883,7 @@ export const SCHEMAS: Record<string, ContentSchema> = {
         id: "cover",
         title: "Cover and introduction",
         hint: "The page heading, introduction and the note above the profile download.",
-        keys: ["title", "slug", "kicker", "titleLines", "intro", "registerNote", "footnote"],
+        keys: ["kicker", "titleLines", "intro", "registerNote", "footnote"],
       },
       {
         id: "groups",
@@ -888,8 +893,6 @@ export const SCHEMAS: Record<string, ContentSchema> = {
       },
     ],
     fields: [
-      { key: "title", label: "Document title", type: "text", hint: "Shown in the admin list only; the page reads the fields below.", locale: false },
-      { key: "slug", label: "URL slug", type: "text", hint: "Keep this as “home”.", locale: false },
       { key: "kicker", label: "Kicker", type: "text" },
       { key: "titleLines", label: "Heading", type: "list", hint: "One line per row." },
       { key: "intro", label: "Introduction", type: "textarea", rows: 4, wide: true },
@@ -912,6 +915,24 @@ export const SCHEMAS: Record<string, ContentSchema> = {
 };
 
 export const contentTypes = Object.keys(SCHEMAS);
+
+const NAV_ORDER = [
+  "homepage",
+  "about",
+  "businesses",
+  "projects",
+  "fleet",
+  "quality",
+  "partners",
+  "posts",
+  "vacancies",
+  "resources",
+];
+
+/** Ordered schemas shown in the admin sidebar and command palette. */
+export const navSchemas: ContentSchema[] = NAV_ORDER
+  .map((type) => SCHEMAS[type])
+  .filter((schema): schema is ContentSchema => Boolean(schema) && !schema.hiddenFromNav);
 
 export const slugifyTitle = (value: string) =>
   value

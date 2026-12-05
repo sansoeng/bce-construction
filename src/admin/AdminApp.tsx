@@ -19,9 +19,11 @@ import {
   Search,
   Settings,
   ScrollText,
+  Truck,
+  Users,
 } from "lucide-react";
 import { api, ApiError, type Me } from "./adminApi";
-import { SCHEMAS } from "./adminSchemas";
+import { SCHEMAS, navSchemas } from "./adminSchemas";
 import { publicSiteUrl } from "./adminUrls";
 import { canLeaveEditor } from "./leaveGuard";
 import ContentManager from "./ContentManager";
@@ -70,7 +72,9 @@ const ADMIN_HOST = "admin.bce-construction.com";
 const typeIcons = {
   homepage: Home,
   about: Landmark,
+  fleet: Truck,
   quality: FlaskConical,
+  partners: Users,
   projects: FolderOpen,
   posts: Newspaper,
   vacancies: Briefcase,
@@ -308,7 +312,7 @@ export default function AdminApp() {
           <CommandList>
             <CommandEmpty>No results.</CommandEmpty>
             <CommandGroup heading="Content">
-              {Object.values(SCHEMAS).map((schema) => {
+              {navSchemas.map((schema) => {
                 const Icon = typeIcons[schema.type as keyof typeof typeIcons] ?? FileText;
                 return (
                   <CommandItem key={schema.type} value={schema.label} onSelect={() => navigate(`#/content/${schema.type}`)}>
@@ -377,7 +381,7 @@ function SidebarInner({
           <NavLink href="#/dashboard" label="Dashboard" icon={LayoutDashboard} active={hash === "#/dashboard"} onClick={() => navigate("#/dashboard")} />
 
           <p className="adm-nav-label">Content</p>
-          {Object.values(SCHEMAS).map((schema) => {
+          {navSchemas.map((schema) => {
             const Icon = typeIcons[schema.type as keyof typeof typeIcons] ?? FileText;
             return (
               <NavLink

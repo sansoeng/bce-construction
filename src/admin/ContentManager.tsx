@@ -9,7 +9,6 @@ import { SCHEMAS, slugifyTitle, type ContentSchema, type ContentSection, type Fi
 import { previewSiteUrl } from "./adminUrls";
 import { setLeaveGuard } from "./leaveGuard";
 import { FieldEditor } from "./FieldEditor";
-import { ContentPreview } from "./ContentPreview";
 import { Badge, Banner, Button, Card, ConfirmDialog, EmptyState, Select, Spinner, TextInput, cx, formatDate } from "./ui";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -55,14 +54,24 @@ const PAGE_SIZE = 50;
 
 const previewUrl = (type: string, slug: string) => {
   switch (type) {
+    case "about":
+      return "/about";
+    case "businesses":
+      return `/business/${encodeURIComponent(slug)}`;
     case "projects":
       return `/project/${encodeURIComponent(slug)}`;
+    case "fleet":
+      return "/fleet";
+    case "quality":
+      return "/quality";
+    case "partners":
+      return "/partners";
     case "posts":
       return `/blog?post=${encodeURIComponent(slug)}`;
     case "vacancies":
       return `/careers?job=${encodeURIComponent(slug)}`;
-    case "businesses":
-      return `/business/${encodeURIComponent(slug)}`;
+    case "resources":
+      return "/resources";
     default:
       return "/";
   }
@@ -134,7 +143,7 @@ const groupFields = (fields: Field[], sections: ContentSection[]): FieldGroup[] 
       present.forEach((field) => used.add(field.key));
       return { ...section, fields: present };
     })
-    .filter((group) => group.fields.length > 0);
+    .filter((group, index) => group.fields.length > 0 || sections[index]?.keys.length === 0);
 
   const rest = fields.filter((field) => !used.has(field.key));
   if (rest.length) groups.push({ id: "more", title: "More fields", keys: [], fields: rest });
@@ -148,8 +157,10 @@ const statusTone = (status: string) => {
   return "amber" as const;
 };
 
-export default function ContentManager({ type }: { type: string }) {
+export default function ContentManager({ type, embedded = false }: { type: string; embedded?: boolean }) {
   const schema = SCHEMAS[type];
+  const storageType = schema?.storageType ?? type;
+  const sliceKey = schema?.sliceKey;
   const slugKey = schema?.slugKey ?? "slug";
   const titleKey = schema?.titleKey ?? "title";
 
@@ -187,7 +198,7 @@ export default function ContentManager({ type }: { type: string }) {
       setError("");
       if (!append) setSelectedSlugs(new Set());
       try {
-        const result = await api.listContent(type, { status: statusFilter, q: query.trim(), limit: PAGE_SIZE, offset: nextOffset });
+        const result = await api.listContent(storageType, { status: statusFilter, q: query.trim(), limit: PAGE_SIZE, offset: nextOffset });
         setItems((current) => (append ? [...current, ...result.items] : result.items));
         setTotal(result.total);
         setOffset(nextOffset);
@@ -197,7 +208,7 @@ export default function ContentManager({ type }: { type: string }) {
         setLoading(false);
       }
     },
-    [offset, query, schema, statusFilter, type],
+    [offset, query, schema, statusFilter, storageType],
   );
 
   useEffect(() => {
@@ -222,7 +233,8 @@ export default function ContentManager({ type }: { type: string }) {
   const openNew = () => {
     const data = schema.defaults();
     // Singletons reuse the bundled Khmer copy; new records start blank for the translator.
-    const seededKm = schema.singleton ? kmFor(type, String(data.slug ?? "home")) ?? {} : {};
+    const seededFull = schema.singleton ? kmFor(storageType, String(data.slug ?? "home")) ?? {} : {};
+    const seededKm = sliceKey ? ((seededFull[sliceKey] as Record<string, unknown>) ?? {}) : seededFull;
     const draft: EditorState = {
       data,
       km: fillTranslation(blankTranslation(data), seededKm) as Record<string, unknown>,
@@ -241,14 +253,22 @@ export default function ContentManager({ type }: { type: string }) {
   const openEdit = async (item: ContentItem) => {
     setError("");
     try {
-      const doc = (await api.getContent(type, item.slug)) as ContentDoc;
-      const stored = doc.stageData ?? doc.data ?? {};
-      // The homepage is a singleton whose document can predate a field (the banner's slide deck, say). Filling the
-      // bundled defaults into the gaps means the editor always shows — and can save — the shape the site renders.
+      const doc = (await api.getContent(storageType, item.slug)) as ContentDoc;
+      const fullStored = doc.stageData ?? doc.data ?? {};
+      const stored = sliceKey
+        ? ((fullStored[sliceKey] as Record<string, unknown>) ?? {})
+        : fullStored;
+      // Singletons can predate a field. Filling bundled defaults into gaps ensures the editor matches the site.
       const data = schema?.singleton ? mergeDefaults(schema.defaults(), stored) : stored;
       // Prefill from the bundled Khmer copy, then let anything already saved in D1 win.
-      const bundled = kmFor(type, doc.slug) ?? {};
-      const savedKm = doc.stageKm ?? doc.km ?? {};
+      const bundledFull = kmFor(storageType, doc.slug) ?? {};
+      const bundled = sliceKey
+        ? ((bundledFull[sliceKey] as Record<string, unknown>) ?? {})
+        : bundledFull;
+      const fullSavedKm = doc.stageKm ?? doc.km ?? {};
+      const savedKm = sliceKey
+        ? ((fullSavedKm[sliceKey] as Record<string, unknown>) ?? {})
+        : fullSavedKm;
       const km = fillTranslation(
         blankTranslation(data),
         mergeTranslation(bundled, savedKm) as Record<string, unknown>,
@@ -303,23 +323,35 @@ export default function ContentManager({ type }: { type: string }) {
     setError("");
     try {
       const fallback = slugifyTitle(String(editor.data[titleKey] ?? ""));
-      const slug = (editor.slug.trim() || fallback).toLowerCase().replace(/[^a-z0-9-]/g, "-");
+      const slug = sliceKey
+        ? (editor.originalSlug || "home")
+        : (editor.slug.trim() || fallback).toLowerCase().replace(/[^a-z0-9-]/g, "-");
       if (slug.length < 2) throw new Error("Add a slug (at least 2 characters) before saving.");
-      const data = { ...editor.data, [slugKey]: slug };
+      const data = sliceKey ? editor.data : { ...editor.data, [slugKey]: slug };
       // Only language-specific fields belong in the Khmer overlay; paths, hrefs, colours,
       // categories and counts always come from the English document at render time.
       const km = sanitizeKm(schema, editor.km);
 
+      let saveData: Record<string, unknown> = data;
+      let saveKm: Record<string, unknown> = km;
+      if (sliceKey && editor.originalSlug) {
+        const parentDoc = (await api.getContent(storageType, editor.originalSlug)) as ContentDoc;
+        const parentData = parentDoc.stageData ?? parentDoc.data ?? {};
+        const parentKm = parentDoc.stageKm ?? parentDoc.km ?? {};
+        saveData = { ...parentData, [sliceKey]: data };
+        saveKm = { ...parentKm, [sliceKey]: km };
+      }
+
       if (!editor.isNew && editor.originalSlug) {
-        await api.patchContent(type, editor.originalSlug, {
+        await api.patchContent(storageType, editor.originalSlug, {
           slug,
           status: editor.status,
           sort: editor.sort,
-          data,
-          km,
+          data: saveData,
+          km: saveKm,
         });
       } else {
-        await api.saveContent(type, { slug, status: editor.status, sort: editor.sort, data, km });
+        await api.saveContent(storageType, { slug, status: editor.status, sort: editor.sort, data: saveData, km: saveKm });
       }
 
       setEditor({ ...editor, slug, data, isNew: false, originalSlug: slug, hasStage: true, baseline: editorSnapshot({ ...editor, slug, data }) });
@@ -338,7 +370,7 @@ export default function ContentManager({ type }: { type: string }) {
     setSaving(true);
     setError("");
     try {
-      await api.promoteContent(type, editor.originalSlug);
+      await api.promoteContent(storageType, editor.originalSlug);
       setEditor({ ...editor, hasStage: false, live: true });
       toast.success("Published to production.");
       await load(0, false);
@@ -356,7 +388,7 @@ export default function ContentManager({ type }: { type: string }) {
     if (!window.confirm(message)) return;
     setError("");
     try {
-      await api.promoteContent(type, item.slug);
+      await api.promoteContent(storageType, item.slug);
       toast.success(item.status === "deleted" ? "Deletion published." : "Published to production.");
       await load(0, false);
     } catch (err) {
@@ -376,7 +408,7 @@ export default function ContentManager({ type }: { type: string }) {
         void (async () => {
           setError("");
           try {
-            await api.deleteContent(type, item.slug);
+            await api.deleteContent(storageType, item.slug);
             toast.success(item.live ? "Deletion staged for production." : "Deleted.");
             if (editor?.originalSlug === item.slug) setEditor(null);
             await load(0, false);
@@ -391,7 +423,7 @@ export default function ContentManager({ type }: { type: string }) {
   const duplicate = async (item: ContentItem) => {
     setError("");
     try {
-      const result = await api.duplicateContent(type, item.slug);
+      const result = await api.duplicateContent(storageType, item.slug);
       toast.success(`Duplicated as “${result.slug}” (draft).`);
       await load(0, false);
     } catch (err) {
@@ -407,7 +439,7 @@ export default function ContentManager({ type }: { type: string }) {
     setItems(next);
     setReordering(true);
     try {
-      await api.reorderContent(next.map((item, i) => ({ type, slug: item.slug, sort: i })));
+      await api.reorderContent(next.map((item, i) => ({ type: storageType, slug: item.slug, sort: i })));
       toast.success("Order staged.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Reorder failed");
@@ -440,7 +472,7 @@ export default function ContentManager({ type }: { type: string }) {
     }
     setSaving(true);
     try {
-      for (const item of chosen) await api.promoteContent(type, item.slug);
+      for (const item of chosen) await api.promoteContent(storageType, item.slug);
       toast.success(`Published ${chosen.length} item${chosen.length === 1 ? "" : "s"}.`);
       setSelectedSlugs(new Set());
       await load(offset, false);
@@ -463,7 +495,7 @@ export default function ContentManager({ type }: { type: string }) {
         void (async () => {
           setError("");
           try {
-            for (const item of chosen) await api.deleteContent(type, item.slug);
+            for (const item of chosen) await api.deleteContent(storageType, item.slug);
             toast.success(`Deleted ${chosen.length} item${chosen.length === 1 ? "" : "s"}.`);
             setSelectedSlugs(new Set());
             await load(offset, false);
@@ -502,17 +534,18 @@ export default function ContentManager({ type }: { type: string }) {
 
   // Route changes inside the admin (sidebar, palette, back link, browser history) ask the same question.
   useEffect(() => {
+    if (embedded) return;
     if (!dirty) {
       setLeaveGuard(null);
       return;
     }
     setLeaveGuard(() => window.confirm("You have unsaved changes. Leave this editor without saving?"));
     return () => setLeaveGuard(null);
-  }, [dirty]);
+  }, [dirty, embedded]);
 
   // ⌘S / Ctrl+S saves from wherever the cursor is.
   useEffect(() => {
-    if (!editor) return;
+    if (!editor || embedded) return;
     const onKey = (event: KeyboardEvent) => {
       if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "s") return;
       event.preventDefault();
@@ -521,7 +554,7 @@ export default function ContentManager({ type }: { type: string }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [editor, saving]);
+  }, [editor, saving, embedded]);
 
   /** The cards in the current language, used by the tabbed editor (homepage). */
   const editorGroups = useMemo(() => {
@@ -548,9 +581,7 @@ export default function ContentManager({ type }: { type: string }) {
     const groups = editorGroups;
     const activeGroup = groups.find((group) => group.id === activeSection) ?? groups[0];
     const activeIndex = Math.max(0, groups.findIndex((group) => group.id === activeGroup?.id));
-    const previewData = lang === "en"
-      ? editor.data
-      : (mergeTranslation(editor.data, sanitizeKm(schema, editor.km)) as Record<string, unknown>);
+    const embeddedServices = type === "homepage" && activeGroup?.id === "services";
     const setActive = (key: string, value: unknown) => {
       if (lang === "en") {
         setEditor({ ...editor, data: { ...editor.data, [key]: value } });
@@ -570,7 +601,7 @@ export default function ContentManager({ type }: { type: string }) {
     };
 
     return (
-      <div className="adm-page">
+      <div className={embedded ? "flex flex-col gap-4" : "adm-page"}>
         <header className="adm-page-head">
           <div>
             {!schema.singleton && (
@@ -584,7 +615,7 @@ export default function ContentManager({ type }: { type: string }) {
                 ← Back to {schema.label}
               </button>
             )}
-            <p className="adm-eyebrow">Content <em>·</em> {schema.label}</p>
+            {!embedded && <p className="adm-eyebrow">Content <em>·</em> {schema.label}</p>}
             <h1 className="adm-title adm-title--sm">{title || `New ${schema.singular}`}</h1>
             <p className="adm-sub">{editor.isNew ? "Unsaved" : editor.originalSlug}</p>
           </div>
@@ -595,6 +626,12 @@ export default function ContentManager({ type }: { type: string }) {
                 {editor.status === "draft" ? "Draft" : "Staged"}
               </Badge>
             )}
+            <Button
+              size="sm"
+              onClick={() => window.open(previewSiteUrl(previewUrl(type, editor.slug), editor.hasStage || editor.isNew), "_blank")}
+            >
+              {editor.hasStage || editor.isNew ? "Open staging ↗" : "Open live ↗"}
+            </Button>
           </div>
         </header>
 
@@ -674,21 +711,23 @@ export default function ContentManager({ type }: { type: string }) {
 
         <div className="adm-editor">
           <div className="adm-editor-main">
-            <div className="adm-editor-switch">
-              <ToggleGroup
-                type="single"
-                value={lang}
-                onValueChange={(value) => value && changeLang(value as "en" | "km")}
-                className="adm-lang-toggle"
-                aria-label="Language"
-              >
-                <ToggleGroupItem value="en">English</ToggleGroupItem>
-                <ToggleGroupItem value="km">ខ្មែរ</ToggleGroupItem>
-              </ToggleGroup>
-              <p className="adm-editor-mode">
-                {lang === "en" ? "Editing the English source" : "Editing the Khmer translation"}
-              </p>
-            </div>
+            {!embeddedServices && (
+              <div className="adm-editor-switch">
+                <ToggleGroup
+                  type="single"
+                  value={lang}
+                  onValueChange={(value) => value && changeLang(value as "en" | "km")}
+                  className="adm-lang-toggle"
+                  aria-label="Language"
+                >
+                  <ToggleGroupItem value="en">English</ToggleGroupItem>
+                  <ToggleGroupItem value="km">ខ្មែរ</ToggleGroupItem>
+                </ToggleGroup>
+                <p className="adm-editor-mode">
+                  {lang === "en" ? "Editing the English source" : "Editing the Khmer translation"}
+                </p>
+              </div>
+            )}
 
             {(schema.tabs && activeGroup ? [activeGroup] : groups).map((group) => (
               <div key={`${lang}-${group.id}`} ref={cardAnchor} className="adm-section-anchor">
@@ -697,22 +736,26 @@ export default function ContentManager({ type }: { type: string }) {
                     <h2 className="adm-section-title">{group.title}</h2>
                     {group.hint && <p className="adm-section-hint">{group.hint}</p>}
                   </div>
-                  <div className="adm-form-grid">
-                    {group.fields.map((field) => (
-                      <FieldEditor
-                        key={`${lang}-${field.key}`}
-                        field={field}
-                        value={field.key === slugKey && lang === "en" ? editor.slug || activeData[slugKey] : activeData[field.key]}
-                        onChange={(value) => {
-                          if (field.key === slugKey && lang === "en") {
-                            setEditor({ ...editor, slug: String(value ?? ""), data: { ...editor.data, [slugKey]: value } });
-                          } else {
-                            setActive(field.key, value);
-                          }
-                        }}
-                      />
-                    ))}
-                  </div>
+                  {type === "homepage" && group.id === "services" ? (
+                    <ContentManager type="offerings" embedded />
+                  ) : (
+                    <div className="adm-form-grid">
+                      {group.fields.map((field) => (
+                        <FieldEditor
+                          key={`${lang}-${field.key}`}
+                          field={field}
+                          value={field.key === slugKey && lang === "en" ? editor.slug || activeData[slugKey] : activeData[field.key]}
+                          onChange={(value) => {
+                            if (field.key === slugKey && lang === "en") {
+                              setEditor({ ...editor, slug: String(value ?? ""), data: { ...editor.data, [slugKey]: value } });
+                            } else {
+                              setActive(field.key, value);
+                            }
+                          }}
+                        />
+                      ))}
+                    </div>
+                  )}
                 </Card>
               </div>
             ))}
@@ -741,7 +784,7 @@ export default function ContentManager({ type }: { type: string }) {
               </div>
             )}
 
-            {lang === "km" && (
+            {lang === "km" && !embeddedServices && (
               <p className="adm-hint">
                 Khmer copy is prefilled from the bundled translation. Edit it here; empty fields fall back to English.
               </p>
@@ -768,18 +811,6 @@ export default function ContentManager({ type }: { type: string }) {
               )}
             </div>
           </div>
-
-          <aside className="adm-editor-preview" aria-label="Live preview">
-            <ContentPreview
-              type={type}
-              data={previewData}
-              lang={lang}
-              section={schema.tabs ? activeGroup?.id : undefined}
-              sectionLabel={schema.tabs ? activeGroup?.title : undefined}
-              href={previewSiteUrl(previewUrl(type, editor.slug), editor.hasStage || editor.isNew)}
-              openLabel={editor.hasStage || editor.isNew ? "Open staging ↗" : "Open live ↗"}
-            />
-          </aside>
         </div>
 
         <ConfirmDialog
@@ -796,17 +827,26 @@ export default function ContentManager({ type }: { type: string }) {
   }
 
   return (
-    <div className="adm-page">
-      <header className="adm-page-head">
-        <div>
-          <p className="adm-eyebrow">Content <em>·</em> {schema.label}</p>
-          <h1 className="adm-title">{schema.label}</h1>
+    <div className={embedded ? "flex flex-col gap-4" : "adm-page"}>
+      {embedded ? (
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <Button size="sm" onClick={() => void load(0, false)} disabled={loading}>Refresh</Button>
+          {(!schema.singleton || items.length === 0) && (
+            <Button size="sm" variant="primary" onClick={openNew}>+ New {schema.singular}</Button>
+          )}
         </div>
-        <div className="adm-actions">
-          <Button onClick={() => void load(0, false)} disabled={loading}>Refresh</Button>
-          {(!schema.singleton || items.length === 0) && <Button variant="primary" onClick={openNew}>+ New {schema.singular}</Button>}
-        </div>
-      </header>
+      ) : (
+        <header className="adm-page-head">
+          <div>
+            <p className="adm-eyebrow">Content <em>·</em> {schema.label}</p>
+            <h1 className="adm-title">{schema.label}</h1>
+          </div>
+          <div className="adm-actions">
+            <Button onClick={() => void load(0, false)} disabled={loading}>Refresh</Button>
+            {(!schema.singleton || items.length === 0) && <Button variant="primary" onClick={openNew}>+ New {schema.singular}</Button>}
+          </div>
+        </header>
+      )}
 
       {error && <Banner tone="error">{error}</Banner>}
 
