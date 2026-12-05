@@ -561,10 +561,10 @@ export const SCHEMAS: Record<string, ContentSchema> = {
     defaults: () => JSON.parse(JSON.stringify(DEFAULT_QUALITY.fleet)) as Record<string, unknown>,
     sections: [
       { id: "cover", title: "Cover & overview", hint: "The banner headline, photo, intro copy and dispatch note.", keys: ["kicker", "title", "image", "imageAlt", "copy", "note"] },
-      { id: "figures", title: "Key figures", hint: "The dark capacity figures band (shared with Truck & Equipment Rental) and each machine’s gallery photo.", keys: ["figuresLabel", "figuresTitle", "rows"] },
+      { id: "figures", title: "Key figures", hint: "The dark capacity figures band (shared with Truck & Equipment Rental).", keys: ["figuresLabel", "figuresTitle", "rows"] },
       { id: "jobs", title: "Fleet by job", hint: "The four equipment groups shown in the sticky showcase.", keys: ["jobsLabel", "jobsTitle", "jobsCopy", "jobs"] },
       { id: "maintenance", title: "Maintenance & operators", hint: "The four cards at the bottom of /fleet and the hire button.", keys: ["maintenanceLabel", "maintenanceTitle", "maintenance", "ctaLabel", "ctaHref"] },
-      { id: "gallery", title: "Fleet gallery", hint: "Heading, lead copy, and the laboratory testing card in the 3-column Fleet gallery.", keys: ["galleryLabel", "galleryTitle", "galleryLead", "galleryLabTitle", "galleryLabSubtitle", "galleryLabImage"] },
+      { id: "gallery", title: "Fleet gallery", hint: "Heading, lead copy, and all machine & lab photos in the 3-column Fleet gallery.", keys: ["galleryLabel", "galleryTitle", "galleryLead", "galleryItems"] },
     ],
     fields: [
       { key: "kicker", label: "Kicker", type: "text" },
@@ -579,7 +579,6 @@ export const SCHEMAS: Record<string, ContentSchema> = {
         { key: "label", label: "Label", type: "text" },
         { key: "value", label: "Count / capacity", type: "text" },
         { key: "note", label: "Subtitle", type: "text" },
-        { key: "image", label: "Gallery photo", type: "image", aspect: "4 / 3" },
       ] },
       { key: "jobsLabel", label: "Jobs label", type: "text" },
       { key: "jobsTitle", label: "Jobs heading", type: "text", wide: true },
@@ -604,9 +603,11 @@ export const SCHEMAS: Record<string, ContentSchema> = {
       { key: "galleryLabel", label: "Gallery label", type: "text" },
       { key: "galleryTitle", label: "Gallery heading", type: "text", wide: true },
       { key: "galleryLead", label: "Gallery lead", type: "textarea", rows: 2, wide: true },
-      { key: "galleryLabTitle", label: "Lab testing card title", type: "text" },
-      { key: "galleryLabSubtitle", label: "Lab testing card subtitle", type: "text" },
-      { key: "galleryLabImage", label: "Lab testing card photo", type: "image", wide: true, aspect: "4 / 3" },
+      { key: "galleryItems", label: "Fleet gallery items", type: "objectList", itemLabel: "Gallery item", itemFields: [
+        { key: "title", label: "Title", type: "text" },
+        { key: "subtitle", label: "Subtitle", type: "text" },
+        { key: "image", label: "Photo", type: "image", aspect: "4 / 3" },
+      ] },
     ],
   },
 

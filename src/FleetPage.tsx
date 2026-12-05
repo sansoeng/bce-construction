@@ -59,18 +59,21 @@ export default function FleetPage() {
   const galleryLead =
     fleet.galleryLead ||
     translate("Owned, operated and maintained in-house across 13 provinces and Phnom Penh.")
-  const galleryItems = [
-    ...fleet.rows.map((row, index) => ({
-      title: row.label,
-      subtitle: `${row.value}${row.note && !row.value.includes(row.note) ? ` · ${row.note}` : ""}`,
-      image: row.image || FLEET_PHOTOS[index] || "/Image/bce/fleet/01-batching.jpg",
-    })),
-    {
-      title: fleet.galleryLabTitle || translate("Laboratory testing"),
-      subtitle: fleet.galleryLabSubtitle || translate("Slump, compressive strength and material testing"),
-      image: fleet.galleryLabImage || "/Image/bce/fleet/08-lab.jpg",
-    },
-  ]
+  const galleryItems =
+    fleet.galleryItems && fleet.galleryItems.length > 0
+      ? fleet.galleryItems
+      : [
+          ...fleet.rows.map((row, index) => ({
+            title: row.label,
+            subtitle: `${row.value}${row.note && !row.value.includes(row.note) ? ` · ${row.note}` : ""}`,
+            image: FLEET_PHOTOS[index] || "/Image/bce/fleet/01-batching.jpg",
+          })),
+          {
+            title: translate("Laboratory testing"),
+            subtitle: translate("Slump, compressive strength and material testing"),
+            image: "/Image/bce/fleet/08-lab.jpg",
+          },
+        ]
 
   return (
     <main
