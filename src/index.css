@@ -1443,6 +1443,7 @@ html.ls-lock body { overflow: hidden; }
   transition: background-color .35s ease, backdrop-filter .35s ease, box-shadow .35s ease, border-color .35s ease, opacity .5s ease, transform .45s var(--cg-ease);
 }
 .cg-nav:not(.is-in) { opacity: 0; transform: translateY(-10px); }
+.cg-nav.is-hidden { transform: translateY(-100%); pointer-events: none; }
 .cg-nav.is-white { color: #fff; }
 .cg-nav.is-solid {
   background: rgb(255 255 255 / .72);

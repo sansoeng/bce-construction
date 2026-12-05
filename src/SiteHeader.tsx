@@ -85,6 +85,7 @@ interface SiteHeaderProps {
 export default function SiteHeader({ base = "" }: SiteHeaderProps) {
   const [isIn, setIsIn] = useState(() => globalRevealed || !document.documentElement.classList.contains("is-loading"));
   const [scrolled, setScrolled] = useState(() => typeof window !== "undefined" && window.scrollY > SCROLL_THRESHOLD);
+  const [hidden, setHidden] = useState(false);
   const [hasDarkHero, setHasDarkHero] = useState(false);
   const [sheet, setSheet] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -118,12 +119,23 @@ export default function SiteHeader({ base = "" }: SiteHeaderProps) {
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  // Track scroll position for collapsing the top bar and turning the header solid white.
+  // Track scroll position and direction: stay visible at top, hide on scroll down, stick back on scroll up.
   useEffect(() => {
     let raf = 0;
+    let lastY = Math.max(0, window.scrollY);
     const sync = () => {
       raf = 0;
-      setScrolled(window.scrollY > SCROLL_THRESHOLD);
+      const y = Math.max(0, window.scrollY);
+      setScrolled(y > SCROLL_THRESHOLD);
+      if (y <= 120) {
+        setHidden(false);
+        lastY = y;
+        return;
+      }
+      const delta = y - lastY;
+      if (Math.abs(delta) < 4) return;
+      setHidden(delta > 0);
+      lastY = y;
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(sync);
@@ -187,7 +199,7 @@ export default function SiteHeader({ base = "" }: SiteHeaderProps) {
         data-nav
         className={`cg-nav ${isIn ? "is-in" : ""} ${isWhite ? "is-white" : "is-dark"} ${
           scrolled ? "is-scrolled" : ""
-        } ${solid ? "is-solid" : ""} ${sheet ? "is-sheet-open" : ""}`}
+        } ${solid ? "is-solid" : ""} ${hidden && !sheet ? "is-hidden" : ""} ${sheet ? "is-sheet-open" : ""}`}
       >
         <div className="cg-wrap">
           {/* TOP ROW: right-aligned compact utility bar */}
