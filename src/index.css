@@ -1652,7 +1652,7 @@ html.ls-lock body { overflow: hidden; }
 }
 
 /* Get a quote CTA uses the site's ArrowButton (.fg-btn). */
-.cg-nav .cg-quote { flex: none; height: 44px !important; }
+.cg-nav .fg-btn.cg-quote { flex: none; height: 44px !important; }
 
 /* Scrolled compact language pill (kept hidden now that .cg-top-bar stays visible on desktop scroll-up). */
 .cg-second-bar {
