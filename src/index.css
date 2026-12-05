@@ -5234,12 +5234,15 @@ html[lang="km"] .abz-title { line-height: 1.45; font-weight: 600 !important; }
 /* Fleet by job runs as the HSE sticky sequence (src/StickyValues.tsx), so it only needs the break from the ink band
    above; its label, copy and photos come from the shared .abv-* styles. */
 #fleet-jobs { margin-top: clamp(4rem, 8vw, 8rem); }
-/* The maintenance slider closes the page now that mobilisation is gone, so it carries the gap down to the quotation
-   band's top hairline (the band's own padding starts below it). */
-.ol-onboard.fl-maintenance { padding-top: clamp(6rem, 10vw, 10rem); padding-bottom: clamp(6rem, 10vw, 10rem); }
+/* The maintenance slider sits above the fleet gallery, carrying clean separation into the 3-column showcase. */
+.ol-onboard.fl-maintenance { padding-top: clamp(6rem, 10vw, 10rem); padding-bottom: clamp(4rem, 6vw, 6rem); }
 /* The maintenance heading takes the page's all-caps display case, like the figures and pinned job titles; its old
    sentence case made it the odd one out. */
 .ol-onboard.fl-maintenance .ol-onboard-heading { text-transform: uppercase; }
+.ol-solutions.fl-gallery { padding-top: clamp(5rem, 8vw, 8rem); padding-bottom: clamp(6rem, 10vw, 10rem); border-top: 1px solid var(--line); }
+.ol-solutions.fl-gallery .ol-solutions-title { text-transform: uppercase; }
+.fl-gallery-btn { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: zoom-in; }
+.fl-gallery-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: var(--radius); }
 /* Quality & HSE practice slider: keeps compact vertical rhythm between the sticky HSE band and Engineering. */
 .ol-onboard.q-hse-practice { row-gap: clamp(3rem, 5vw, 4.5rem); padding: clamp(5rem, 8vw, 8rem) 0 clamp(6rem, 9vw, 9rem); }
 

@@ -1,12 +1,14 @@
 import { siteSettings } from "./siteSettings"
-import { useRef } from "react"
+import { useRef, useState } from "react"
 import SiteHeader from "./SiteHeader"
 import Footer from "./Footer"
 import FluidCursor from "./FluidCursor"
 import QuoteCta from "./QuoteCta"
+import Lightbox from "./Lightbox"
 import { useMediaReveal, usePageSetup } from "./usePageSetup"
 import { CardSlider, LabelCopy, ParallaxHero, useScrollParallax } from "./ServiceBlocks"
 import { quality } from "./quality"
+import { translate } from "./i18n"
 import FleetFigures from "./FleetFigures"
 import StickyValues from "./StickyValues"
 
@@ -26,6 +28,18 @@ const TOPICS = [
   ["fleet-inventory", "What we own"],
   ["fleet-jobs", "Fleet by job"],
   ["fleet-maintenance", "Maintenance & operators"],
+  ["fleet-gallery", "Fleet gallery"],
+] as const
+
+const FLEET_PHOTOS = [
+  "/Image/bce/fleet/01-batching.jpg",
+  "/Image/bce/fleet/03-mixer.jpg",
+  "/Image/bce/fleet/02-pump.jpg",
+  "/Image/bce/fleet/04-loader.jpg",
+  "/Image/bce/fleet/05-piling.jpg",
+  "/Image/bce/fleet/06-crane-truck.jpg",
+  "/Image/bce/fleet/07-tower-crane.jpg",
+  "/Image/bce/fleet/09-lift.jpg",
 ] as const
 
 export default function FleetPage() {
@@ -39,6 +53,19 @@ export default function FleetPage() {
 
   const fleet = quality.fleet
   const jobs = fleet.jobs
+  const [lightbox, setLightbox] = useState<number | null>(null)
+  const galleryItems = [
+    ...fleet.rows.map((row, index) => ({
+      title: row.label,
+      subtitle: `${row.value}${row.note && !row.value.includes(row.note) ? ` · ${row.note}` : ""}`,
+      image: FLEET_PHOTOS[index] ?? "/Image/bce/fleet/01-batching.jpg",
+    })),
+    {
+      title: translate("Laboratory testing"),
+      subtitle: translate("Slump, compressive strength and material testing"),
+      image: "/Image/bce/fleet/08-lab.jpg",
+    },
+  ]
 
   return (
     <main
@@ -125,7 +152,50 @@ export default function FleetPage() {
           </div>
           <CardSlider items={fleet.maintenance} label={fleet.maintenanceTitle} />
         </section>
+
+        {/* Fleet gallery: 3-column 4:3 visual showcase of every owned machine and test unit, opening in the Lightbox. */}
+        <section
+          id="fleet-gallery"
+          data-header-title={translate("Fleet gallery")}
+          aria-labelledby="fl-gallery-title"
+          className="ol-solutions fl-gallery"
+        >
+          <div className="ol-solutions-head">
+            <p data-split="content" className="ol-label">{translate("Fleet gallery")}</p>
+            <h2 id="fl-gallery-title" data-split className="ol-solutions-title">
+              {translate("Every machine in our fleet.")}
+            </h2>
+            <p data-split="content" className="ol-solutions-lead">
+              {translate("Owned, operated and maintained in-house across 13 provinces and Phnom Penh.")}
+            </p>
+          </div>
+          <ul className="ol-solutions-grid">
+            {galleryItems.map((item, index) => (
+              <li key={item.title} data-reveal className="ol-solution">
+                <button
+                  type="button"
+                  onClick={() => setLightbox(index)}
+                  className="fl-gallery-btn"
+                  aria-label={`${item.title} — ${item.subtitle}`}
+                >
+                  <div className="ol-solution-media">
+                    <img src={item.image} alt={item.title} loading="lazy" />
+                  </div>
+                </button>
+                <h3 className="ol-solution-title">{item.title}</h3>
+                <p className="ol-solution-text">{item.subtitle}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
+
+      <Lightbox
+        items={galleryItems.map((item) => ({ image: item.image, caption: `${item.title} — ${item.subtitle}` }))}
+        index={lightbox}
+        onIndex={setLightbox}
+        onClose={() => setLightbox(null)}
+      />
 
       <QuoteCta href={fleet.ctaHref} />
       <Footer phones={phones} tel={tel} base="/" />

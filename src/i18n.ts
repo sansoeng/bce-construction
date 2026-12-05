@@ -1081,6 +1081,12 @@ const KM: Record<string, string> = {
   "The machine arrives with our own crew and is supported by our workshop.":
     "គ្រឿងចក្រមកដល់ជាមួយក្រុមការងារផ្ទាល់ខ្លួន និងទទួលការគាំទ្រពីសិក្ខាសាលារបស់យើង។",
   "Plant and machines, maintained in-house.": "រោងចក្រ និងគ្រឿងចក្រ ថែទាំដោយក្រុមការងារផ្ទាល់ខ្លួន។",
+  "Fleet gallery": "រូបភាពកងយានយន្ត និងគ្រឿងចក្រ",
+  "Every machine in our fleet.": "គ្រប់ប្រភេទគ្រឿងចក្រនៅក្នុងកងរបស់យើង។",
+  "Owned, operated and maintained in-house across 13 provinces and Phnom Penh.":
+    "កាន់កាប់ បញ្ជា និងថែទាំដោយក្រុមការងារផ្ទាល់ខ្លួន ទូទាំង ១៣ ខេត្ត និងរាជធានីភ្នំពេញ។",
+  "Laboratory testing": "ការធ្វើតេស្តក្នុងមន្ទីរពិសោធន៍",
+  "Slump, compressive strength and material testing": "តេស្តកម្រិតស្រុត កម្លាំងបេតុង និងវត្ថុធាតុដើម",
   "Equipment is dispatched from Battambang and mobilised to projects across 13 provinces and Phnom Penh. Hire is quoted per project: machine, duration, site access and whether an operator is included.":
     "គ្រឿងចក្រត្រូវបានបញ្ជូនចេញពីបាត់ដំបង និងដាក់ពង្រាយទៅគម្រោងនៅ ១៣ ខេត្ត និងរាជធានីភ្នំពេញ។ តម្លៃជួលត្រូវបានវាយតម្លៃតាមគម្រោង៖ ប្រភេទគ្រឿងចក្រ រយៈពេល ការចូលដំណើរការការដ្ឋាន និងតើរួមបញ្ចូលអ្នកបញ្ជាឬអត់។",
   "Plants, trucks and rigs are ours, serviced by our own workshop and dispatched from one base. These are machines in service, not a broker's availability list.":
