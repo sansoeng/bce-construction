@@ -43,6 +43,7 @@ const TOP_NAV: NavLinkItem[] = [
 ];
 
 const BOTTOM_NAV: NavLinkItem[] = [
+  { id: "home", label: "Home", href: "/" },
   { id: "about", label: "About Us", href: "/about" },
   { id: "business", label: "Business", href: "/businesses" },
   { id: "projects", label: "Projects", href: "/projects" },
@@ -201,6 +202,14 @@ export default function SiteHeader({ base = "" }: SiteHeaderProps) {
     const clean = pathFor(path);
     return clean.startsWith("#") && base ? `${base}${clean}` : clean;
   };
+  const currentPath = typeof window !== "undefined" ? window.location.pathname.replace(/\/+$/, "") || "/" : "/";
+  const isCurrent = (path: string) => {
+    const target = pathFor(path).replace(/\/+$/, "") || "/";
+    if (target === "/") return currentPath === "/";
+    if (target === "/businesses") return currentPath === "/businesses" || currentPath.startsWith("/business/");
+    if (target === "/projects") return currentPath === "/projects" || currentPath.startsWith("/project/");
+    return currentPath === target;
+  };
 
   const solid = scrolled;
   const isWhite = hasDarkHero && !solid && !sheet;
@@ -218,11 +227,19 @@ export default function SiteHeader({ base = "" }: SiteHeaderProps) {
           {/* TOP ROW: right-aligned compact utility bar */}
           <div className="cg-top-bar">
             <nav className="cg-top-menu" aria-label="Utility">
-              {TOP_NAV.map((item) => (
-                <a key={item.href} href={linkHref(item.href)} className="cg-top-link">
-                  {item.label}
-                </a>
-              ))}
+              {TOP_NAV.map((item) => {
+                const active = isCurrent(item.href);
+                return (
+                  <a
+                    key={item.href}
+                    href={linkHref(item.href)}
+                    className={`cg-top-link ${active ? "is-active" : ""}`}
+                    aria-current={active ? "page" : undefined}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
               <LangSwitch className="cg-top-lang" />
             </nav>
           </div>
@@ -241,13 +258,21 @@ export default function SiteHeader({ base = "" }: SiteHeaderProps) {
 
             <div className="cg-nav-main">
               <nav className="cg-nav-links" aria-label="Primary">
-                {BOTTOM_NAV.map((item) => (
-                  <div key={item.id ?? item.href} className="cg-nav-item">
-                    <a href={linkHref(item.href)} className="cg-link" data-tab={item.id}>
-                      {item.label}
-                    </a>
-                  </div>
-                ))}
+                {BOTTOM_NAV.map((item) => {
+                  const active = isCurrent(item.href);
+                  return (
+                    <div key={item.id ?? item.href} className="cg-nav-item">
+                      <a
+                        href={linkHref(item.href)}
+                        className={`cg-link ${active ? "is-active" : ""}`}
+                        data-tab={item.id}
+                        aria-current={active ? "page" : undefined}
+                      >
+                        {item.label}
+                      </a>
+                    </div>
+                  );
+                })}
               </nav>
 
               <ArrowButton

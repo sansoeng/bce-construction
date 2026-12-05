@@ -1446,11 +1446,12 @@ html.ls-lock body { overflow: hidden; }
 .cg-nav.is-hidden { transform: translateY(-100%); pointer-events: none; }
 .cg-nav.is-white { color: #fff; }
 .cg-nav.is-solid {
-  background: rgb(255 255 255 / .72);
+  background: rgb(255 255 255 / .78);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
   color: #000;
-  box-shadow: 0 1px 0 rgb(0 0 0 / .08);
+  border-bottom: 0.5px solid rgb(0 0 0 / .08);
+  box-shadow: none;
 }
 
 .cg-wrap {
@@ -1478,39 +1479,47 @@ html.ls-lock body { overflow: hidden; }
 .cg-top-menu {
   display: flex;
   align-items: center;
-  gap: 32px;
-  padding: 10px 20px;
-  border-radius: 2px;
-  background: #F0F1F5;
-  color: #000;
+  gap: 24px;
+  padding: 2px 0;
+  background: transparent;
+  color: rgb(17 17 17 / .55);
   font-family: var(--cg-mono);
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 500;
   line-height: 1;
   text-transform: uppercase;
-  transition: background-color .3s ease;
+  transition: color .3s ease;
 }
 .cg-nav.is-white .cg-top-menu {
-  background: #fff;
+  background: transparent;
+  color: rgb(255 255 255 / .7);
 }
 .cg-nav.is-scrolled .cg-top-bar {
   margin-bottom: 2px;
 }
 .cg-nav.is-scrolled .cg-top-menu {
-  padding: 7px 16px;
+  padding: 2px 0;
 }
 
 .cg-top-link {
-  color: #000;
+  position: relative;
+  color: inherit;
   font-family: var(--cg-mono);
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 500;
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
-  transition: opacity .2s ease;
+  transition: color .2s ease;
 }
-.cg-top-link:hover { opacity: .65; }
+.cg-top-link:hover,
+.cg-top-link.is-active {
+  color: #111;
+}
+.cg-nav.is-white .cg-top-link:hover,
+.cg-nav.is-white .cg-top-link.is-active {
+  color: #fff;
+}
 
 .cg-lang {
   display: inline-flex;
@@ -1576,7 +1585,17 @@ html.ls-lock body { overflow: hidden; }
 .cg-nav-links {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 24px;
+  padding: 9px 18px;
+  border-radius: 4px;
+  background: #F0F1F5;
+  transition: background-color .3s ease, padding .3s ease;
+}
+.cg-nav.is-white .cg-nav-links {
+  background: #fff;
+}
+.cg-nav.is-scrolled .cg-nav-links {
+  padding: 7px 16px;
 }
 
 .cg-nav-item {
@@ -1586,10 +1605,11 @@ html.ls-lock body { overflow: hidden; }
 }
 
 .cg-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   padding: 4px 0;
-  color: #000;
+  color: #111;
   font-family: var(--cg-mono);
   font-size: 13px;
   font-weight: 500;
@@ -1597,10 +1617,37 @@ html.ls-lock body { overflow: hidden; }
   letter-spacing: 0;
   text-transform: uppercase;
   white-space: nowrap;
-  transition: opacity .2s ease, color .2s ease;
+  transition: color .2s ease;
 }
-.cg-nav.is-white .cg-link { color: #fff; }
-.cg-link:hover { opacity: .72; }
+.cg-nav.is-white .cg-link { color: #111; }
+.cg-link:hover { opacity: 1; }
+.cg-link.is-active { font-weight: 600; }
+
+/* Sliding draw underline on hover and standing 1px underline on the active route. */
+.cg-link::after,
+.cg-top-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+  pointer-events: none;
+}
+.cg-top-link::after { bottom: -3px; }
+.cg-link:hover::after,
+.cg-link:focus-visible::after,
+.cg-link.is-active::after,
+.cg-top-link:hover::after,
+.cg-top-link:focus-visible::after,
+.cg-top-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
 
 /* Get a quote CTA uses the site's ArrowButton (.fg-btn). */
 .cg-nav .cg-quote { flex: none; }
@@ -1744,13 +1791,14 @@ html.ls-lock body { overflow: hidden; }
 
 /* ── Breakpoints ──────────────────────────────────────────────────────────── */
 @media (max-width: 1499px) {
-  .cg-nav-links { gap: 22px; }
+  .cg-nav-links { gap: 20px; }
 }
 @media (max-width: 1279px) {
-  .cg-top-menu { gap: 20px; padding: 9px 16px; }
-  .cg-nav-main { gap: 16px; }
-  .cg-nav-links { gap: 16px; }
-  .cg-link, .cg-top-link { font-size: 12px; }
+  .cg-top-menu { gap: 18px; }
+  .cg-nav-main { gap: 14px; }
+  .cg-nav-links { gap: 14px; padding: 7px 14px; }
+  .cg-link { font-size: 12px; }
+  .cg-top-link { font-size: 11px; }
 }
 @media (max-width: 1023px) {
   .cg-nav-links,
