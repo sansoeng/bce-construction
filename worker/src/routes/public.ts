@@ -47,9 +47,17 @@ const bumpRateLimit = async (env: Env, key: string, windowMs: number) => {
 
 // Lead alerts: Telegram first (a bot token and chat id), then email through Resend. Both are optional and silent
 // when unconfigured, so a missing secret must show up in /api/health rather than losing an enquiry quietly.
+const DEFAULT_HR_EMAIL = "bce.hr.1990@gmail.com";
+const hrRecipients = (env: Env) =>
+  (env.HR_EMAIL || DEFAULT_HR_EMAIL)
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+
 const leadLines = (lead: Record<string, unknown>) =>
   [
-    `New BCE ${lead.kind ?? "quote"} request`,
+    lead.kind === "careers" ? "New BCE job application" : `New BCE ${lead.kind ?? "quote"} request`,
+    lead.role ? `Role: ${lead.role}` : "",
     lead.name ? `Name: ${lead.name}` : "",
     lead.phone ? `Phone: ${lead.phone}` : "",
     lead.email ? `Email: ${lead.email}` : "",
@@ -78,17 +86,22 @@ const escapeHtml = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 const notifyEmail = async (env: Env, lead: Record<string, unknown>, lines: string[]) => {
-  if (!env.RESEND_API_KEY || !env.LEADS_EMAIL_TO) return;
-  const to = env.LEADS_EMAIL_TO.split(",").map((value) => value.trim()).filter(Boolean);
+  if (!env.RESEND_API_KEY) return;
+  const to = lead.kind === "careers"
+    ? hrRecipients(env)
+    : (env.LEADS_EMAIL_TO ?? "").split(",").map((value) => value.trim()).filter(Boolean);
   if (!to.length) return;
   const who = String(lead.name ?? lead.phone ?? lead.email ?? "website visitor");
+  const subject = lead.kind === "careers"
+    ? `New BCE job application${lead.role ? ` — ${String(lead.role)}` : ""} — ${who}`
+    : `New BCE ${String(lead.kind ?? "quote")} request — ${who}`;
   await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
     body: JSON.stringify({
       from: env.LEADS_EMAIL_FROM || "BCE Website <onboarding@resend.dev>",
       to,
-      subject: `New BCE ${String(lead.kind ?? "quote")} request — ${who}`,
+      subject,
       text: lines.join("\n"),
       html: `<pre style="font:14px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap">${escapeHtml(lines.join("\n"))}</pre>`,
       ...(lead.email ? { reply_to: String(lead.email) } : {}),
@@ -229,13 +242,15 @@ const storeAttachments = async (env: Env, leadId: string, kind: string, files: F
 
 /** Careers applications get a courtesy reply when email is configured; the on-screen confirmation is the fallback. */
 const acknowledgeApplicant = async (env: Env, name: string, to: string, role: string) => {
-  if (!env.RESEND_API_KEY || !env.LEADS_EMAIL_FROM) return;
+  if (!env.RESEND_API_KEY) return;
+  const hr = hrRecipients(env)[0];
   await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
     body: JSON.stringify({
-      from: env.LEADS_EMAIL_FROM,
+      from: env.LEADS_EMAIL_FROM || "BCE HR <onboarding@resend.dev>",
       to: [to],
+      ...(hr ? { reply_to: hr } : {}),
       subject: `BCE received your application${role ? ` — ${role}` : ""}`,
       text: `Dear ${name || "applicant"},\n\nThank you for applying to BCE., Ltd.${role ? ` for the ${role} role` : ""}. Our HR team has received your application and will contact you if your experience matches the role.\n\nBCE., Ltd.\nAng Village, Sangkat O'Char, Battambang\n012 932 700`,
     }),
@@ -408,6 +423,7 @@ export const createLead = async (request: Request, env: Env, ctx: ExecutionConte
       email,
       company: body.company,
       service: body.service,
+      role,
       location: body.location,
       message: message ?? body.summary,
       attachments: attachments.map((file) => `${file.name} (${Math.round(file.size / 1024)} KB)`),

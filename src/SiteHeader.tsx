@@ -35,11 +35,11 @@ type NavLinkItem = {
 };
 
 const TOP_NAV: NavLinkItem[] = [
-  { label: "Coverage", href: "/coverage" },
+  { label: "Service Coverage", href: "/coverage" },
   { label: "Resources", href: "/resources" },
-  { label: "Careers", href: "/careers" },
+  { label: "Recruitment", href: "/careers" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 const BOTTOM_NAV: NavLinkItem[] = [

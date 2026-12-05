@@ -22,6 +22,7 @@ export interface Env {
   RESEND_API_KEY?: string;
   LEADS_EMAIL_TO?: string;
   LEADS_EMAIL_FROM?: string;
+  HR_EMAIL?: string;
   DEV_ADMIN_EMAIL?: string;
 }
 
