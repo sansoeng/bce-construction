@@ -234,7 +234,7 @@ export default function RecruitmentPage() {
               JOB VIEW
              ===================================================================== */
           <article className="pb-24 md:pb-36">
-            <div className="site-shell pt-28 md:pt-36">
+            <div className="site-shell pt-24 sm:pt-28 md:pt-36">
               <button
                 type="button"
                 onClick={backToList}

@@ -454,7 +454,7 @@ function App() {
             </div>
           </div>
         </div>
-        <h2 data-split data-about-title className="about-title mt-40 font-medium text-[74px] leading-[1.08] tracking-[-.025em]">
+        <h2 data-split data-about-title className="about-title mt-20 font-medium text-[clamp(1.7rem,5.2vw,74px)] leading-[1.08] tracking-[-.025em] md:mt-32 lg:mt-40">
           {homepage.about.titleSegments.map((segment, index) => {
             const badge = (
               <span className="sw"><span className="sw-i"><a href={segment.href} className="about-core-badge" aria-label={segment.label} title={segment.label}><GlanceIcon kind={segment.icon as IconKind} clipIdPrefix={`ab-${index}-${segment.icon}`} strokeWidth={2.3} /></a></span></span>

@@ -216,8 +216,8 @@ export default function QuotePage() {
     <main className="relative z-[1] overflow-x-clip bg-white text-[#111]">
       <SiteHeader phones={phones} tel={tel} base="/" />
 
-      <header data-header-title="Request a quote" className="site-shell pt-28 md:pt-36">
-        <p data-split="content" className="mt-20 font-mono text-[14px] uppercase leading-[1.6] tracking-[0.02em] text-[#FB290E] md:mt-36">Request a quote</p>
+      <header data-header-title="Request a quote" className="site-shell pt-24 sm:pt-28 md:pt-36">
+        <p data-split="content" className="mt-10 font-mono text-[14px] uppercase leading-[1.6] tracking-[0.02em] text-[#FB290E] md:mt-24">Request a quote</p>
         <h1 data-split data-split-type="words" className="pd-title mt-6 max-w-[72rem]">Tell us about your project. We’ll come back with a quotation.</h1>
         <p data-split="content" className="mt-8 max-w-[34rem] text-[1.05rem] leading-[1.45] text-black/55">Choose a service, estimate your concrete with the calculator, and add your details. Prefer to talk? Call <a href={tel(phones[0])} className="underline underline-offset-4">{phones[0]}</a>.</p>
       </header>
