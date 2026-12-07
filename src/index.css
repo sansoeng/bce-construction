@@ -2872,11 +2872,17 @@ button:not(.apple-hamburger):not(.apple-hamburger *):not(.fg-burger):not(.fg-clo
 .wb-block:nth-child(2) { margin-left: calc(310 * var(--u)); }
 .wb-block:nth-child(3) { margin-left: calc(540 * var(--u)); }
 .wb-heading {
-  margin: calc(-20 * var(--u)) 0; padding: calc(10 * var(--u)); overflow: hidden;
+  flex-shrink: 0;
+  margin: calc(-20 * var(--u)) 0; padding: calc(10 * var(--u)) calc(14 * var(--u)); overflow: visible;
   font-size: calc(192 * var(--u)); font-weight: 500; line-height: 1; letter-spacing: -.04em;
 }
 .wb-mask { will-change: transform; }
-@media (min-width: 768px) { .wb-mask { font-size: clamp(72px, 11.5vw, 184px); } }
+@media (min-width: 768px) { .wb-mask { font-size: clamp(64px, 10.5vw, 184px); } }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .wb-block:nth-child(1),
+  .wb-block:nth-child(3) { margin-left: clamp(24px, 14vw, 160px); }
+  .wb-block:nth-child(2) { margin-left: clamp(12px, 8vw, 90px); }
+}
 /* The oversized belief words collapse to one glyph per line in Khmer under break-word; keep each word whole and
    scale it to the viewport instead. */
 html[lang="km"] .wb-mask { white-space: nowrap; word-break: keep-all; }
