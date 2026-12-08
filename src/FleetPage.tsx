@@ -31,6 +31,18 @@ const TOPICS = [
   ["fleet-gallery", "Fleet gallery"],
 ] as const
 
+const LEGACY_FLEET_MAP: Record<string, string> = {
+  "/Image/bce/fleet/01-batching.jpg": "/Image/bce/site/biz-ready-mix.webp",
+  "/Image/bce/fleet/03-mixer.jpg": "/Image/bce/site/bd-rental-mixer.webp",
+  "/Image/bce/fleet/02-pump.jpg": "/Image/bce/site/fleet-pump.webp",
+  "/Image/bce/fleet/04-loader.jpg": "/Image/bce/site/fleet-loader.webp",
+  "/Image/bce/fleet/05-piling.jpg": "/Image/bce/site/fleet-piling.webp",
+  "/Image/bce/fleet/06-crane-truck.jpg": "/Image/bce/site/fleet-crane-truck.webp",
+  "/Image/bce/fleet/07-tower-crane.jpg": "/Image/bce/site/fleet-tower-crane.webp",
+  "/Image/bce/fleet/09-lift.jpg": "/Image/bce/site/fleet-lift.webp",
+  "/Image/bce/fleet/08-lab.jpg": "/Image/bce/site/milestone-2023.webp",
+}
+
 const FLEET_PHOTOS = [
   "/Image/bce/site/biz-ready-mix.webp",
   "/Image/bce/site/bd-rental-mixer.webp",
@@ -59,7 +71,7 @@ export default function FleetPage() {
   const galleryLead =
     fleet.galleryLead ||
     translate("Owned, operated and maintained in-house across 13 provinces and Phnom Penh.")
-  const galleryItems =
+  const galleryItems = (
     fleet.galleryItems && fleet.galleryItems.length > 0
       ? fleet.galleryItems
       : [
@@ -74,6 +86,10 @@ export default function FleetPage() {
             image: "/Image/bce/site/milestone-2023.webp",
           },
         ]
+  ).map((item) => ({
+    ...item,
+    image: LEGACY_FLEET_MAP[item.image] ?? item.image,
+  }))
 
   return (
     <main

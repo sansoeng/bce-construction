@@ -241,8 +241,8 @@ export const DEFAULT_HOMEPAGE: HomepageContent = {
   },
   commitments: {
     label: "HSE & Operational Commitments",
-    image: "/Image/bce/site/home-commitments.webp",
-    imageAlt: "BCE concrete placing crew working safely on an elevated structural pour",
+    image: "/assets/slider-3@xxxl.webp",
+    imageAlt: "BCE HSE and operational commitments",
     ctaLabel: "Explore Quality & HSE",
     ctaHref: "/quality",
     items: [
