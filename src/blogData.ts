@@ -43,8 +43,8 @@ export const BLOG_POSTS: BlogPost[] = [
     year: "2026",
     date: "15 April 2026",
     readTime: "5 min read",
-    image: "/Image/bce/laboratory_qa.webp",
-    alt: "BCE laboratory technician testing a concrete sample",
+    image: "/Image/bce/site/blog-mix-design.webp",
+    alt: "BCE materials laboratory with cured concrete test cubes and compression equipment",
     excerpt:
       "A deep dive into how BCE engineers formulate compressive strengths from C20 to C40, balancing water-cement ratios and mineral admixtures for high-load industrial floors.",
     content: {
@@ -88,8 +88,8 @@ export const BLOG_POSTS: BlogPost[] = [
     year: "2026",
     date: "28 March 2026",
     readTime: "6 min read",
-    image: "/Image/bce/about-zoom-piling-rig.webp",
-    alt: "BCE piling rig working on a foundation site",
+    image: "/Image/bce/site/blog-static-piling.webp",
+    alt: "BCE hydraulic static piling press and mobile crane on a foundation site",
     excerpt:
       "How low-vibration piling methods reduce risk to adjacent structures in soft alluvial ground.",
     content: {
@@ -132,8 +132,8 @@ export const BLOG_POSTS: BlogPost[] = [
     year: "2026",
     date: "12 March 2026",
     readTime: "4 min read",
-    image: "/Image/bce/about-hse-banner.webp",
-    alt: "Concrete cylinder under compression testing in the BCE laboratory",
+    image: "/Image/bce/site/blog-compressive-testing.webp",
+    alt: "BCE laboratory technician recording compressive strength test results",
     excerpt:
       "Inside BCE’s in-house testing laboratory: our systematic protocol for casting standard test cylinders, water tank curing, and digital breaking to documented test procedures.",
     content: {
@@ -176,8 +176,8 @@ export const BLOG_POSTS: BlogPost[] = [
     year: "2025",
     date: "18 November 2025",
     readTime: "4 min read",
-    image: "/Image/bce/machinery_fleet.webp",
-    alt: "BCE mixer trucks and pump trucks at a batching plant",
+    image: "/Image/bce/site/hero-slide-01.webp",
+    alt: "BCE fleet of 41 mixer trucks lined up at the Battambang batching plant",
     excerpt:
       "How BCE plans production, dispatch and maintenance around one owned fleet of batching plants, mixer trucks and concrete pumps.",
     content: {
@@ -225,8 +225,8 @@ export const BLOG_POSTS: BlogPost[] = [
     year: "2025",
     date: "24 August 2025",
     readTime: "5 min read",
-    image: "/Image/bce/hero_batching_plant.webp",
-    alt: "BCE batching plant and aggregate yard",
+    image: "/Image/bce/site/blog-hot-weather.webp",
+    alt: "BCE boom pump performing a scheduled night concrete pour under floodlights",
     excerpt:
       "When temperatures exceed 36°C, hydration accelerates rapidly. Learn how BCE maintains fresh concrete temperatures below 32°C using flaked ice batching and extended set retarders.",
     content: {
@@ -267,8 +267,8 @@ export const BLOG_POSTS: BlogPost[] = [
     year: "2025",
     date: "10 June 2025",
     readTime: "4 min read",
-    image: "/Image/bce/hse_safety.webp",
-    alt: "BCE site crew in protective equipment",
+    image: "/Image/bce/site/blog-hse-safety.webp",
+    alt: "BCE site crew in full PPE supervising a pumped structural concrete pour",
     excerpt:
       "How BCE's HSE management system works on site: shift briefings, equipment checks and clear responsibilities around every pour.",
     content: {
@@ -314,8 +314,8 @@ export const BLOG_POSTS: BlogPost[] = [
     year: "2024",
     date: "14 December 2024",
     readTime: "6 min read",
-    image: "/Image/bce/about-hero-banner.webp",
-    alt: "Aerial view of a BCE batching plant and aggregate yard",
+    image: "/Image/bce/site/hero-slide-02.webp",
+    alt: "BCE computerized concrete batching plant and silos in Battambang",
     excerpt:
       "How a modest local aggregate trading business founded in 1995 transformed into Battambang Construction and Engineering Co., Ltd. (BCE).",
     content: {
@@ -356,8 +356,8 @@ export const BLOG_POSTS: BlogPost[] = [
     year: "2024",
     date: "08 September 2024",
     readTime: "5 min read",
-    image: "/Image/bce/core-business-slab.webp",
-    alt: "BCE crew placing and finishing a concrete slab",
+    image: "/Image/bce/site/blog-laser-screed.webp",
+    alt: "Large reinforced industrial concrete floor slab prepared for boom-pumped placement",
     excerpt:
       "Automated laser screed technology achieves precise floor flatness (FF) and floor levelness (FL) numbers required for high-bay logistics racking and automated forklifts.",
     content: {

@@ -13,7 +13,7 @@ export function FleetBand() {
       headerTitle="Equipment & fleet"
       kicker={fleet.kicker}
       title={fleet.title}
-      image={fleet.image}
+      image={fleet.image === "/Image/bce/about-zoom-boom-pumps.webp" ? "/Image/bce/site/fleet-hero.webp" : fleet.image}
       imageAlt={fleet.imageAlt}
       copy={fleet.copy[0]}
       actions={[

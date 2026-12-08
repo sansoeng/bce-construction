@@ -45,10 +45,10 @@ export const projects: Project[] = [
     summary: "Reinforced concrete piles for a two-span river bridge on a provincial road, installed and tested by our own rigs and crews.",
     scope: ["Supply of reinforced concrete piles", "Pile installation at abutments and pier", "Pile cap concrete from our batching plant", "Load testing and as-built records"],
     gallery: [
-      { image: "/Image/bce/project_page_28.webp", caption: "Hydraulic piling rig positioned at the foundation site" },
-      { image: "/Image/bce/project_page_29.webp", caption: "Deep foundation reinforcement and boring" },
-      { image: "/Image/bce/project_page_30.webp", caption: "Reinforced pile installation across the foundation grid" },
-      { image: "/Image/bce/project_page_31.webp", caption: "Completed foundation pile caps" },
+      { image: "/Image/bce/projects/bridge-piling-01.webp", caption: "BCE mixer truck and boom pump positioned at the bridge pier foundation" },
+      { image: "/Image/bce/projects/bridge-piling-02.webp", caption: "Bridge deck and abutment reinforcement steel installation" },
+      { image: "/Image/bce/projects/bridge-piling-03.webp", caption: "Hydraulic piling rig and crew installing reinforced concrete piles" },
+      { image: "/Image/bce/projects/bridge-piling-04.webp", caption: "Completed reinforced concrete river bridge piers and pile caps" },
     ],
     highlights: [
       { value: "64", label: "Piles installed", note: "Abutments and pier" },
@@ -75,10 +75,10 @@ export const projects: Project[] = [
     summary: "A heavy-duty ground-bearing slab for a cross-border logistics warehouse, poured in planned bays and finished for racking and forklift traffic.",
     scope: ["Sub-base preparation and compaction", "Ready-mix supply from BTB plants", "Slab placement in planned pour bays", "Power-float finish and saw-cut joints"],
     gallery: [
-      { image: "/Image/bce/project_page_14.webp", caption: "Structural frame rising over prepared foundation" },
-      { image: "/Image/bce/project_page_15.webp", caption: "Continuous ready-mix placement and leveling" },
-      { image: "/Image/bce/project_page_16.webp", caption: "Concrete finishing and power-float operations" },
-      { image: "/Image/bce/core_services.webp", caption: "Slab placement using heavy boom pumps" },
+      { image: "/Image/bce/projects/warehouse-slab-01.webp", caption: "Logistics warehouse steel frame with reinforced floor slab mesh and boom pump" },
+      { image: "/Image/bce/projects/warehouse-slab-02.webp", caption: "Continuous ready-mix placement and leveling across planned warehouse floor bays" },
+      { image: "/Image/bce/projects/warehouse-slab-03.webp", caption: "Concrete slab finishing and screeding along the warehouse bay" },
+      { image: "/Image/bce/projects/warehouse-slab-04.webp", caption: "Heavy-duty interior warehouse floor slab placement under high-bay roof" },
     ],
     highlights: [
       { value: "12,400", unit: "m²", label: "Slab area", note: "Single warehouse floor" },
@@ -105,10 +105,10 @@ export const projects: Project[] = [
     summary: "Continuous ready-mix supply for a four-storey commercial complex, scheduled around the contractor's pour programme.",
     scope: ["Mix designs for foundations, columns and slabs", "Scheduled delivery from plant to site", "Pumping for upper-floor slabs", "Slump and cube testing on every pour"],
     gallery: [
-      { image: "/Image/bce/hero_batching_plant.webp", caption: "Automated batching plant preparing ready-mix concrete" },
-      { image: "/Image/bce/project_page_17.webp", caption: "Mixer trucks staged and discharging on site" },
-      { image: "/Image/bce/project_page_18.webp", caption: "Upper floor structural slab concrete pouring" },
-      { image: "/Image/bce/laboratory_qa.webp", caption: "Slump test and compressive cube quality verification" },
+      { image: "/Image/bce/projects/commercial-rmc-01.webp", caption: "Commercial complex ready-mix slab placement and finishing crew" },
+      { image: "/Image/bce/projects/commercial-rmc-02.webp", caption: "Boom pump and mixer truck staged for continuous commercial delivery" },
+      { image: "/Image/bce/projects/commercial-rmc-03.webp", caption: "Reinforced commercial floor preparation and pumped concrete pour" },
+      { image: "/Image/bce/projects/commercial-rmc-04.webp", caption: "On-site slump test and compressive cube quality verification by BCE QC team" },
     ],
     highlights: [
       { value: "6,800", unit: "m³", label: "Concrete supplied", note: "Over 15 months" },
@@ -133,9 +133,9 @@ export const projects: Project[] = [
     summary: "Rehabilitation of a provincial road link, including sub-base works, drainage and a new asphalt wearing course.",
     scope: ["Earthworks and sub-base", "Culverts and roadside drainage", "Asphalt paving and compaction", "Road markings and handover"],
     gallery: [
-      { image: "/Image/bce/project_page_20.webp", caption: "Heavy earthworks and road sub-base compaction" },
-      { image: "/Image/bce/project_page_21.webp", caption: "Concrete culvert installation and roadside drainage" },
-      { image: "/Image/bce/project_page_22.webp", caption: "Continuous asphalt and concrete paving operations" },
+      { image: "/Image/bce/projects/provincial-road-01.webp", caption: "BCE mixer truck and crew pouring provincial concrete carriageway" },
+      { image: "/Image/bce/projects/provincial-road-02.webp", caption: "Concrete culvert installation and roadside drainage structure" },
+      { image: "/Image/bce/projects/provincial-road-03.webp", caption: "Continuous provincial concrete road paving and finishing" },
     ],
     highlights: [
       { value: "8.5", unit: "km", label: "Road length", note: "Single carriageway" },
@@ -155,10 +155,10 @@ export const projects: Project[] = [
     summary: "Bored piles and a raft foundation for a mixed-use tower, with reinforcement, concrete and testing delivered by one team.",
     scope: ["Bored cast-in-place piles", "Reinforcement cages fabricated on site", "Continuous raft foundation pour", "Integrity and load testing"],
     gallery: [
-      { image: "/Image/bce/project_page_23.webp", caption: "Heavy reinforcement steel fabrication for deep foundation" },
-      { image: "/Image/bce/project_page_24.webp", caption: "Structural column tying and engineering inspection" },
-      { image: "/Image/bce/project_page_25.webp", caption: "Continuous monolithic raft foundation concrete placement" },
-      { image: "/Image/bce/project_page_26.webp", caption: "Raft foundation cured and completed" },
+      { image: "/Image/bce/projects/tower-foundations-01.webp", caption: "Aerial view of deep foundation excavation and reinforced pile cap grid" },
+      { image: "/Image/bce/projects/tower-foundations-02.webp", caption: "Heavy structural reinforcement and elevated boom pump placement" },
+      { image: "/Image/bce/projects/tower-foundations-03.webp", caption: "Continuous high-volume monolithic concrete placement on multi-storey tower" },
+      { image: "/Image/bce/projects/tower-foundations-04.webp", caption: "Structural concrete deck leveled and cured for superstructure works" },
     ],
     highlights: [
       { value: "120", label: "Bored piles", note: "800 and 1,000 mm" },
@@ -185,9 +185,9 @@ export const projects: Project[] = [
     summary: "Concrete pump and mixer trucks hired with operators to a main contractor for structural pours on a coastal hotel.",
     scope: ["Pump trucks with experienced operators", "Mixer trucks on daily call-off", "On-site maintenance and refuelling", "Daily equipment reports"],
     gallery: [
-      { image: "/Image/bce/machinery_fleet.webp", caption: "BCE fleet of 41 mixer trucks with GPS dispatch" },
-      { image: "/Image/bce/stats_fleet.webp", caption: "Extended boom pump trucks mobilized for high-reach pour" },
-      { image: "/Image/bce/hse_safety.webp", caption: "BCE certified HSE team and certified operators" },
+      { image: "/Image/bce/projects/fleet-hire-01.webp", caption: "BCE fleet of 41 mixer trucks lined up and ready for GPS-scheduled dispatch" },
+      { image: "/Image/bce/projects/fleet-hire-02.webp", caption: "Extended boom pump truck mobilized for high-reach structural pour" },
+      { image: "/Image/bce/projects/fleet-hire-03.webp", caption: "BCE certified operators and PPE-equipped crew managing pumped delivery" },
     ],
     equipment: [{ name: "Pump trucks", count: 3 }, { name: "Mixer trucks", count: 6 }],
   },

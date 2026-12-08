@@ -169,7 +169,7 @@ export default function ProjectsPage() {
       <section className="pl-banner" data-px="hero" data-nav-dark data-header-title="Projects">
         <div className="pl-banner__frame">
           <div className="pl-banner__media">
-            <img src="/Image/bce/about-hero-banner.webp" alt="" fetchPriority="high" decoding="async" />
+            <img src="/Image/bce/site/hero-slide-04.webp" alt="Aerial view of BCE boom pumps delivering concrete across a major project in Cambodia" fetchPriority="high" decoding="async" />
           </div>
 
           <div className="pl-banner__body">

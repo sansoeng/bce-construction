@@ -55,7 +55,7 @@ export const siteSettings: SiteSettings = {
     title: "BCE — Battambang Construction and Engineering Co., Ltd.",
     description:
       "BCE is a Battambang construction company building across Cambodia since 1995: ready-mix concrete, foundation piling, civil works and equipment hire from our own plants and fleet.",
-    ogImage: "/Image/bce/hero_batching_plant.webp",
+    ogImage: "/Image/bce/site/quote-plant-banner.webp",
   },
   features: {
     leadsEnabled: true,

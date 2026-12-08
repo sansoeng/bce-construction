@@ -29,26 +29,26 @@ const cultureItems: StickyItem[] = [
   {
     title: "Modern equipment and in-house laboratory",
     text: "Work alongside advanced computerized Sicoma batching plants, digital DYE-2000 compression testing machines, 41 mixer trucks and 8 pump trucks.",
-    image: unsplash("/Image/bce/about-zoom-batching.webp", 1800),
-    alt: "BCE computerized batching plant and modern fleet",
+    image: unsplash("/Image/bce/site/milestone-2018.webp", 1800),
+    alt: "BCE batching plant operator monitoring automated concrete production controls",
   },
   {
     title: "Safety-first culture and complete protection",
     text: "Rigorous HSE protocols, certified PPE personal protective equipment, structured site safety briefings, and comprehensive accident insurance for all personnel.",
-    image: unsplash("/Image/bce/about-zoom-rebar-crew.webp", 1800),
-    alt: "BCE crews working safely across a reinforced slab",
+    image: unsplash("/Image/bce/site/value-safety.webp", 1800),
+    alt: "BCE engineers and supervisors in hardhats and high-visibility vests on site",
   },
   {
     title: "30+ years of operational stability and growth",
     text: "Established in 1995, BCE offers dependable long-term employment, engineering mentorship, clear career advancement pathways, and skills certification.",
-    image: unsplash("/Image/bce/about-zoom-piling-rig.webp", 1800),
-    alt: "BCE hydraulic piling rig on a foundation site",
+    image: unsplash("/Image/bce/site/hero-slide-03.webp", 1800),
+    alt: "BCE hydraulic piling rigs and crew installing foundations on site",
   },
   {
     title: "Inclusive teamwork and competitive compensation",
     text: "Market-leading compensation, full overtime pay, performance pour dispatch incentives, and daily per diem allowances for provincial deployments.",
-    image: unsplash("/Image/bce/about-zoom-boom-pumps.webp", 1800),
-    alt: "BCE boom pumps and crews on a suspended slab pour",
+    image: unsplash("/Image/bce/site/value-partnership.webp", 1800),
+    alt: "BCE engineering and concrete placing teams working together on a bridge deck",
   },
 ];
 
@@ -406,7 +406,7 @@ export default function RecruitmentPage() {
             <ParallaxHero
               label={translate("Careers & recruitment")}
               title={[translate("Build the country."), translate("Build your career.")]}
-              image="/Image/bce/about-zoom-boom-pumps.webp"
+              image="/Image/bce/site/about-careers.webp"
               alt="BCE boom pumps and crews on a suspended slab pour"
             />
 

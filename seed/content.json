@@ -30,10 +30,10 @@
               ],
               "ctaLabel": "Explore our business",
               "ctaHref": "/businesses",
-              "image": "/Image/bce/hero/slide-01.webp",
-              "alt": "Aerial view of BCE's batching plant in Battambang",
+              "image": "/Image/bce/site/hero-slide-01.webp",
+              "alt": "BCE concrete mixer truck fleet lined up in front of the Battambang batching plant",
               "video": "/video/hero_highlight.mp4",
-              "poster": "/Image/bce/hero/slide-01.webp",
+              "poster": "/Image/bce/site/hero-slide-01.webp",
               "position": "50% 45%"
             },
             {
@@ -44,8 +44,8 @@
               ],
               "ctaLabel": "Ready-mix concrete",
               "ctaHref": "/business/ready-mix-concrete",
-              "image": "/Image/bce/hero/slide-02.webp",
-              "alt": "BCE batching plant silos seen from above",
+              "image": "/Image/bce/site/hero-slide-02.webp",
+              "alt": "BCE computerized batching plant, aggregate hoppers and cement silos in Battambang",
               "video": "",
               "poster": "",
               "position": "50% 50%"
@@ -58,8 +58,8 @@
               ],
               "ctaLabel": "Foundation piling",
               "ctaHref": "/business/piling",
-              "image": "/Image/bce/hero/slide-03.webp",
-              "alt": "Hydraulic piling rig working beside a concrete mixer",
+              "image": "/Image/bce/site/hero-slide-03.webp",
+              "alt": "BCE hydraulic piling rigs and crew installing reinforced concrete piles on site",
               "video": "",
               "poster": "",
               "position": "50% 55%"
@@ -72,25 +72,25 @@
               ],
               "ctaLabel": "See our projects",
               "ctaHref": "/projects",
-              "image": "/Image/bce/hero/slide-04.webp",
-              "alt": "BCE engineers standing on a reinforced concrete deck",
+              "image": "/Image/bce/site/hero-slide-04.webp",
+              "alt": "Aerial view of BCE boom pumps delivering concrete across a major Cambodian infrastructure site",
               "video": "",
               "poster": "",
               "position": "50% 50%"
             }
           ],
-          "image": "/assets/6ae3a.webp",
-          "imageAlt": "",
+          "image": "/Image/bce/site/about-plant-portrait.webp",
+          "imageAlt": "BCE batching plant and mixer truck ready for dispatch",
           "newsKicker": "Company profile",
           "newsTitle": "Download the BCE Corporate Profile 2026",
           "newsHref": "/assets/BCE_Corporate_Profile_2026_web.pdf",
           "newsDownload": "BCE_Corporate_Profile_2026_web.pdf",
-          "newsImage": "/Image/bce/core_services.webp",
-          "newsAlt": "BCE Company Profile"
+          "newsImage": "/Image/bce/site/news-profile-thumb.webp",
+          "newsAlt": "Completed NASLA academic building complex delivered by BCE"
         },
         "about": {
-          "image": "/assets/6ae3a.webp",
-          "imageAlt": "BCE architectural detail",
+          "image": "/Image/bce/site/about-plant-portrait.webp",
+          "imageAlt": "BCE batching plant silos and mixer truck in Battambang",
           "intro": "BCE is a Battambang-based engineering and construction company, building across Cambodia since 1995 with modern equipment and a skilled team.",
           "ctaLabel": "See more about us",
           "ctaHref": "/about",
@@ -201,8 +201,8 @@
         },
         "commitments": {
           "label": "HSE & Operational Commitments",
-          "image": "/assets/slider-3@xxxl.webp",
-          "imageAlt": "BCE HSE and operational commitments",
+          "image": "/Image/bce/site/home-commitments.webp",
+          "imageAlt": "BCE concrete placing crew working safely on an elevated structural pour",
           "ctaLabel": "Explore Quality & HSE",
           "ctaHref": "/quality",
           "items": [
@@ -256,8 +256,8 @@
             "Everywhere You Build,",
             "We’ve Got You Covered."
           ],
-          "image": "/Image/bce/about-business-banner.webp",
-          "imageAlt": "BCE engineers and crew on a concrete slab in Cambodia",
+          "image": "/Image/bce/site/home-coverage.webp",
+          "imageAlt": "Aerial view of a major BCE provincial infrastructure project in Cambodia",
           "intro": "We go where you build. With strong equipment capacity, experienced teams and reliable coordination, we support projects across 13 provinces and Phnom Penh.",
           "hint": "Click on a province to see more details",
           "story": [
@@ -299,7 +299,7 @@
           ]
         },
         "quote": {
-          "image": "/Image/bce/hero_batching_plant.webp",
+          "image": "/Image/bce/site/quote-plant-banner.webp",
           "title": "Planning a project? Request a quotation.",
           "text": "Tell us your site, scope and schedule for ready-mix concrete, piling, construction, slab works or equipment rental. Our engineers will send a clear quotation from our own plants and fleet.",
           "ctaLabel": "Request a quotation",
@@ -716,7 +716,6 @@
           ]
         },
         "quote": {
-          "image": "/Image/bce/hero_batching_plant.webp",
           "title": "កំពុងរៀបចំគម្រោង? ស្នើសុំសម្រង់តម្លៃ",
           "text": "ប្រាប់យើងអំពីទីតាំង វិសាលភាពការងារ និងកាលវិភាគរបស់អ្នក សម្រាប់បេតុងលាយស្រេច ការបោះសសរស្ដម្ភ សំណង់ ការងារចាក់កម្រាល ឬការជួលគ្រឿងចក្រ។ វិស្វកររបស់យើងនឹងផ្ញើសម្រង់តម្លៃច្បាស់លាស់ពីរោងចក្រ និងគ្រឿងចក្រផ្ទាល់ខ្លួនរបស់យើង។",
           "ctaLabel": "ស្នើសុំសម្រង់តម្លៃ"
@@ -1236,7 +1235,17 @@
             }
           ],
           "image": "/Image/bce/cert_mix_design.webp",
-          "imageAlt": "Concrete test specimens side by side"
+          "imageAlt": "Concrete test specimens side by side",
+          "photos": [
+            {
+              "image": "/Image/bce/laboratory_qa.webp",
+              "imageAlt": "BCE laboratory compression testing machine"
+            },
+            {
+              "image": "/Image/bce/project_page_14.webp",
+              "imageAlt": "Aggregate and concrete cube specimens"
+            }
+          ]
         },
         "materials": {
           "title": "Raw material certificates",
@@ -1269,7 +1278,21 @@
             }
           ],
           "image": "/Image/bce/project_page_14.webp",
-          "imageAlt": "Concrete specimens and raw materials"
+          "imageAlt": "Concrete specimens and raw materials",
+          "photos": [
+            {
+              "image": "/Image/bce/about-zoom-batching.webp",
+              "imageAlt": "BCE batching plant silos and material hoppers"
+            },
+            {
+              "image": "/Image/bce/photos/pile-reinforcement.webp",
+              "imageAlt": "Certified reinforcement steel prepared on site"
+            },
+            {
+              "image": "/Image/bce/cert_mix_design.webp",
+              "imageAlt": "Certified mix design specimens"
+            }
+          ]
         },
         "calibration": {
           "title": "Calibration certificates",
@@ -1391,6 +1414,20 @@
           "title": "Engineering capability",
           "image": "/Image/bce/stats_fleet.webp",
           "imageAlt": "An engineer inspecting reinforcement on site",
+          "photos": [
+            {
+              "image": "/Image/bce/about-business-banner.webp",
+              "imageAlt": "BCE engineers inspecting a concrete slab on site"
+            },
+            {
+              "image": "/Image/bce/project_page_17.webp",
+              "imageAlt": "Construction engineering team collaborating on site"
+            },
+            {
+              "image": "/Image/bce/about-zoom-rebar-crew.webp",
+              "imageAlt": "Engineers supervising reinforcement installation"
+            }
+          ],
           "copy": [
             "Our engineers plan, design and supervise every project, from mix design and piling programmes to site supervision and handover records."
           ],
@@ -1545,6 +1582,56 @@
               "label": "Lifts",
               "value": "05",
               "note": "Work at height"
+            }
+          ],
+          "galleryLabel": "Fleet gallery",
+          "galleryTitle": "Every machine in our fleet.",
+          "galleryLead": "Owned, operated and maintained in-house across 13 provinces and Phnom Penh.",
+          "galleryItems": [
+            {
+              "title": "Batching plants",
+              "subtitle": "04  /  70 m³/hr each",
+              "image": "/Image/bce/fleet/01-batching.jpg"
+            },
+            {
+              "title": "Mixer trucks",
+              "subtitle": "41 · 13 provinces + Phnom Penh",
+              "image": "/Image/bce/fleet/03-mixer.jpg"
+            },
+            {
+              "title": "Pump trucks",
+              "subtitle": "08 · Placing and boom pumps",
+              "image": "/Image/bce/fleet/02-pump.jpg"
+            },
+            {
+              "title": "Wheel loaders",
+              "subtitle": "07 · Loading and material handling",
+              "image": "/Image/bce/fleet/04-loader.jpg"
+            },
+            {
+              "title": "Piling rigs",
+              "subtitle": "07 · Bore and hammer rigs",
+              "image": "/Image/bce/fleet/05-piling.jpg"
+            },
+            {
+              "title": "Crane trucks",
+              "subtitle": "06 · Lifting on site",
+              "image": "/Image/bce/fleet/06-crane-truck.jpg"
+            },
+            {
+              "title": "Tower cranes",
+              "subtitle": "08 · High-rise construction",
+              "image": "/Image/bce/fleet/07-tower-crane.jpg"
+            },
+            {
+              "title": "Lifts",
+              "subtitle": "05 · Work at height",
+              "image": "/Image/bce/fleet/09-lift.jpg"
+            },
+            {
+              "title": "Laboratory testing",
+              "subtitle": "Slump, compressive strength and material testing",
+              "image": "/Image/bce/fleet/08-lab.jpg"
             }
           ],
           "ctaLabel": "Hire our equipment",
@@ -2048,8 +2135,8 @@
         "cover": {
           "label": "Who we are",
           "title": "About BCE",
-          "image": "/Image/bce/about-hero-banner.webp",
-          "imageAlt": "Aerial view of a BCE batching plant and aggregate yard"
+          "image": "/Image/bce/site/quote-plant-banner.webp",
+          "imageAlt": "BCE batching plant silos and graded aggregate yard in Battambang"
         },
         "intro": {
           "text": "Battambang Construction and Engineering, Co., Ltd. (BCE) is a Battambang-based construction, concrete, piling and engineering company, supplying ready-mix concrete, reinforced concrete piling and civil construction to projects across Cambodia with its own plants, fleet and a team of 71.",
@@ -2070,57 +2157,57 @@
               "year": "1995",
               "title": "Foundation",
               "text": "BCE begins in Battambang as Hong Huot Ly Co., Ltd., supplying concrete and construction services to projects across the province.",
-              "image": "/Image/bce/about-hero-banner.webp",
-              "imageAlt": "Aerial view of the batching plant and aggregate yard BCE started from"
+              "image": "/Image/bce/site/milestone-1995.webp",
+              "imageAlt": "BCE aggregate stockpiles and wheel loader at the materials yard"
             },
             {
               "year": "2015",
               "title": "Restructured for growth",
               "text": "The company is restructured into its current organisation, bringing batching, piling and civil works under one management team.",
-              "image": "/Image/bce/about-zoom-batching.webp",
-              "imageAlt": "Batching plant and aggregate stockpiles"
+              "image": "/Image/bce/site/biz-ready-mix.webp",
+              "imageAlt": "BCE concrete batching plant and mixer truck loading under silos"
             },
             {
               "year": "2018",
               "title": "Modern plant and fleet",
               "text": "Computerized batching and a larger mixer and pump fleet expand capacity beyond Battambang.",
-              "image": "/Image/bce/machinery_fleet.webp",
-              "imageAlt": "BCE mixer and pump trucks lined up at the plant"
+              "image": "/Image/bce/site/milestone-2018.webp",
+              "imageAlt": "BCE operator monitoring automated batching controls inside the plant control room"
             },
             {
               "year": "2020",
               "title": "Incorporated as BCE",
               "text": "The business is incorporated as Battambang Construction and Engineering Co., Ltd. (BCE).",
-              "image": "/Image/bce/about-business-banner.webp",
-              "imageAlt": "BCE engineers and crew on site in Battambang"
+              "image": "/Image/bce/site/milestone-2020.webp",
+              "imageAlt": "BCE engineers and site supervisors coordinating works in full PPE"
             },
             {
               "year": "2023",
               "title": "Laboratory and quality system",
               "text": "An in-house materials laboratory and formal mix-design records bring testing and quality control under one roof.",
-              "image": "/Image/bce/laboratory_qa.webp",
-              "imageAlt": "Concrete test specimens in the BCE laboratory"
+              "image": "/Image/bce/site/milestone-2023.webp",
+              "imageAlt": "Digital compression testing machines and concrete specimens in the BCE laboratory"
             },
             {
               "year": "2024",
               "title": "Partnerships and coverage",
               "text": "Long-term supply and technical partnerships extend deliveries across 13 provinces and Phnom Penh.",
-              "image": "/Image/bce/core_services.webp",
-              "imageAlt": "Concrete discharge on a BCE project site"
+              "image": "/Image/bce/site/milestone-2024.webp",
+              "imageAlt": "Concrete placement on a major partner infrastructure project across Cambodia"
             },
             {
               "year": "2025",
               "title": "128 projects in one year",
               "text": "128 projects completed and 1,564 clients served in a single year.",
-              "image": "/Image/bce/stats_fleet.webp",
-              "imageAlt": "BCE fleet and equipment on site"
+              "image": "/Image/bce/site/home-coverage.webp",
+              "imageAlt": "Aerial view of a major BCE provincial infrastructure project"
             },
             {
               "year": "2026",
               "title": "Today",
               "text": "Four batching plants, 41 mixer trucks, 8 pump trucks, 7 piling rigs and a team of 71, still building from Battambang.",
-              "image": "/Image/bce/hero_batching_plant.webp",
-              "imageAlt": "BCE batching plant at dusk"
+              "image": "/Image/bce/site/hero-slide-01.webp",
+              "imageAlt": "BCE concrete mixer truck fleet lined up at the Battambang batching plant"
             }
           ]
         },
@@ -2186,26 +2273,26 @@
             {
               "title": "Quality",
               "text": "Built to last. From material selection and production to construction and delivery, laboratory quality control keeps every structure strong, durable and lasting.",
-              "image": "/Image/bce/value-quality.webp",
-              "imageAlt": "Concrete frame and formwork rising beside a tower crane"
+              "image": "/Image/bce/site/value-quality.webp",
+              "imageAlt": "BCE laboratory technicians verifying concrete compressive strength on digital testing equipment"
             },
             {
               "title": "Safety",
               "text": "Our top priority. We protect our people, our partners and the communities we serve, from the batching plant to the project site.",
-              "image": "/Image/bce/value-safety.webp",
-              "imageAlt": "Crew working at height on scaffolding in high-visibility vests"
+              "image": "/Image/bce/site/value-safety.webp",
+              "imageAlt": "BCE engineers and site team in hardhats and high-visibility vests reviewing site plans"
             },
             {
               "title": "Reliability",
               "text": "On time, every time. Our own batching plants, mixer trucks and pump trucks give us the capacity to keep projects on schedule and on spec.",
-              "image": "/Image/bce/value-reliability.webp",
-              "imageAlt": "Tower crane and formwork keeping the construction programme on schedule"
+              "image": "/Image/bce/site/value-reliability.webp",
+              "imageAlt": "BCE concrete mixer truck staged at the batching plant for scheduled dispatch"
             },
             {
               "title": "Partnership",
               "text": "Stronger together. We grow alongside our clients, partners and suppliers through long-term relationships built on trust, respect and mutual success.",
-              "image": "/Image/bce/value-partnership.webp",
-              "imageAlt": "Two steel fixers working together on reinforcement"
+              "image": "/Image/bce/site/value-partnership.webp",
+              "imageAlt": "BCE crews and project partners collaborating during a major bridge concrete pour"
             }
           ]
         },
@@ -2244,8 +2331,8 @@
           "label": "Careers",
           "title": "Build your career.",
           "copy": "Great crews build great projects. Join BCE and put thirty years of equipment, engineers and experience behind your career.",
-          "image": "/Image/bce/about-zoom-rebar-crew.webp",
-          "imageAlt": "BCE crews working safely across a reinforced slab",
+          "image": "/Image/bce/site/about-careers.webp",
+          "imageAlt": "BCE batching plant engineers coordinating daily concrete dispatch",
           "primaryLabel": "View all positions",
           "primaryHref": "/careers",
           "secondaryLabel": "Apply",
@@ -2264,15 +2351,15 @@
               "label": "What we do",
               "title": "Our businesses",
               "href": "/businesses",
-              "image": "/Image/bce/about-business-banner.webp",
-              "imageAlt": "BCE site team reviewing a reinforced concrete slab"
+              "image": "/Image/bce/site/explore-businesses.webp",
+              "imageAlt": "BCE boom pump and crew finishing a modern commercial building concrete slab"
             },
             {
               "label": "Tested at every stage",
               "title": "Quality & HSE",
               "href": "/quality",
-              "image": "/Image/bce/about-hse-banner.webp",
-              "imageAlt": "Concrete cylinder under compression testing in the BCE laboratory"
+              "image": "/Image/bce/site/explore-quality.webp",
+              "imageAlt": "BCE laboratory technicians recording compressive strength tests on concrete cubes"
             }
           ]
         },
@@ -2495,20 +2582,20 @@
         ],
         "gallery": [
           {
-            "image": "/Image/bce/project_page_28.webp",
-            "caption": "Hydraulic piling rig positioned at the foundation site"
+            "image": "/Image/bce/projects/bridge-piling-01.webp",
+            "caption": "BCE mixer truck and boom pump positioned at the bridge pier foundation"
           },
           {
-            "image": "/Image/bce/project_page_29.webp",
-            "caption": "Deep foundation reinforcement and boring"
+            "image": "/Image/bce/projects/bridge-piling-02.webp",
+            "caption": "Bridge deck and abutment reinforcement steel installation"
           },
           {
-            "image": "/Image/bce/project_page_30.webp",
-            "caption": "Reinforced pile installation across the foundation grid"
+            "image": "/Image/bce/projects/bridge-piling-03.webp",
+            "caption": "Hydraulic piling rig and crew installing reinforced concrete piles"
           },
           {
-            "image": "/Image/bce/project_page_31.webp",
-            "caption": "Completed foundation pile caps"
+            "image": "/Image/bce/projects/bridge-piling-04.webp",
+            "caption": "Completed reinforced concrete river bridge piers and pile caps"
           }
         ],
         "highlights": [
@@ -2674,20 +2761,20 @@
         ],
         "gallery": [
           {
-            "image": "/Image/bce/project_page_14.webp",
-            "caption": "Structural frame rising over prepared foundation"
+            "image": "/Image/bce/projects/warehouse-slab-01.webp",
+            "caption": "Logistics warehouse steel frame with reinforced floor slab mesh and boom pump"
           },
           {
-            "image": "/Image/bce/project_page_15.webp",
-            "caption": "Continuous ready-mix placement and leveling"
+            "image": "/Image/bce/projects/warehouse-slab-02.webp",
+            "caption": "Continuous ready-mix placement and leveling across planned warehouse floor bays"
           },
           {
-            "image": "/Image/bce/project_page_16.webp",
-            "caption": "Concrete finishing and power-float operations"
+            "image": "/Image/bce/projects/warehouse-slab-03.webp",
+            "caption": "Concrete slab finishing and screeding along the warehouse bay"
           },
           {
-            "image": "/Image/bce/core_services.webp",
-            "caption": "Slab placement using heavy boom pumps"
+            "image": "/Image/bce/projects/warehouse-slab-04.webp",
+            "caption": "Heavy-duty interior warehouse floor slab placement under high-bay roof"
           }
         ],
         "highlights": [
@@ -2853,20 +2940,20 @@
         ],
         "gallery": [
           {
-            "image": "/Image/bce/hero_batching_plant.webp",
-            "caption": "Automated batching plant preparing ready-mix concrete"
+            "image": "/Image/bce/projects/commercial-rmc-01.webp",
+            "caption": "Commercial complex ready-mix slab placement and finishing crew"
           },
           {
-            "image": "/Image/bce/project_page_17.webp",
-            "caption": "Mixer trucks staged and discharging on site"
+            "image": "/Image/bce/projects/commercial-rmc-02.webp",
+            "caption": "Boom pump and mixer truck staged for continuous commercial delivery"
           },
           {
-            "image": "/Image/bce/project_page_18.webp",
-            "caption": "Upper floor structural slab concrete pouring"
+            "image": "/Image/bce/projects/commercial-rmc-03.webp",
+            "caption": "Reinforced commercial floor preparation and pumped concrete pour"
           },
           {
-            "image": "/Image/bce/laboratory_qa.webp",
-            "caption": "Slump test and compressive cube quality verification"
+            "image": "/Image/bce/projects/commercial-rmc-04.webp",
+            "caption": "On-site slump test and compressive cube quality verification by BCE QC team"
           }
         ],
         "highlights": [
@@ -3006,16 +3093,16 @@
         ],
         "gallery": [
           {
-            "image": "/Image/bce/project_page_20.webp",
-            "caption": "Heavy earthworks and road sub-base compaction"
+            "image": "/Image/bce/projects/provincial-road-01.webp",
+            "caption": "BCE mixer truck and crew pouring provincial concrete carriageway"
           },
           {
-            "image": "/Image/bce/project_page_21.webp",
-            "caption": "Concrete culvert installation and roadside drainage"
+            "image": "/Image/bce/projects/provincial-road-02.webp",
+            "caption": "Concrete culvert installation and roadside drainage structure"
           },
           {
-            "image": "/Image/bce/project_page_22.webp",
-            "caption": "Continuous asphalt and concrete paving operations"
+            "image": "/Image/bce/projects/provincial-road-03.webp",
+            "caption": "Continuous provincial concrete road paving and finishing"
           }
         ],
         "highlights": [
@@ -3106,20 +3193,20 @@
         ],
         "gallery": [
           {
-            "image": "/Image/bce/project_page_23.webp",
-            "caption": "Heavy reinforcement steel fabrication for deep foundation"
+            "image": "/Image/bce/projects/tower-foundations-01.webp",
+            "caption": "Aerial view of deep foundation excavation and reinforced pile cap grid"
           },
           {
-            "image": "/Image/bce/project_page_24.webp",
-            "caption": "Structural column tying and engineering inspection"
+            "image": "/Image/bce/projects/tower-foundations-02.webp",
+            "caption": "Heavy structural reinforcement and elevated boom pump placement"
           },
           {
-            "image": "/Image/bce/project_page_25.webp",
-            "caption": "Continuous monolithic raft foundation concrete placement"
+            "image": "/Image/bce/projects/tower-foundations-03.webp",
+            "caption": "Continuous high-volume monolithic concrete placement on multi-storey tower"
           },
           {
-            "image": "/Image/bce/project_page_26.webp",
-            "caption": "Raft foundation cured and completed"
+            "image": "/Image/bce/projects/tower-foundations-04.webp",
+            "caption": "Structural concrete deck leveled and cured for superstructure works"
           }
         ],
         "highlights": [
@@ -3285,16 +3372,16 @@
         ],
         "gallery": [
           {
-            "image": "/Image/bce/machinery_fleet.webp",
-            "caption": "BCE fleet of 41 mixer trucks with GPS dispatch"
+            "image": "/Image/bce/projects/fleet-hire-01.webp",
+            "caption": "BCE fleet of 41 mixer trucks lined up and ready for GPS-scheduled dispatch"
           },
           {
-            "image": "/Image/bce/stats_fleet.webp",
-            "caption": "Extended boom pump trucks mobilized for high-reach pour"
+            "image": "/Image/bce/projects/fleet-hire-02.webp",
+            "caption": "Extended boom pump truck mobilized for high-reach structural pour"
           },
           {
-            "image": "/Image/bce/hse_safety.webp",
-            "caption": "BCE certified HSE team and certified operators"
+            "image": "/Image/bce/projects/fleet-hire-03.webp",
+            "caption": "BCE certified operators and PPE-equipped crew managing pumped delivery"
           }
         ],
         "equipment": [
@@ -3355,8 +3442,8 @@
         "year": "2026",
         "date": "15 April 2026",
         "readTime": "5 min read",
-        "image": "/Image/bce/laboratory_qa.webp",
-        "alt": "BCE laboratory technician testing a concrete sample",
+        "image": "/Image/bce/site/blog-mix-design.webp",
+        "alt": "BCE materials laboratory with cured concrete test cubes and compression equipment",
         "excerpt": "A deep dive into how BCE engineers formulate compressive strengths from C20 to C40, balancing water-cement ratios and mineral admixtures for high-load industrial floors.",
         "content": {
           "intro": "Modern industrial facilities and heavy logistics warehouses demand concrete floors that resist extreme wheel point loads, chemical exposure, and thermal cracking. At Battambang Construction and Engineering (BCE), our mix formulation follows a documented proportioning method, customized for local sand, coarse aggregates, and ambient tropical curing conditions.",
@@ -3438,8 +3525,8 @@
         "year": "2026",
         "date": "28 March 2026",
         "readTime": "6 min read",
-        "image": "/Image/bce/about-zoom-piling-rig.webp",
-        "alt": "BCE piling rig working on a foundation site",
+        "image": "/Image/bce/site/blog-static-piling.webp",
+        "alt": "BCE hydraulic static piling press and mobile crane on a foundation site",
         "excerpt": "How low-vibration piling methods reduce risk to adjacent structures in soft alluvial ground.",
         "content": {
           "intro": "Foundations built along the Sangkae River basin encounter deep alluvial silt layers with low shear resistance. Traditional diesel hammer pile driving generates ground shockwaves that threaten adjacent historical shophouses and residential buildings. BCE’s piling rigs provide a controlled, low-vibration solution suited to sites where ground movement must be limited.",
@@ -3519,8 +3606,8 @@
         "year": "2026",
         "date": "12 March 2026",
         "readTime": "4 min read",
-        "image": "/Image/bce/about-hse-banner.webp",
-        "alt": "Concrete cylinder under compression testing in the BCE laboratory",
+        "image": "/Image/bce/site/blog-compressive-testing.webp",
+        "alt": "BCE laboratory technician recording compressive strength test results",
         "excerpt": "Inside BCE’s in-house testing laboratory: our systematic protocol for casting standard test cylinders, water tank curing, and digital breaking to documented test procedures.",
         "content": {
           "intro": "Consistent concrete quality cannot rely on visual inspection alone. BCE maintains a dedicated in-house testing laboratory in Battambang equipped with a digital compression testing machine. This facility guarantees that every cubic meter poured on our clients' sites satisfies structural engineering specifications.",
@@ -3600,8 +3687,8 @@
         "year": "2025",
         "date": "18 November 2025",
         "readTime": "4 min read",
-        "image": "/Image/bce/machinery_fleet.webp",
-        "alt": "BCE mixer trucks and pump trucks at a batching plant",
+        "image": "/Image/bce/site/hero-slide-01.webp",
+        "alt": "BCE fleet of 41 mixer trucks lined up at the Battambang batching plant",
         "excerpt": "How BCE plans production, dispatch and maintenance around one owned fleet of batching plants, mixer trucks and concrete pumps.",
         "content": {
           "intro": "A continuous pour depends on production and delivery being planned together. BCE runs its own batching plants, 41 mixer trucks and 8 pump trucks, so plant output, truck cycles and the placing programme are managed by one team rather than assembled from subcontractors.",
@@ -3693,8 +3780,8 @@
         "year": "2025",
         "date": "24 August 2025",
         "readTime": "5 min read",
-        "image": "/Image/bce/hero_batching_plant.webp",
-        "alt": "BCE batching plant and aggregate yard",
+        "image": "/Image/bce/site/blog-hot-weather.webp",
+        "alt": "BCE boom pump performing a scheduled night concrete pour under floodlights",
         "excerpt": "When temperatures exceed 36°C, hydration accelerates rapidly. Learn how BCE maintains fresh concrete temperatures below 32°C using flaked ice batching and extended set retarders.",
         "content": {
           "intro": "During Cambodia’s dry season, daytime ambient temperatures regularly rise above 35°C to 38°C. Without specialized thermal management, high temperatures accelerate cement hydration, increase water demand, reduce 28-day ultimate strength, and trigger rapid plastic shrinkage cracking.",
@@ -3772,8 +3859,8 @@
         "year": "2025",
         "date": "10 June 2025",
         "readTime": "4 min read",
-        "image": "/Image/bce/hse_safety.webp",
-        "alt": "BCE site crew in protective equipment",
+        "image": "/Image/bce/site/blog-hse-safety.webp",
+        "alt": "BCE site crew in full PPE supervising a pumped structural concrete pour",
         "excerpt": "How BCE's HSE management system works on site: shift briefings, equipment checks and clear responsibilities around every pour.",
         "content": {
           "intro": "Heavy construction puts crews around boom pump lines, rotating mixer drums, piling rigs and deep excavations. BCE's HSE management system is built around planning the work, briefing the crew and checking the equipment before each critical activity.",
@@ -3861,8 +3948,8 @@
         "year": "2024",
         "date": "14 December 2024",
         "readTime": "6 min read",
-        "image": "/Image/bce/about-hero-banner.webp",
-        "alt": "Aerial view of a BCE batching plant and aggregate yard",
+        "image": "/Image/bce/site/hero-slide-02.webp",
+        "alt": "BCE computerized concrete batching plant and silos in Battambang",
         "excerpt": "How a modest local aggregate trading business founded in 1995 transformed into Battambang Construction and Engineering Co., Ltd. (BCE).",
         "content": {
           "intro": "Three decades ago in 1995, Hong Huot Ly Co., Ltd. began operations supplying building materials and basic construction services to the recovering communities of Northwestern Cambodia. Through steady reinvestment in modern plant machinery and engineering talent, that enterprise evolved into Battambang Construction and Engineering Co., Ltd. (BCE).",
@@ -3940,8 +4027,8 @@
         "year": "2024",
         "date": "08 September 2024",
         "readTime": "5 min read",
-        "image": "/Image/bce/core-business-slab.webp",
-        "alt": "BCE crew placing and finishing a concrete slab",
+        "image": "/Image/bce/site/blog-laser-screed.webp",
+        "alt": "Large reinforced industrial concrete floor slab prepared for boom-pumped placement",
         "excerpt": "Automated laser screed technology achieves precise floor flatness (FF) and floor levelness (FL) numbers required for high-bay logistics racking and automated forklifts.",
         "content": {
           "intro": "Modern agricultural packaging centers, rice processing warehouses, and logistics hubs require ultra-flat concrete floors (FF > 45, FL > 35) to allow high-reach narrow-aisle forklifts to operate without mast tipping. BCE combines customized low-shrinkage ready-mix designs with automated laser screed finishing services.",
@@ -4492,7 +4579,7 @@
         "slug": "ready-mix-concrete",
         "name": "Ready-Mix Concrete",
         "tagline": "Supply and logistics",
-        "heroImage": "/Image/bce/photos/concrete-discharge.webp",
+        "heroImage": "/Image/bce/site/bd-rmc-hero.webp",
         "heroAlt": "BCE mixer truck discharging ready-mix concrete on site",
         "intro": "Quality-controlled concrete from our four batching plants, each producing 70 m³ an hour, delivered to site by our own fleet of 41 mixer trucks across 13 provinces and Phnom Penh.",
         "valuesKicker": "Why BCE for ready-mix",
@@ -4526,20 +4613,20 @@
           {
             "title": "Structural concrete, C15–C40",
             "text": "Foundations, columns, beams and slabs, batched to the approved mix design and delivered to the pour sequence.",
-            "image": "/Image/bce/photos/bridge-pump.webp",
-            "alt": "BCE pump boom placing structural concrete into formwork"
+            "image": "/Image/bce/site/bd-rmc-structural.webp",
+            "alt": "BCE pump boom placing structural concrete into multi-storey formwork"
           },
           {
             "title": "Continuous and mass pours",
             "text": "Raft foundations, warehouse floors and large slabs, planned across plants and trucks so the pour runs without interruption.",
-            "image": "/Image/bce/photos/mixer-pour.webp",
-            "alt": "A continuous concrete pour across a large slab, with mixer trucks and a pump on site"
+            "image": "/Image/bce/site/bd-rmc-mass.webp",
+            "alt": "A continuous concrete pour across a large reinforced slab with a boom pump and mixer trucks"
           },
           {
             "title": "Pumped delivery",
             "text": "Our eight pump trucks place concrete where mixer chutes cannot reach, including upper floors and restricted sites.",
-            "image": "/Image/bce/photos/boom-pump.webp",
-            "alt": "BCE boom pump truck placing concrete on site"
+            "image": "/Image/bce/site/bd-rmc-pumped.webp",
+            "alt": "BCE boom pump truck placing concrete across a structural deck"
           }
         ],
         "capacityKicker": "Capacity and fleet",
@@ -4656,8 +4743,8 @@
         "slug": "piling",
         "name": "Piling",
         "tagline": "Foundations",
-        "heroImage": "/Image/bce/photos/pile-reinforcement.webp",
-        "heroAlt": "Reinforcement and concrete placement for a BCE foundation",
+        "heroImage": "/Image/bce/site/bd-piling-hero.webp",
+        "heroAlt": "BCE hydraulic static piling rig and mobile crane on a foundation site",
         "intro": "Reinforced concrete piles for bridges, roads and buildings, installed with our own rigs and crews and backed by concrete and laboratory quality control from the same team.",
         "valuesKicker": "Why BCE for piling",
         "valuesTitle": "Foundations built on control",
@@ -4690,20 +4777,20 @@
           {
             "title": "Bored cast-in-place piles",
             "text": "Piles bored and cast on site with our own concrete, suited to deep foundations and high load capacity.",
-            "image": "/Image/bce/photos/piling-rig.webp",
-            "alt": "BCE bored piling rig and casing on a foundation site"
+            "image": "/Image/bce/site/bd-piling-bored.webp",
+            "alt": "Deep circular pile reinforcement cages with excavator and mixer truck on site"
           },
           {
             "title": "Pressed and driven RC piles",
             "text": "Hydraulic static pressing and driven reinforced concrete piles for foundations where vibration and spoil must stay controlled.",
-            "image": "/Image/bce/photos/pile-reinforcement.webp",
-            "alt": "Reinforcement cage and concrete placement for an RC pile"
+            "image": "/Image/bce/site/bd-piling-pressed.webp",
+            "alt": "Hydraulic static pressing machine with concrete counterweights driving RC piles"
           },
           {
             "title": "Bridge and infrastructure foundations",
             "text": "Pile caps, abutments and culverts for roads and bridges, from mobilisation through load testing and as-built records.",
-            "image": "/Image/bce/photos/bridge-pump.webp",
-            "alt": "Concrete pumping for a bridge pier and its foundation"
+            "image": "/Image/bce/site/bd-piling-bridge.webp",
+            "alt": "Concrete boom pump placing concrete into a bridge abutment foundation"
           }
         ],
         "capacityKicker": "Rigs and capability",
@@ -4821,8 +4908,8 @@
         "slug": "construction",
         "name": "Construction",
         "tagline": "Civil construction",
-        "heroImage": "/Image/bce/photos/road-crew.webp",
-        "heroAlt": "BCE construction crew placing concrete on a road project",
+        "heroImage": "/Image/bce/site/bd-const-hero.webp",
+        "heroAlt": "Aerial view of the completed NASLA academic complex constructed by BCE",
         "intro": "Civil construction for infrastructure, industrial, commercial and residential projects, built with our own concrete, equipment and engineers from the first earthworks to handover.",
         "valuesKicker": "Why BCE for construction",
         "valuesTitle": "One team from ground to handover",
@@ -4855,20 +4942,20 @@
           {
             "title": "Roads and infrastructure",
             "text": "National and provincial roads, bridges, culverts and drainage, delivered with our own earthworks, concrete and paving crews.",
-            "image": "/Image/bce/photos/concrete-discharge.webp",
-            "alt": "BCE crew placing concrete for a provincial road base"
+            "image": "/Image/bce/site/bd-const-infra.webp",
+            "alt": "BCE crew pumping reinforced concrete on a civil canal and infrastructure embankment"
           },
           {
             "title": "Industrial and logistics",
             "text": "Factories, warehouses and depots, from site preparation and foundations to structural frames and floors.",
-            "image": "/Image/bce/photos/boom-pump.webp",
-            "alt": "Concrete pumping at an industrial plant and storage facility"
+            "image": "/Image/bce/site/bd-const-industrial.webp",
+            "alt": "Concrete pumping at an industrial warehouse and logistics yard"
           },
           {
             "title": "Commercial and residential",
             "text": "Commercial buildings and residential developments, built with our own concrete, equipment and engineers.",
-            "image": "/Image/bce/photos/building-frame.webp",
-            "alt": "Completed multi-storey building delivered by BCE"
+            "image": "/Image/bce/site/bd-const-commercial.webp",
+            "alt": "Multi-storey commercial and residential building delivered by BCE"
           }
         ],
         "capacityKicker": "Team and capacity",
@@ -4985,8 +5072,8 @@
         "slug": "concrete-slab-works",
         "name": "Concrete Slab Works",
         "tagline": "Placement and finishing",
-        "heroImage": "/video/hero_concrete_poster.webp",
-        "heroAlt": "Concrete placement and finishing by the BCE slab crew",
+        "heroImage": "/Image/bce/site/bd-slab-hero.webp",
+        "heroAlt": "BCE boom pump and crew placing and finishing a large industrial concrete slab",
         "intro": "Placement and finishing of concrete slabs, pumped by our eight pump trucks with ready-mix from our own plants and tested for slump and strength on every pour.",
         "valuesKicker": "Why BCE for slab works",
         "valuesTitle": "Placed, finished and checked",
@@ -5019,20 +5106,20 @@
           {
             "title": "Ground-bearing floors",
             "text": "Warehouse, factory and depot floors, placed in planned bays and power-floated for racking and forklift traffic.",
-            "image": "/Image/bce/photos/mixer-pour.webp",
-            "alt": "Ground-bearing floor slab placed with mixer trucks and a pump"
+            "image": "/Image/bce/site/bd-slab-ground.webp",
+            "alt": "Ground-bearing industrial concrete floor being finished by the BCE slab crew"
           },
           {
             "title": "Suspended slabs",
             "text": "Structural slabs for upper floors, pumped by our own fleet and finished to the engineer's specification.",
-            "image": "/Image/bce/photos/slab-pour.webp",
-            "alt": "Reinforced concrete placed into suspended slab formwork"
+            "image": "/Image/bce/site/bd-slab-suspended.webp",
+            "alt": "Reinforced concrete pumped into an upper-floor suspended building slab"
           },
           {
             "title": "Yards and hardstands",
             "text": "External slabs, yards and hardstands, detailed for drainage, joints and the loads they will carry.",
-            "image": "/Image/bce/photos/road-crew.webp",
-            "alt": "External concrete slab placed and power-floated"
+            "image": "/Image/bce/site/bd-slab-yard.webp",
+            "alt": "External reinforced concrete hardstand slab placed and leveled on site"
           }
         ],
         "capacityKicker": "Pumps and plants",
@@ -5149,8 +5236,8 @@
         "slug": "equipment-rental",
         "name": "Truck & Equipment Rental",
         "tagline": "Fleet hire",
-        "heroImage": "/Image/bce/photos/mixer-pour.webp",
-        "heroAlt": "BCE mixer truck and pump placing concrete on site",
+        "heroImage": "/Image/bce/site/bd-rental-hero.webp",
+        "heroAlt": "BCE dual boom pumps and concrete mixer trucks mobilised on a project site",
         "intro": "Mixer trucks, pump trucks and piling rigs for hire, maintained by our own team and ready to mobilise across Cambodia with the operators who know them best.",
         "valuesKicker": "Why BCE for hire",
         "valuesTitle": "Equipment that arrives ready",
@@ -5183,20 +5270,20 @@
           {
             "title": "Mixer truck hire",
             "text": "41 mixer trucks on daily call-off or project terms, with drivers and GPS dispatch from our plants.",
-            "image": "/Image/bce/photos/concrete-discharge.webp",
-            "alt": "BCE mixer truck discharging concrete on site"
+            "image": "/Image/bce/site/bd-rental-mixer.webp",
+            "alt": "BCE concrete mixer truck staged and ready for project dispatch"
           },
           {
             "title": "Pump truck hire",
             "text": "Eight concrete pump trucks with experienced operators for high-reach and restricted-access pours.",
-            "image": "/Image/bce/photos/boom-pump.webp",
-            "alt": "BCE boom pump truck mobilised for a pour"
+            "image": "/Image/bce/site/bd-rental-pump.webp",
+            "alt": "BCE boom pump truck mobilised for an elevated structural pour"
           },
           {
             "title": "Piling rig hire",
             "text": "Piling rigs and crews available for foundation works, backed by our own maintenance team.",
-            "image": "/Image/bce/photos/piling-rig.webp",
-            "alt": "BCE piling rig and crew on a foundation site"
+            "image": "/Image/bce/site/bd-rental-piling.webp",
+            "alt": "BCE crane truck and piling crew mobilising precast reinforced concrete piles"
           }
         ],
         "capacityKicker": "Fleet and coverage",
@@ -5313,7 +5400,7 @@
         "slug": "ready-mix-concrete",
         "name": "Ready-Mix Concrete",
         "tagline": "Supply and logistics",
-        "image": "/Image/bce/core-business-ready-mix.webp",
+        "image": "/Image/bce/site/biz-ready-mix.webp",
         "bg": "#293e8a",
         "fg": "#fff",
         "intro": "Quality-controlled concrete from our four batching plants, each producing 70 m³ an hour, delivered to site by our own fleet of 41 mixer trucks.",
@@ -5345,7 +5432,7 @@
         "slug": "piling",
         "name": "Piling",
         "tagline": "Foundations",
-        "image": "/Image/bce/core-business-piling.webp",
+        "image": "/Image/bce/site/biz-piling.webp",
         "bg": "#2a2927",
         "fg": "#fff",
         "intro": "Reinforced concrete piles for infrastructure and buildings, installed with our own piling rigs and backed by laboratory quality control.",
@@ -5377,7 +5464,7 @@
         "slug": "construction",
         "name": "Construction",
         "tagline": "Civil construction",
-        "image": "/Image/bce/core-business-construction.webp",
+        "image": "/Image/bce/site/biz-construction.webp",
         "bg": "#6b635b",
         "fg": "#fff",
         "intro": "Civil construction for infrastructure, industrial, commercial and residential projects, built with our own concrete, equipment and engineers.",
@@ -5409,7 +5496,7 @@
         "slug": "concrete-slab-works",
         "name": "Concrete Slab Works",
         "tagline": "Placement and finishing",
-        "image": "/Image/bce/core-business-slab.webp",
+        "image": "/Image/bce/site/biz-slab.webp",
         "bg": "#dcd9d3",
         "fg": "#111",
         "intro": "Placement and finishing of concrete slabs, pumped by our 8 pump trucks with ready-mix from our own plants, tested for slump and strength.",
@@ -5441,7 +5528,7 @@
         "slug": "equipment-rental",
         "name": "Truck & Equipment Rental",
         "tagline": "Fleet hire",
-        "image": "/Image/bce/core-business-equipment.webp",
+        "image": "/Image/bce/site/biz-equipment.webp",
         "bg": "#8e5236",
         "fg": "#fff",
         "intro": "Mixer trucks, pump trucks and piling rigs for hire, maintained by our own team and ready to mobilise across Cambodia.",

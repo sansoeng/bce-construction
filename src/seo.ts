@@ -145,7 +145,7 @@ const organizationData = () => {
     alternateName: ["BCE", "BCE Battambang", "BCE Construction Cambodia"],
     url: ORIGIN,
     logo: `${ORIGIN}/favicon.svg`,
-    image: `${ORIGIN}/Image/bce/hero_batching_plant.webp`,
+    image: `${ORIGIN}/Image/bce/site/quote-plant-banner.webp`,
     description:
       "BCE is a Battambang construction company building across Cambodia since 1995: ready-mix concrete, foundation piling, civil works and equipment hire from our own plants and fleet.",
     slogan: "Building from Battambang since 1995.",

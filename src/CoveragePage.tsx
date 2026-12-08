@@ -297,8 +297,8 @@ export default function CoveragePage() {
             id="fleet"
             kicker={copy.story[3].label}
             title={copy.story[3].lead}
-            image="/Image/bce/about-zoom-boom-pumps.webp"
-            alt="BCE pump trucks and mixer trucks placing concrete on site"
+            image="/Image/bce/site/coverage-fleet.webp"
+            alt="BCE concrete boom pump truck and mixer mobilized on a provincial infrastructure site"
             copy={[copy.fleetNote]}
             reverse
           >

@@ -88,15 +88,14 @@ function CountUp({ value }: { value: string }) {
   );
 }
 
-// The project records store corporate-profile pages as gallery images; these are photo crops of the same works for
-// the highlight cards.
+// Highlight card photos matching each featured project's real BCE site photography.
 const projectPhoto: Record<string, string> = {
-  "kampong-thom-bridge-foundations": "/Image/bce/photos/piling-rig.webp",
-  "phnom-penh-tower-foundations": "/Image/bce/photos/building-frame.webp",
-  "poipet-logistics-warehouse": "/Image/bce/photos/slab-pour.webp",
-  "siem-reap-commercial-ready-mix": "/Image/bce/photos/concrete-discharge.webp",
-  "battambang-provincial-road": "/Image/bce/photos/road-crew.webp",
-  "sihanoukville-fleet-hire": "/Image/bce/photos/boom-pump.webp",
+  "kampong-thom-bridge-foundations": "/Image/bce/projects/bridge-piling-01.webp",
+  "phnom-penh-tower-foundations": "/Image/bce/projects/tower-foundations-01.webp",
+  "poipet-logistics-warehouse": "/Image/bce/projects/warehouse-slab-01.webp",
+  "siem-reap-commercial-ready-mix": "/Image/bce/projects/commercial-rmc-01.webp",
+  "battambang-provincial-road": "/Image/bce/projects/provincial-road-01.webp",
+  "sihanoukville-fleet-hire": "/Image/bce/projects/fleet-hire-01.webp",
 };
 
 /**

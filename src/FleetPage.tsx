@@ -32,14 +32,14 @@ const TOPICS = [
 ] as const
 
 const FLEET_PHOTOS = [
-  "/Image/bce/fleet/01-batching.jpg",
-  "/Image/bce/fleet/03-mixer.jpg",
-  "/Image/bce/fleet/02-pump.jpg",
-  "/Image/bce/fleet/04-loader.jpg",
-  "/Image/bce/fleet/05-piling.jpg",
-  "/Image/bce/fleet/06-crane-truck.jpg",
-  "/Image/bce/fleet/07-tower-crane.jpg",
-  "/Image/bce/fleet/09-lift.jpg",
+  "/Image/bce/site/biz-ready-mix.webp",
+  "/Image/bce/site/bd-rental-mixer.webp",
+  "/Image/bce/site/fleet-pump.webp",
+  "/Image/bce/site/fleet-loader.webp",
+  "/Image/bce/site/fleet-piling.webp",
+  "/Image/bce/site/fleet-crane-truck.webp",
+  "/Image/bce/site/fleet-tower-crane.webp",
+  "/Image/bce/site/fleet-lift.webp",
 ] as const
 
 export default function FleetPage() {
@@ -66,12 +66,12 @@ export default function FleetPage() {
           ...fleet.rows.map((row, index) => ({
             title: row.label,
             subtitle: `${row.value}${row.note && !row.value.includes(row.note) ? ` · ${row.note}` : ""}`,
-            image: FLEET_PHOTOS[index] || "/Image/bce/fleet/01-batching.jpg",
+            image: FLEET_PHOTOS[index] || "/Image/bce/site/biz-ready-mix.webp",
           })),
           {
             title: translate("Laboratory testing"),
             subtitle: translate("Slump, compressive strength and material testing"),
-            image: "/Image/bce/fleet/08-lab.jpg",
+            image: "/Image/bce/site/milestone-2023.webp",
           },
         ]
 
@@ -86,7 +86,7 @@ export default function FleetPage() {
         label={fleet.kicker}
         headerTitle="Equipment & fleet"
         title={fleet.title}
-        image={fleet.image}
+        image={fleet.image === "/Image/bce/about-zoom-boom-pumps.webp" ? "/Image/bce/site/fleet-hero.webp" : fleet.image}
         alt={fleet.imageAlt}
       />
 

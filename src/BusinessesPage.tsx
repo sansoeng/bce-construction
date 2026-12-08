@@ -90,7 +90,7 @@ export default function BusinessesPage() {
     <main ref={rootRef} className="ol-page ol-biz relative z-[1] overflow-x-clip">
       <SiteHeader phones={phones} tel={tel} base="/" />
 
-      <ParallaxHero label="Our businesses" title="Building with expertise" image={unsplash("/Image/bce/hero_batching_plant.webp", 2400)} />
+      <ParallaxHero label="Our businesses" title="Building with expertise" image={unsplash("/Image/bce/site/hero-slide-02.webp", 2400)} />
 
       <div className="ol-page-body">
         <LabelCopy label="What we do">
@@ -108,7 +108,7 @@ export default function BusinessesPage() {
           ))}
         </div>
 
-        <DarkMedia id="laboratory" kicker="Tested at every stage" title="Laboratory & quality assurance" image={unsplash("/Image/bce/laboratory_qa.webp", 1800)} alt="An engineer at work in the laboratory"
+        <DarkMedia id="laboratory" kicker="Tested at every stage" title="Laboratory & quality assurance" image={unsplash("/Image/bce/site/milestone-2023.webp", 1800)} alt="BCE engineers operating compression testing machines in the in-house laboratory"
           copy={[
             "Concrete is only as reliable as the testing behind it. Our own laboratory checks every material before production and every pour after it.",
             "With slump testing on delivery, compressive strength testing and documented mix designs, every structure we supply is built on verified results.",

@@ -87,8 +87,8 @@ export default function PartnersPage() {
       <ParallaxHero
         label={translate(partners.kicker)}
         title={partners.titleLines}
-        image="/Image/bce/about-business-banner.webp"
-        alt="BCE engineers, contractors and partners on a completed concrete slab"
+        image="/Image/bce/site/partners-hero.webp"
+        alt="BCE crew and partners finishing concrete on a major Cambodian infrastructure site"
         headerTitle={translate(partners.kicker)}
       />
 

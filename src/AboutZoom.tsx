@@ -14,17 +14,17 @@ const photo = (id: string) => id.startsWith("/") ? id : `https://images.unsplash
 type Tile = { pos: string; id: string; alt: string; focus?: string };
 const ROWS: { row: string; tiles: Tile[] }[] = [
   { row: "top", tiles: [
-    { pos: "midleft", id: "/Image/bce/about-zoom-rebar-crew.webp", alt: "Steel fixers tying reinforcement across a foundation slab" },
-    { pos: "midright", id: "/Image/bce/about-zoom-excavator.webp", alt: "Excavator loading a dumper with spoil on site" },
+    { pos: "midleft", id: "/Image/bce/site/bd-slab-hero.webp", alt: "BCE boom pump and crew placing an industrial concrete floor slab" },
+    { pos: "midright", id: "/Image/bce/site/milestone-1995.webp", alt: "Wheel loader managing graded aggregate stockpiles at the BCE yard" },
   ] },
   { row: "center", tiles: [
-    { pos: "left", id: "/Image/bce/about-zoom-rebar-columns.webp", alt: "Workers fixing a reinforcement cage on site" },
-    { pos: "center", id: "/Image/bce/about-zoom-batching.webp", alt: "Aerial view of a batching plant and its aggregate yard" },
-    { pos: "right", id: "/Image/bce/about-zoom-boom-pumps.webp", alt: "Boom pumps placing concrete across a reinforced slab" },
+    { pos: "left", id: "/Image/bce/projects/tower-foundations-02.webp", alt: "Steel reinforcement and boom pump delivery on a multi-storey building deck" },
+    { pos: "center", id: "/Image/bce/site/hero-slide-01.webp", alt: "BCE concrete mixer truck fleet lined up at the Battambang batching plant" },
+    { pos: "right", id: "/Image/bce/site/bd-rmc-mass.webp", alt: "Boom pump placing concrete across a wide reinforced foundation slab" },
   ] },
   { row: "bottom", tiles: [
-    { pos: "midleft", id: "/Image/bce/about-zoom-piling-rig.webp", alt: "Piling rig and mixer truck working together on site" },
-    { pos: "midright", id: "/Image/bce/about-zoom-rebar-crew.webp", alt: "Foundation reinforcement and site crew at work", focus: "82% 50%" },
+    { pos: "midleft", id: "/Image/bce/site/hero-slide-03.webp", alt: "BCE hydraulic piling rigs installing reinforced concrete piles on site" },
+    { pos: "midright", id: "/Image/bce/site/milestone-2020.webp", alt: "BCE site engineers and supervisors coordinating structural works" },
   ] },
 ];
 
