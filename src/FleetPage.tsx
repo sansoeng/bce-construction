@@ -43,6 +43,39 @@ const LEGACY_FLEET_MAP: Record<string, string> = {
   "/Image/bce/fleet/08-lab.jpg": "/Image/bce/site/milestone-2023.webp",
 }
 
+const EXTRA_FLEET_GALLERY = [
+  {
+    title: "Dump trucks",
+    subtitle: "Earthworks, aggregates and site haulage",
+    image: "/Image/bce/site/fleet-dump-truck.webp",
+  },
+  {
+    title: "Material transport trucks",
+    subtitle: "Steel, formwork and site supply delivery",
+    image: "/Image/bce/site/fleet-transport-truck.webp",
+  },
+  {
+    title: "Overhead gantry cranes",
+    subtitle: "Precast RC pile yard handling and loading",
+    image: "/Image/bce/site/fleet-gantry-crane.webp",
+  },
+  {
+    title: "Excavator pile drivers",
+    subtitle: "Hydraulic excavator rigs for foundation piling",
+    image: "/Image/bce/site/fleet-excavator-piler.webp",
+  },
+  {
+    title: "Industrial power generators",
+    subtitle: "Continuous backup power for plants and sites",
+    image: "/Image/bce/site/fleet-generator.webp",
+  },
+  {
+    title: "Site dispatch & support vehicles",
+    subtitle: "Engineering supervision and rapid site coordination",
+    image: "/Image/bce/site/fleet-support-pickup.webp",
+  },
+] as const
+
 const FLEET_PHOTOS = [
   "/Image/bce/site/biz-ready-mix.webp",
   "/Image/bce/site/bd-rental-mixer.webp",
@@ -71,7 +104,7 @@ export default function FleetPage() {
   const galleryLead =
     fleet.galleryLead ||
     translate("Owned, operated and maintained in-house across 13 provinces and Phnom Penh.")
-  const galleryItems = (
+  const baseGalleryItems = (
     fleet.galleryItems && fleet.galleryItems.length > 0
       ? fleet.galleryItems
       : [
@@ -90,6 +123,15 @@ export default function FleetPage() {
     ...item,
     image: LEGACY_FLEET_MAP[item.image] ?? item.image,
   }))
+  const existingTitles = new Set(baseGalleryItems.map((item) => item.title.toLowerCase()))
+  const galleryItems = [
+    ...baseGalleryItems,
+    ...EXTRA_FLEET_GALLERY.filter((item) => !existingTitles.has(item.title.toLowerCase())).map((item) => ({
+      title: translate(item.title),
+      subtitle: translate(item.subtitle),
+      image: item.image,
+    })),
+  ]
 
   return (
     <main

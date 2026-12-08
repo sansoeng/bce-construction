@@ -1087,6 +1087,18 @@ const KM: Record<string, string> = {
     "កាន់កាប់ បញ្ជា និងថែទាំដោយក្រុមការងារផ្ទាល់ខ្លួន ទូទាំង ១៣ ខេត្ត និងរាជធានីភ្នំពេញ។",
   "Laboratory testing": "ការធ្វើតេស្តក្នុងមន្ទីរពិសោធន៍",
   "Slump, compressive strength and material testing": "តេស្តកម្រិតស្រុត កម្លាំងបេតុង និងវត្ថុធាតុដើម",
+  "Dump trucks": "រថយន្តដឹកដី និងថ្មខ្សាច់",
+  "Earthworks, aggregates and site haulage": "ការដឹកជញ្ជូនដី ថ្ម ខ្សាច់ និងសម្ភារៈការដ្ឋាន",
+  "Material transport trucks": "រថយន្តដឹកសម្ភារៈសំណង់",
+  "Steel, formwork and site supply delivery": "ការដឹកជញ្ជូនដែក ពុម្ព និងសម្ភារៈផ្គត់ផ្គង់ការដ្ឋាន",
+  "Overhead gantry cranes": "ស្ទូចហ្គែនទ្រីលើក្បាល",
+  "Precast RC pile yard handling and loading": "ការលើកដាក់ និងផ្ទុកសសរគ្រឹះបេតុងក្នុងទីលានផលិត",
+  "Excavator pile drivers": "អេស្កាវ៉ាទ័របោះសសរគ្រឹះ",
+  "Hydraulic excavator rigs for foundation piling": "គ្រឿងចក្រអេស្កាវ៉ាទ័រអ៊ីដ្រូលីកសម្រាប់បោះសសរគ្រឹះ",
+  "Industrial power generators": "ម៉ាស៊ីនភ្លើងឧស្សាហកម្ម",
+  "Continuous backup power for plants and sites": "ថាមពលបម្រុងជាបន្តបន្ទាប់សម្រាប់រោងចក្រ និងការដ្ឋាន",
+  "Site dispatch & support vehicles": "រថយន្តសម្របសម្រួល និងគាំទ្រការដ្ឋាន",
+  "Engineering supervision and rapid site coordination": "ការត្រួតពិនិត្យវិស្វកម្ម និងការសម្របសម្រួលការដ្ឋានទាន់ពេល",
   "Equipment is dispatched from Battambang and mobilised to projects across 13 provinces and Phnom Penh. Hire is quoted per project: machine, duration, site access and whether an operator is included.":
     "គ្រឿងចក្រត្រូវបានបញ្ជូនចេញពីបាត់ដំបង និងដាក់ពង្រាយទៅគម្រោងនៅ ១៣ ខេត្ត និងរាជធានីភ្នំពេញ។ តម្លៃជួលត្រូវបានវាយតម្លៃតាមគម្រោង៖ ប្រភេទគ្រឿងចក្រ រយៈពេល ការចូលដំណើរការការដ្ឋាន និងតើរួមបញ្ចូលអ្នកបញ្ជាឬអត់។",
   "Plants, trucks and rigs are ours, serviced by our own workshop and dispatched from one base. These are machines in service, not a broker's availability list.":
