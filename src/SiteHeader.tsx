@@ -39,7 +39,6 @@ const TOP_NAV: NavLinkItem[] = [
   { label: "Resources", href: "/resources" },
   { label: "Recruitment", href: "/careers" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact Us", href: "/contact" },
 ];
 
 const BOTTOM_NAV: NavLinkItem[] = [

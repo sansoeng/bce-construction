@@ -1746,6 +1746,10 @@ const KM: Record<string, string> = {
 
   // Contact page
   "Contact us": "ទំនាក់ទំនងយើង",
+  "Business service": "សេវាអាជីវកម្ម",
+  "Select a service…": "ជ្រើសរើសសេវាកម្ម…",
+  "General enquiry": "សំណួរទូទៅ",
+
   "Start a project": "ចាប់ផ្តើមគម្រោង",
   "Get in touch": "ទាក់ទងមកយើង",
   "Ready-mix concrete, piling, civil works or fleet hire — our team answers every day from Battambang.":
