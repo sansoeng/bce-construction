@@ -1,4 +1,9 @@
-name: Deploy to Cloudflare
+name: Deploy site
+
+# The public site and admin UI are static Cloudflare Workers assets.
+# The API and the admin server run on the Netcup VPS (Hono + SQLite behind a
+# cloudflared tunnel) and are deployed separately with `npm run deploy:netcup`,
+# because that needs SSH access and the server's `.env` (secrets never ship here).
 
 on:
   push:
@@ -8,84 +13,54 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: cloudflare-${{ github.ref }}
+  group: site-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
-  deploy-api:
-    name: Deploy Worker API
+  build-and-deploy:
+    name: Build & publish
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      deployments: write
     env:
       CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
       CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - name: Checkout Code
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Set up Node 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
-      - name: Install Dependencies
+      - name: Install site dependencies
         run: npm ci
 
-      # Migrations run only from main. Staging shares the content database, so a
-      # staging push must never alter the schema production is still serving.
-      - name: Apply D1 migrations (production only)
-        if: github.ref == 'refs/heads/main'
-        run: npx wrangler d1 migrations apply bce-content --remote
+      - name: Install API dependencies
+        run: npm ci --prefix server
 
-      - name: Deploy Worker API
-        run: |
-          if [ "${GITHUB_REF_NAME}" = "main" ]; then
-            npx wrangler deploy --env production
-          else
-            npx wrangler deploy
-          fi
+      - name: Typecheck the site
+        run: npm run typecheck
 
-  deploy-site:
-    name: Deploy Website
-    runs-on: ubuntu-latest
-    needs: deploy-api
-    permissions:
-      contents: read
-      deployments: write
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
+      - name: Typecheck the API
+        run: npm run typecheck:server
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Install Dependencies
-        run: npm ci
-
-      - name: Export Content Snapshot
+      - name: Export the content snapshot
         run: npm run content:export
 
-      - name: Build Project
+      - name: Build the site
         run: npm run build
 
-      - name: Deploy to Cloudflare Pages
-        env:
-          CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
-          CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Publish
         run: |
-          BRANCH_NAME="${GITHUB_REF_NAME:-main}"
-          if [ "${BRANCH_NAME}" = "main" ]; then
-            PROJECT="bce-construction"
+          if [ "${GITHUB_REF_NAME}" = "main" ]; then
+            echo "Deploying production (bce-construction.com)…"
+            npx wrangler deploy --config wrangler.jsonc
           else
-            PROJECT="bce-construction-staging"
+            echo "Deploying staging (staging.bce-construction.com)…"
+            npx wrangler deploy --config wrangler.staging.jsonc
           fi
-          echo "Deploying branch ${BRANCH_NAME} to Cloudflare Pages project ${PROJECT}..."
-          npx wrangler pages deploy dist --project-name="${PROJECT}" --branch="${BRANCH_NAME}" --commit-dirty=true
