@@ -1,5 +1,5 @@
 /**
- * Live company settings. The admin writes these to D1; `contentStore` applies
+ * Live company settings. The admin writes these to the API; `contentStore` applies
  * them in place after the bootstrap fetch, and the page remounts. Mutating the
  * arrays in place matters: page modules capture `phones` by reference.
  */

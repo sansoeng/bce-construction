@@ -8,7 +8,7 @@ import type { Category } from "./projects";
 import { registerContentType } from "./contentStore";
 
 export const unsplash = (id: string, w = 1200) =>
-  id.startsWith("/") ? id : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=72`;
+  !id || /^(\/|https?:\/\/|data:)/i.test(id) ? id : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=72`;
 
 export type Business = {
   slug: string;
@@ -42,7 +42,7 @@ export const offerings: Business[] = [
 ];
 
 export const businessHref = (slug: string) => `/business/${slug}`;
-export const quoteHref = (slug?: string) => (slug ? `/quote?service=${slug}` : "/quote");
+export const quoteHref = (slug?: string) => (slug ? `/contact?service=${slug}` : "/contact");
 
 // BCE's HSE & Operational Commitments (5 pillars)
 export const commitments: [[string, string], string][] = [

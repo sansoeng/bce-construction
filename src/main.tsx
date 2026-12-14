@@ -10,7 +10,6 @@ import { findBusinessDetail } from './businessDetails'
 import QualityPage from './QualityPage'
 import CoveragePage from './CoveragePage'
 import FleetPage from './FleetPage'
-import QuotePage from './QuotePage'
 import RecruitmentPage from './RecruitmentPage'
 import ResourcesPage from './ResourcesPage'
 import PartnersPage from './PartnersPage'
@@ -31,7 +30,7 @@ import {
   syncContentLanguage,
 } from './contentStore'
 
-// Clean paths (src/routes.ts): /projects, /about, /quality, /coverage, /quote, /careers, /resources, /partners,
+// Clean paths (src/routes.ts): /projects, /about, /quality, /coverage, /careers, /resources, /partners,
 // /contact, /privacy, /terms, /blog, /project/<slug>, /business/<slug>. Old query addresses are rewritten on load.
 // Links between pages navigate in-app with the page transition (src/pageTransition.ts), so the shell re-renders on
 // route changes. Switching language remounts the page; in Khmer the translator runs after render and before the text
@@ -57,7 +56,12 @@ function normaliseAddress() {
 }
 
 function Page() {
-  const path = location.pathname.replace(/\/+$/, '') || '/'
+  let path = location.pathname.replace(/\/+$/, '') || '/'
+  // The quotation page retired into Contact; rewrite old bookmarks and any stored /quote href.
+  if (path === '/quote') {
+    history.replaceState(null, '', '/contact' + location.search)
+    path = '/contact'
+  }
   const [, section, slug] = path.split('/')
 
   if (path === '/') {
@@ -90,8 +94,6 @@ function Page() {
       return <CoveragePage />
     case 'fleet':
       return <FleetPage />
-    case 'quote':
-      return <QuotePage />
     case 'careers':
     case 'recruitment':
       return <RecruitmentPage />
@@ -166,7 +168,10 @@ function Root() {
 }
 
 const isAdminRoute =
-  location.hostname.startsWith('admin.') || new URLSearchParams(location.search).has('admin')
+  location.hostname.startsWith('admin.') ||
+  location.pathname === '/admin' ||
+  location.pathname.startsWith('/admin/') ||
+  new URLSearchParams(location.search).has('admin')
 
 const root = ReactDOM.createRoot(document.getElementById('root')!)
 
@@ -197,6 +202,6 @@ if (isAdminRoute) {
   )
   // Every photo on the site drifts against the scroll (src/imageParallax.ts), as on olympic.no.
   initImageParallax()
-  // Load live content from D1 in the background; the bundled content renders first.
+  // Load live content from the API in the background; the bundled content renders first.
   void bootstrapContent()
 }

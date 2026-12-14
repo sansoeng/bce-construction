@@ -289,7 +289,7 @@ export default function BusinessDetailPage({ slug }: { slug: string }) {
             <div className="qx-copy mt-10 w-[520px] max-w-full">
               <p data-split="content">The more of this we have, the faster and firmer your quotation.</p>
             </div>
-            <ArrowButton href={quoteHref(business.slug)} label="Request a quotation" className="mt-8" />
+            <ArrowButton href={quoteHref(business.slug)} label="Contact us" className="mt-8" />
           </div>
           {business.prepare?.length ? (
             <div className="qx-body">

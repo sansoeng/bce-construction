@@ -8,9 +8,9 @@ export type OptimisedImage = {
 };
 
 /**
- * Resize and convert images in the browser before upload. This keeps R2 usage,
- * Worker memory and upload time inside the free tier, and the Worker only ever
- * receives the final compact file.
+ * Resize and convert images in the browser before upload. This keeps upload size,
+ * server memory and upload time down, and the API only ever receives the final
+ * compact file.
  */
 export async function optimiseImage(file: File, maxEdge = 2000, quality = 0.82): Promise<OptimisedImage> {
   const fallback = { blob: file, name: file.name, width: 0, height: 0, originalBytes: file.size, optimizedBytes: file.size };

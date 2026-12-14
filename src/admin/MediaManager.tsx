@@ -25,7 +25,7 @@ export default function MediaManager() {
   const [items, setItems] = useState<MediaItem[]>([]);
   const [total, setTotal] = useState(0);
   const [bytes, setBytes] = useState(0);
-  const [r2Enabled, setR2Enabled] = useState(true);
+  const [storageReady, setStorageReady] = useState(true);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState("");
@@ -49,7 +49,7 @@ export default function MediaManager() {
       setItems(result.items);
       setTotal(result.total);
       setBytes(result.bytes);
-      setR2Enabled(result.r2Enabled);
+      setStorageReady(result.storageReady);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load media");
     } finally {
@@ -143,7 +143,7 @@ export default function MediaManager() {
         <div>
           <p className="adm-eyebrow">Operations <em>·</em> Media</p>
           <h1 className="adm-title">Media library</h1>
-          <p className="adm-sub">{total} files · {formatBytes(bytes)} in R2</p>
+          <p className="adm-sub">{total} files · {formatBytes(bytes)} on the server</p>
         </div>
         <div className="adm-actions">
           <input
@@ -154,17 +154,17 @@ export default function MediaManager() {
             className="hidden"
             onChange={(event) => event.target.files && void uploadFiles(event.target.files)}
           />
-          <Button variant="primary" onClick={() => inputRef.current?.click()} disabled={!r2Enabled || uploading}>
+          <Button variant="primary" onClick={() => inputRef.current?.click()} disabled={!storageReady || uploading}>
             {uploading ? "Uploading…" : "Upload files"}
           </Button>
         </div>
       </header>
 
-      {!r2Enabled && (
+      {!storageReady && (
         <Banner tone="warning">
-          <strong>R2 is not enabled yet.</strong> Enable R2 once in the Cloudflare dashboard (Storage &amp; databases → R2),
-          create a bucket named <code>bce-media</code>, then uncomment the R2 binding in <code>wrangler.toml</code> and
-          redeploy. Everything else in the admin works without it.
+          <strong>Media storage is not ready.</strong> The API reports that its upload directory is
+          unavailable. Check the server container and its data volume, then reload this page.
+          Everything else in the admin works without it.
         </Banner>
       )}
       {uploading && (
@@ -179,7 +179,7 @@ export default function MediaManager() {
         onDragOver={(event) => event.preventDefault()}
         onDrop={(event) => {
           event.preventDefault();
-          if (r2Enabled && event.dataTransfer.files.length) void uploadFiles(event.dataTransfer.files);
+          if (storageReady && event.dataTransfer.files.length) void uploadFiles(event.dataTransfer.files);
         }}
         className="adm-dropzone"
       >

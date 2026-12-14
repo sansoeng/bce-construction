@@ -24,8 +24,6 @@ const DESCRIPTIONS: Record<string, string> = {
     "Where BCE builds: 13 provinces and Phnom Penh, our four batching plants, the fleet that reaches site and the projects completed in 2025.",
   fleet:
     "BCE’s own fleet for hire across Cambodia: four batching plants, 41 mixer trucks, eight pump trucks, seven piling rigs, plus loaders, cranes and lifts.",
-  quote:
-    "Request a ready-mix concrete, piling, construction, slab works or equipment hire quotation in Cambodia. Send your scope, location and schedule — our engineers reply with a clear price.",
   recruitment:
     "Construction jobs in Battambang with BCE: engineering, batching, piling, fleet maintenance and site supervision vacancies, with how to apply.",
   resources:
@@ -49,6 +47,7 @@ export const routeKey = (pathname = typeof location === "undefined" ? "/" : loca
   if (section === "capabilities") return "quality";
   if (section === "careers" || section === "recruitment") return "recruitment";
   if (section === "news") return "blog";
+  if (section === "quote") return "contact";
   return section;
 };
 
@@ -160,7 +159,8 @@ const organizationData = () => {
       addressRegion: "Battambang Province",
       addressCountry: "KH",
     },
-    geo: { "@type": "GeoCoordinates", latitude: 13.0957, longitude: 103.2022 },
+    geo: { "@type": "GeoCoordinates", latitude: 13.089151, longitude: 103.175630 },
+    hasMap: "https://www.google.com/maps/search/?api=1&query=13.089151,103.175630",
     areaServed: [
       { "@type": "Country", name: "Cambodia" },
       ...AREA_SERVED.map((name) => ({ "@type": "AdministrativeArea", name })),

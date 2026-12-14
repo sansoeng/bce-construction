@@ -21,7 +21,7 @@ const request = async <T>(path: string, init: RequestInit = {}): Promise<T> => {
   try {
     response = await fetch(path, { credentials: "include", ...init, headers });
   } catch {
-    throw new ApiError("Cannot reach the BCE API. Check your connection or the Worker deployment.", 0, "network_error");
+    throw new ApiError("Cannot reach the BCE API. Check your connection or the API server.", 0, "network_error");
   }
   const text = await response.text();
   let payload: any = null;
@@ -31,6 +31,9 @@ const request = async <T>(path: string, init: RequestInit = {}): Promise<T> => {
     payload = null;
   }
   if (!response.ok) {
+    if (payload?.error?.code === "ip_changed" && typeof window !== "undefined" && window.location.hostname.startsWith("admin.")) {
+      window.location.href = "/cdn-cgi/access/logout";
+    }
     throw new ApiError(
       payload?.error?.message ?? `Request failed (${response.status})`,
       response.status,
@@ -230,7 +233,7 @@ export const api = {
     const search = new URLSearchParams();
     search.set("limit", String(params.limit ?? 60));
     search.set("offset", String(params.offset ?? 0));
-    return request<{ ok: true; total: number; bytes: number; r2Enabled: boolean; items: MediaItem[]; limit: number }>(
+    return request<{ ok: true; total: number; bytes: number; storageReady: boolean; items: MediaItem[]; limit: number }>(
       `/api/admin/media?${search}`,
     );
   },
@@ -268,4 +271,44 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ text, target }),
     }),
+
+  listArchived: (params: { kind?: "all" | "content" | "lead" | "media"; q?: string } = {}) => {
+    const search = new URLSearchParams();
+    if (params.kind) search.set("kind", params.kind);
+    if (params.q) search.set("q", params.q);
+    return request<{
+      ok: true;
+      counts: { all: number; content: number; lead: number; media: number };
+      total: number;
+      items: ArchivedItem[];
+    }>(`/api/admin/archived?${search}`);
+  },
+  restoreArchived: (body: { kind: "content" | "lead" | "media"; id: string; type?: string; slug?: string }) =>
+    request<{ ok: true; restored: boolean }>("/api/admin/archived/restore", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+  deleteArchivedPermanent: (body: { kind: "content" | "lead" | "media"; id: string }) =>
+    request<{ ok: true; deleted: boolean }>("/api/admin/archived/permanent", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+  emptyArchived: () =>
+    request<{ ok: true; deleted: number }>("/api/admin/archived/empty", {
+      method: "POST",
+      body: "{}",
+    }),
+};
+
+export type ArchivedItem = {
+  kind: "content" | "lead" | "media";
+  id: string;
+  type?: string;
+  slug?: string;
+  title: string;
+  subtitle: string;
+  preview?: string | null;
+  contentType?: string;
+  archivedAt: string;
+  archivedBy: string | null;
 };

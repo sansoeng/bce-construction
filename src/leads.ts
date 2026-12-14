@@ -1,3 +1,5 @@
+import { apiUrl } from "./apiBase";
+
 export type LeadPayload = {
   kind?: "quote" | "contact" | "careers";
   name?: string;
@@ -13,14 +15,14 @@ export type LeadPayload = {
   turnstileToken?: string;
   website?: string;
   source?: string;
-  /** Careers applications and quote drawings; sent as multipart and stored under `leads/…` in R2. */
+  /** Careers applications and quote drawings; sent as multipart and stored under `leads/…` on the API server. */
   files?: File[];
   [key: string]: unknown;
 };
 
 export type LeadResult = { ok: true; id: string };
 
-/** Send a website lead to the Cloudflare Worker (D1, optional R2 attachments, optional Telegram/email alert). */
+/** Send a website lead to the API (SQLite, local attachments, optional Telegram/email alert). */
 export async function submitLead(payload: LeadPayload): Promise<LeadResult> {
   const { files, ...fields } = payload;
   const body = { ...fields, source: fields.source ?? location.pathname + location.search };
@@ -33,13 +35,13 @@ export async function submitLead(payload: LeadPayload): Promise<LeadResult> {
       form.append(key, typeof value === "object" ? JSON.stringify(value) : String(value));
     }
     for (const file of files) form.append("file", file, file.name);
-    response = await fetch("/api/leads", {
+    response = await fetch(apiUrl("/api/leads"), {
       method: "POST",
       headers: { accept: "application/json" },
       body: form,
     });
   } else {
-    response = await fetch("/api/leads", {
+    response = await fetch(apiUrl("/api/leads"), {
       method: "POST",
       headers: { "content-type": "application/json", accept: "application/json" },
       body: JSON.stringify(body),
@@ -55,7 +57,7 @@ export async function submitLead(payload: LeadPayload): Promise<LeadResult> {
   return { ok: true, id: data?.id ?? "" };
 }
 
-/** Shared limit, mirrored from the Worker (worker/src/routes/public.ts). */
+/** Shared limit, mirrored from the API (server/src/routes/public.ts). */
 export const LEAD_FILE_LIMIT = { maxFiles: 4, maxBytes: 8 * 1024 * 1024, maxTotalBytes: 16 * 1024 * 1024 };
 
 export const LEAD_FILE_ACCEPT = ".pdf,.jpg,.jpeg,.png,.webp,.dwg,.dxf,.xls,.xlsx,.doc,.docx";

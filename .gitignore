@@ -23,6 +23,9 @@ screenshot_*.jpg
 Image folder/
 *.mov
 
+# Netcup API runtime state (SQLite, uploads, backups) — never commit
+server/data/
+
 # Platform-managed agentplat state
 /.plugins/
 /.opencode-skills/

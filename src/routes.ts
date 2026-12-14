@@ -5,7 +5,7 @@
 // first load can rewrite the address bar, and `pathFor()` normalises any href that still carries the old form (the
 // footer and header links are editable in the admin, so stored content can be older than this file).
 //
-// Query parameters for a page's own state stay: /quote?service=piling, /careers?job=id, /blog?post=slug,
+// Query parameters for a page's own state stay: /contact?service=piling, /careers?job=id, /blog?post=slug,
 // /projects?category=piling, and ?lang=en|km anywhere.
 
 export const ROUTES = {
@@ -18,7 +18,6 @@ export const ROUTES = {
   quality: "/quality",
   coverage: "/coverage",
   fleet: "/fleet",
-  quote: "/quote",
   careers: "/careers",
   resources: "/resources",
   partners: "/partners",
@@ -37,7 +36,7 @@ const FLAG_PATHS: Record<string, string> = {
   capabilities: ROUTES.quality,
   coverage: ROUTES.coverage,
   fleet: ROUTES.fleet,
-  quote: ROUTES.quote,
+  quote: ROUTES.contact,
   recruitment: ROUTES.careers,
   careers: ROUTES.careers,
   resources: ROUTES.resources,
@@ -93,10 +92,14 @@ const querySuffix = (values: URLSearchParams) => {
 
 /**
  * Normalise any href to its clean form. Absolute URLs, hashes and files pass through untouched.
- * `/ ?quote&service=piling` → `/quote?service=piling`; `/about` → `/about`; `/project/x` → `/project/x`.
+ * `/ ?quote&service=piling` → `/contact?service=piling`; `/quote` → `/contact`; `/about` → `/about`.
  */
 export const pathFor = (href: string): string => {
   if (!href) return href;
+  // The quotation page retired into Contact; keep old links and stored hrefs working.
+  if (href === "/quote" || href.startsWith("/quote?") || href.startsWith("/quote#")) {
+    return `${ROUTES.contact}${href.slice("/quote".length)}`;
+  }
   if (href === "#coverage" || href === "/#coverage") return ROUTES.coverage;
   if (href === "/quality#equipment-fleet" || href === "/capabilities#equipment-fleet") return ROUTES.fleet;
   if (href.startsWith("/quality?") && href.endsWith("#equipment-fleet")) {

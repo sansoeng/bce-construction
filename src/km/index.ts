@@ -2,7 +2,7 @@
  * Bundled Khmer content.
  *
  * One overlay per seeded document, written in natural Khmer. The public site
- * merges it beneath the live D1 Khmer overlay (stored translations win), and
+ * merges it beneath the live Khmer overlay (stored translations win), and
  * the admin console uses the same values to prefill the ខ្មែរ tab on every
  * document so a translator starts from finished copy, never a blank form.
  *

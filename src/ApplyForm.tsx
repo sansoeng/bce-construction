@@ -6,7 +6,7 @@ import { siteSettings } from "./siteSettings";
 import SubmissionFeedback from "./SubmissionFeedback";
 
 // In-page application form for a vacancy: name, contact, a short note and a CV. The CV is stored under `leads/…` in
-// R2 (private) with the lead, and HR gets the same Telegram/email alert as a quotation request. The mailto links on
+// the API server (private) with the lead, and HR gets the same Telegram/email alert as a quotation request. The mailto links on
 // the page stay as the no-JS fallback.
 
 const fieldClass = "qf-input";

@@ -38,7 +38,7 @@ react(),
       strictPort: true,
       proxy: {
         '/api': {
-          target: process.env.BCE_API_URL || 'http://localhost:8787',
+          target: process.env.BCE_API_URL || 'http://localhost:8790',
           changeOrigin: true,
         },
       },
@@ -53,7 +53,7 @@ react(),
       port: parseInt(process.env.PORT || '8443'),
       proxy: {
         '/api': {
-          target: process.env.BCE_API_URL || 'http://localhost:8787',
+          target: process.env.BCE_API_URL || 'http://localhost:8790',
           changeOrigin: true,
         },
       },

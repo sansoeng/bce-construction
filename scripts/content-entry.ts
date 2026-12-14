@@ -1,5 +1,5 @@
 // Build-time content snapshot. Bundled by scripts/export-content.mjs so the
-// same TypeScript sources that render the site can seed Cloudflare D1.
+// same TypeScript sources that render the site can seed the Netcup SQLite API.
 import { projects } from "../src/projects";
 import { businessDetails } from "../src/businessDetails";
 import { offerings } from "../src/company";
@@ -10,7 +10,7 @@ import { DEFAULT_ABOUT } from "../src/about";
 import { BLOG_POSTS } from "../src/blogData";
 import { VACANCIES } from "../src/careersData";
 import { DOCUMENTS } from "../src/resourcesData";
-import { DEFAULT_SETTINGS } from "../worker/src/content";
+import { DEFAULT_SETTINGS } from "./default-settings";
 import { kmFor } from "../src/km";
 
 export function getContent() {

@@ -435,7 +435,7 @@ export default function BlogPage() {
           </section>
         )}
 
-        {currentPost ? null : <QuoteCta href="/quote" />}
+        {currentPost ? null : <QuoteCta href="/contact" />}
         <Footer phones={phones} tel={tel} base="/" />
         <FluidCursor />
       </main>

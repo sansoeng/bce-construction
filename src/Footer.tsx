@@ -70,7 +70,7 @@ export default function Footer({ phones, tel, base = "" }: { phones: string[]; t
       // A "Get directions" link used to point at Google Maps; drop it wherever an older document still carries it.
       .filter((link) => link.href !== "MAPS")
       .map((link) => {
-        // Keep column labels aligned with their route targets across EN/KM overlays and older D1 rows.
+        // Keep column labels aligned with their route targets across EN/KM overlays and older stored rows.
         const target = pathFor(link.href);
         const business = target.startsWith("/business/")
           ? offerings.find((item) => `/business/${item.slug}` === target)

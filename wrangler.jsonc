@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bce-construction",
+  "compatibility_date": "2026-11-10",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    {
+      "pattern": "bce-construction.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.bce-construction.com",
+      "custom_domain": true
+    }
+  ]
+}

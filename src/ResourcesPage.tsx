@@ -271,7 +271,7 @@ export default function ResourcesPage() {
 
         </section>
 
-        <QuoteCta href="/quote" />
+        <QuoteCta href="/contact" />
         <Footer phones={phones} tel={tel} base="/" />
         <FluidCursor />
       </main>

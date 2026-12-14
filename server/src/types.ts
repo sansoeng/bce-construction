@@ -1,0 +1,141 @@
+import crypto from 'node:crypto'
+
+export interface ServerConfig {
+  port: number
+  host: string
+  environment: string
+  readOnly: boolean
+  dataDir: string
+  publicOrigin: string
+  stagingOrigin: string
+  adminOrigin: string
+  accessTeamDomain: string
+  accessAud: string
+  adminEmails: string
+  devAdminEmail?: string
+  turnstileSecret?: string
+  telegramBotToken?: string
+  telegramChatId?: string
+  resendApiKey?: string
+  leadsEmailTo?: string
+  leadsEmailFrom?: string
+  hrEmail?: string
+  contentTypes: readonly string[]
+  siteName: string
+}
+
+export interface DocumentRow {
+  id: string
+  type: string
+  slug: string
+  status: 'draft' | 'published'
+  sort: number
+  stage_sort: number | null
+  data: string
+  km: string | null
+  stage_data: string | null
+  stage_km: string | null
+  stage_status: 'draft' | 'staged' | 'deleted' | null
+  stage_updated_at: string | null
+  stage_updated_by: string | null
+  created_at: string
+  updated_at: string
+  updated_by: string | null
+  archived_at?: string | null
+  archived_by?: string | null
+}
+
+export interface AdminIdentity {
+  email: string
+  source: 'access' | 'dev'
+}
+
+export class HttpError extends Error {
+  status: number
+  code: string
+  constructor(status: number, message: string, code = 'error') {
+    super(message)
+    this.status = status
+    this.code = code
+  }
+}
+
+/**
+ * Every document type the API can read or write.
+ *
+ * Keep this in sync with `SCHEMAS` in `src/admin/adminSchemas.ts`: the admin
+ * sidebar is built from those schemas, so a schema missing here shows up as
+ * "Unknown content type" in the editor. `fleet` is intentionally absent — its
+ * editor saves the `fleet` slice of the `quality` document.
+ */
+export const CONTENT_TYPES = [
+  'homepage',
+  'about',
+  'quality',
+  'partners',
+  'businesses',
+  'projects',
+  'posts',
+  'vacancies',
+  'resources',
+  'offerings',
+] as const
+
+export type ContentType = (typeof CONTENT_TYPES)[number]
+
+export const isContentType = (value: string): value is ContentType =>
+  (CONTENT_TYPES as readonly string[]).includes(value)
+
+export const nowIso = () => new Date().toISOString()
+
+export const randomId = (prefix = '') =>
+  `${prefix}${crypto.randomBytes(12).toString('hex')}`
+
+export const slugify = (value: string) =>
+  value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 80)
+
+export const clamp = (value: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, Number.isFinite(value) ? value : min))
+
+export const cleanString = (value: unknown, max = 500): string | undefined => {
+  if (typeof value !== 'string') return undefined
+  const trimmed = value.trim()
+  return trimmed ? trimmed.slice(0, max) : undefined
+}
+
+export const pageParams = (url: URL) => {
+  const limit = clamp(Number(url.searchParams.get('limit') ?? 50), 1, 200)
+  const offset = clamp(Number(url.searchParams.get('offset') ?? 0), 0, 100_000)
+  return { limit, offset }
+}
+
+export const titleFor = (data: Record<string, unknown>, fallback: string) => {
+  const candidate = [data.title, data.name, data.label, data.heading].find(
+    (v) => typeof v === 'string' && v.trim(),
+  )
+  return typeof candidate === 'string' ? candidate.slice(0, 180) : fallback
+}
+
+export const safeJson = <T = unknown>(value: string, fallback: T): T => {
+  try {
+    return JSON.parse(value) as T
+  } catch {
+    return fallback
+  }
+}
+
+export const hashIp = (ip: string, salt = 'bce') =>
+  crypto.createHash('sha256').update(`${salt}:${ip}`).digest('hex').slice(0, 24)
+
+export const base64UrlDecode = (value: string) => {
+  const normalized = value.replace(/-/g, '+').replace(/_/g, '/')
+  const padded = normalized + '='.repeat((4 - (normalized.length % 4)) % 4)
+  return new Uint8Array(Buffer.from(padded, 'base64'))
+}

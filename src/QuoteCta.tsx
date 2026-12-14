@@ -45,7 +45,7 @@ export default function QuoteCta({ href }: { href?: string }) {
   }, [statement]);
 
   return (
-    <section id="quote" data-header-title="Request a quotation" aria-labelledby="quote-title" className="qc">
+    <section id="quote" data-header-title="Contact us" aria-labelledby="quote-title" className="qc">
       <div className="qc-inner">
         <p
           ref={copyRef}

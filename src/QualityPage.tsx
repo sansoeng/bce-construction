@@ -21,7 +21,7 @@ import { quality } from "./quality";
 // panels survived. Old links still resolve — /capabilities rewrites to this page and its superseded anchors map to the
 // surviving sections (see LEGACY_ANCHORS).
 //
-// Copy and photos come from `src/quality.ts`, which the admin console edits through D1.
+// Copy and photos come from `src/quality.ts`, which the admin console edits through the admin API.
 // Document lists are sample content until BCE confirms them and publishes the files.
 
 const phones = siteSettings.contact.phones;

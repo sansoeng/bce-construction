@@ -21,7 +21,7 @@ const BOX_OUT: [number, number][] = [
 ]
 
 const photo = (id: string, w = 1800) =>
-  id.startsWith("/") ? id : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=72`
+  !id || /^(\/|https?:\/\/|data:)/i.test(id) ? id : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=72`
 
 // BCE's four pillars (Corporate Profile 2026: Chairwoman's message, pp. 01 and 07), edited in `src/about.ts`.
 

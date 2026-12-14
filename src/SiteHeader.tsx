@@ -8,7 +8,7 @@ import { pathFor } from "./routes";
  * - Top utility pill (right-aligned): Coverage, Resources, Careers, Contact, and EN / ខ្មែរ language switch.
  *   Collapses smoothly on scroll, handing the language switch to a compact second-bar pill beside the CTA.
  * - Bottom row: BCE lockup on the left; About Us, Business, Projects, Fleet, Quality, Clients & Partners,
- *   and the site's ArrowButton ("Get a quote") on the right.
+ *   and the site's ArrowButton ("Contact us") on the right.
  * - Below 1024px, primary links and the desktop CTA collapse into a `● MENU` toggle opening a full-screen sheet.
  */
 
@@ -276,8 +276,8 @@ export default function SiteHeader({ base = "" }: SiteHeaderProps) {
               </nav>
 
               <ArrowButton
-                href={linkHref("/quote")}
-                label="Get a quote"
+                href={linkHref("/contact")}
+                label="Contact us"
                 theme={isWhite ? "outline-white" : "outline"}
                 className="cg-quote"
               />
@@ -347,8 +347,8 @@ export default function SiteHeader({ base = "" }: SiteHeaderProps) {
 
           <div className="cg-mobile-foot">
             <ArrowButton
-              href={linkHref("/quote")}
-              label="Get a quote"
+              href={linkHref("/contact")}
+              label="Contact us"
               theme="black"
               className="cg-quote"
               onClick={() => setSheet(false)}

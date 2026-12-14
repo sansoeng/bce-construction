@@ -9,7 +9,8 @@ import { about } from "./about";
 // Over the same scroll two statements fade in character by character, then out again (their 0-2 in, 2-4 out, 4-6
 // in, 6-8 out timeline). Khmer fades by word, since splitting Khmer clusters into separate spans breaks their shaping.
 // Real BCE project and plant photography
-const photo = (id: string) => id.startsWith("/") ? id : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1800&q=70`;
+const photo = (id: string) =>
+  !id || /^(\/|https?:\/\/|data:)/i.test(id) ? id : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1800&q=70`;
 
 type Tile = { pos: string; id: string; alt: string; focus?: string };
 const ROWS: { row: string; tiles: Tile[] }[] = [

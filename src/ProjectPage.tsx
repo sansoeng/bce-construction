@@ -317,7 +317,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
         </section>
       </article>
 
-      <QuoteCta href="/quote" />
+      <QuoteCta href="/contact" />
       <Footer phones={phones} tel={tel} base="/" />
       <Lightbox items={project.gallery} index={viewing} onIndex={setViewing} onClose={() => setViewing(null)} />
       <FluidCursor />

@@ -60,9 +60,9 @@ export type ContentSchema = {
   singleton?: boolean;
   /** Split the editor cards into tabs instead of one long scroll. */
   tabs?: boolean;
-  /** Underlying D1 document type when this editor manages a slice of another singleton (e.g. fleet inside quality). */
+  /** Underlying document type when this editor manages a slice of another singleton (e.g. fleet inside quality). */
   storageType?: string;
-  /** Property key inside the parent D1 document edited by this schema. */
+  /** Property key inside the parent document edited by this schema. */
   sliceKey?: string;
   /** Hide from top-level sidebar navigation (e.g. Home services, edited inside Homepage). */
   hiddenFromNav?: boolean;
@@ -755,7 +755,7 @@ export const SCHEMAS: Record<string, ContentSchema> = {
       { id: "projects", title: "Selected projects", hint: "The portfolio heading and its call to action. Project cards come from Projects.", keys: ["projects"] },
       { id: "coverage", title: "Coverage", hint: "The map introduction and the story labels over the map.", keys: ["coverage"] },
       { id: "why", title: "Why choose BCE", hint: "The oversized belief words and their tags.", keys: ["why"] },
-      { id: "quote", title: "Request a quotation", hint: "The closing statement above the footer: kicker, paragraph and primary action.", keys: ["quote"] },
+      { id: "quote", title: "Contact call-to-action", hint: "The closing statement above the footer: kicker, paragraph and primary action.", keys: ["quote"] },
       { id: "footer", title: "Footer", hint: "Navigation columns and the contact block. Phones and email come from Settings.", keys: ["footer"] },
     ],
     fields: [

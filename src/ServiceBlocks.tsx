@@ -537,7 +537,7 @@ export function ReadMoreDialog({ content, open, onClose }: { content: DialogCont
               {(content.quoteHref || content.projectHref) && (
                 <div className="ol-dialog-actions flex flex-wrap items-center gap-4 border-t border-[rgb(17_17_17_/_0.1)] px-[25px] py-8 max-md:px-4 max-md:py-6">
                   {content.quoteHref && (
-                    <ArrowButton href={content.quoteHref} label="Request a quote" theme="black" onClick={onClose} />
+                    <ArrowButton href={content.quoteHref} label="Contact us" theme="black" onClick={onClose} />
                   )}
                   {content.projectHref && (
                     <ArrowButton href={content.projectHref} label={content.projectLabel ? `View ${content.projectLabel}` : "View related project"} theme="outline" onClick={onClose} />

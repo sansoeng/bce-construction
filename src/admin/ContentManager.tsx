@@ -260,7 +260,7 @@ export default function ContentManager({ type, embedded = false }: { type: strin
         : fullStored;
       // Singletons can predate a field. Filling bundled defaults into gaps ensures the editor matches the site.
       const data = schema?.singleton ? mergeDefaults(schema.defaults(), stored) : stored;
-      // Prefill from the bundled Khmer copy, then let anything already saved in D1 win.
+      // Prefill from the bundled Khmer copy, then let anything already saved in the API win.
       const bundledFull = kmFor(storageType, doc.slug) ?? {};
       const bundled = sliceKey
         ? ((bundledFull[sliceKey] as Record<string, unknown>) ?? {})

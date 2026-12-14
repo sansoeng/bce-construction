@@ -78,7 +78,7 @@
       <div class="grid">
         <a class="card card--primary" href="https://bce-construction.com/" target="_blank" rel="noopener">
           <span class="name">Production website</span>
-          <span class="desc">The public site, served from published D1 content.</span>
+          <span class="desc">Static Workers assets; content comes from the API (SQLite).</span>
           <span class="url">https://bce-construction.com/</span>
         </a>
         <a class="card" href="https://www.bce-construction.com/" target="_blank" rel="noopener">
@@ -86,9 +86,14 @@
           <span class="desc">Same deployment on the www host.</span>
           <span class="url">https://www.bce-construction.com/</span>
         </a>
+        <a class="card" href="https://api.bce-construction.com/api/health" target="_blank" rel="noopener">
+          <span class="name">API health</span>
+          <span class="desc">Netcup VPS: SQLite, media, last deploy.</span>
+          <span class="url">https://api.bce-construction.com/api/health</span>
+        </a>
         <a class="card" href="https://bce-construction.pages.dev/" target="_blank" rel="noopener">
-          <span class="name">Cloudflare Pages fallback</span>
-          <span class="desc">Direct Pages URL, bypasses the custom domain.</span>
+          <span class="name">Legacy Pages fallback</span>
+          <span class="desc">Old Pages deployment; the live site is Workers assets.</span>
           <span class="url">https://bce-construction.pages.dev/</span>
         </a>
       </div>
@@ -104,7 +109,7 @@
         </a>
         <a class="card" href="https://admin.bce-construction.com/" target="_blank" rel="noopener">
           <span class="name">Admin console</span>
-          <span class="desc">Cloudflare Access, one-time PIN. Publish, content, leads, media, settings.</span>
+          <span class="desc">Cloudflare Access, one-time PIN. Publish, content, leads, media, archived, settings.</span>
           <span class="url">https://admin.bce-construction.com/</span>
         </a>
       </div>
@@ -120,13 +125,13 @@
         </a>
         <a class="card" href="http://localhost:8443/?admin" target="_blank" rel="noopener">
           <span class="name">Admin (dev)</span>
-          <span class="desc">Access bypassed via <kbd>DEV_ADMIN_EMAIL</kbd> in <kbd>.dev.vars</kbd>.</span>
+          <span class="desc">Access bypassed via <kbd>DEV_ADMIN_EMAIL</kbd> in <kbd>server/.env</kbd>.</span>
           <span class="url">http://localhost:8443/?admin</span>
         </a>
-        <a class="card" href="http://localhost:8787/" target="_blank" rel="noopener">
-          <span class="name">Worker API (dev)</span>
-          <span class="desc">Run <kbd>npm run worker:dev</kbd> first.</span>
-          <span class="url">http://localhost:8787/</span>
+        <a class="card" href="http://localhost:8790/api/health" target="_blank" rel="noopener">
+          <span class="name">API (dev)</span>
+          <span class="desc">Run <kbd>cd server &amp;&amp; npm run dev</kbd> first.</span>
+          <span class="url">http://localhost:8790/api/health</span>
         </a>
       </div>
     </section>
@@ -136,12 +141,12 @@
       <div class="grid">
         <a class="card" href="https://dash.cloudflare.com/" target="_blank" rel="noopener">
           <span class="name">Cloudflare dashboard</span>
-          <span class="desc">Pages, Workers, D1, KV, R2, Access, Turnstile.</span>
+          <span class="desc">Workers assets, DNS, Access, Turnstile, Web Analytics.</span>
           <span class="url">https://dash.cloudflare.com/</span>
         </a>
         <a class="card" href="https://github.com/" target="_blank" rel="noopener">
           <span class="name">GitHub repository</span>
-          <span class="desc">Push to <kbd>main</kbd> triggers CI/CD deploy.</span>
+          <span class="desc">Push to <kbd>staging</kbd>/<kbd>main</kbd> builds and publishes the static site.</span>
           <span class="url">https://github.com/</span>
         </a>
       </div>

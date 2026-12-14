@@ -243,7 +243,7 @@ export default function ProjectsPage() {
         </section>
       </div>
 
-      <QuoteCta href="/quote" />
+      <QuoteCta href="/contact" />
       <Footer phones={phones} tel={tel} base="/" />
       <FluidCursor />
     </main>

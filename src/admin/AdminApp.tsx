@@ -19,6 +19,7 @@ import {
   Search,
   Settings,
   ScrollText,
+  Trash2,
   Truck,
   Users,
 } from "lucide-react";
@@ -26,6 +27,7 @@ import { api, ApiError, type Me } from "./adminApi";
 import { SCHEMAS, navSchemas } from "./adminSchemas";
 import { publicSiteUrl } from "./adminUrls";
 import { canLeaveEditor } from "./leaveGuard";
+import ArchivedManager from "./ArchivedManager";
 import ContentManager from "./ContentManager";
 import Dashboard from "./Dashboard";
 import LeadsManager from "./LeadsManager";
@@ -86,6 +88,7 @@ const typeIcons = {
 const operationsNav = [
   { hash: "#/leads", label: "Leads", icon: Mail },
   { hash: "#/media", label: "Media", icon: ImageIcon },
+  { hash: "#/archived", label: "Archived", icon: Trash2 },
   { hash: "#/settings", label: "Settings", icon: Settings },
   { hash: "#/audit", label: "Audit", icon: ScrollText },
 ];
@@ -184,7 +187,17 @@ export default function AdminApp() {
   const contentSchema = section === "content" && param ? SCHEMAS[param] : undefined;
   const breadcrumb =
     contentSchema?.label ??
-    (section === "leads" ? "Leads" : section === "media" ? "Media" : section === "settings" ? "Settings" : section === "audit" ? "Audit" : "Dashboard");
+    (section === "leads"
+      ? "Leads"
+      : section === "media"
+        ? "Media"
+        : section === "archived"
+          ? "Archived"
+          : section === "settings"
+            ? "Settings"
+            : section === "audit"
+              ? "Audit"
+              : "Dashboard");
 
   let page: React.ReactNode;
   if (contentSchema) {
@@ -193,6 +206,8 @@ export default function AdminApp() {
     page = <LeadsManager />;
   } else if (section === "media") {
     page = <MediaManager />;
+  } else if (section === "archived") {
+    page = <ArchivedManager />;
   } else if (section === "settings") {
     page = <SettingsManager />;
   } else if (section === "audit") {
@@ -273,7 +288,7 @@ export default function AdminApp() {
                     >
                       <Avatar className="size-8">
                         <AvatarFallback className="bg-primary text-[10px] text-primary-foreground">
-                          {me.email.slice(0, 2).toUpperCase()}
+                          {(me.email || "AD").slice(0, 2).toUpperCase()}
                         </AvatarFallback>
                       </Avatar>
                     </button>
@@ -405,7 +420,7 @@ function SidebarInner({
       <div className="adm-sidebar-foot">
         <div className="flex items-center gap-3">
           <Avatar className="size-8 border border-white/15">
-            <AvatarFallback className="bg-white/10 text-[10px] text-white">{me.email.slice(0, 2).toUpperCase()}</AvatarFallback>
+            <AvatarFallback className="bg-white/10 text-[10px] text-white">{(me.email || "AD").slice(0, 2).toUpperCase()}</AvatarFallback>
           </Avatar>
           <div className="min-w-0">
             <p className="adm-user-email" title={me.email}>{me.email}</p>
@@ -475,7 +490,7 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
               <a href={loginUrl} className={cn(buttonVariants({ size: "lg" }), "mt-6 w-full")}>
                 Sign in with Cloudflare Access
               </a>
-              <p className="adm-login-foot">Sessions last 24 hours.</p>
+              <p className="adm-login-foot">Sessions last 30 days on your current IP.</p>
             </>
           ) : (
             <>

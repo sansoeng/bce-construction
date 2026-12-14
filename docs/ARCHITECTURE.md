@@ -1,6 +1,6 @@
 # BCE Architecture — living reference
 
-**Last verified:** 2026-11-23 · **Verified by:** agent (local typecheck/build and headless browser pass; live endpoints unchanged)
+**Last verified:** 2026-12-11 · **Verified by:** agent (typecheck + build, live API/admin probes, VPS + Caddy inspection)
 **Audience:** humans and AI agents working in this repo.
 
 > This file is a snapshot of how the system is wired **today**, plus the decisions behind it.
@@ -15,196 +15,224 @@
 | Piece | Production | Staging |
 | --- | --- | --- |
 | Public site | https://bce-construction.com (also `www`) | https://staging.bce-construction.com |
-| Admin | https://admin.bce-construction.com (Cloudflare Access) | staging host + `?admin` (UI loads, API is read-only and needs Access — use the production admin) |
-| Pages project | `bce-construction` · **Production** environment · branch `main` | `bce-construction-staging` · **Production** environment · production branch `staging` |
-| Worker | `bce-api` | `bce-api-staging` |
-| Worker route | `bce-construction.com/api/*` · `www.bce-construction.com/api/*` · `admin.bce-construction.com/api/*` | `staging.bce-construction.com/api/*` |
-| Worker secret store | production | staging (separate) |
-| KV | `bce-sessions` | `bce-sessions-staging` |
-| D1 | `bce-content` (`22b54a9a-08cd-4e52-af8d-46845713e806`) | **same database** (deliberate) |
-| Content view | published rows (`data`, `km`) | pending rows (`stage_data`, `stage_km`) |
-| Writes | allowed (Access JWT + allowlist) | `READ_ONLY=true` → admin and lead writes return 403 |
-| Cron | `17 3 * * *` housekeeping | none |
-| R2 | `bce-media` — enabled 2026-11-15, `MEDIA` binding in both Workers | same bucket (deliberate; staged uploads preview before promote) |
+| Frontend host | Cloudflare Workers assets `bce-construction` | Cloudflare Workers assets `bce-construction-staging` |
+| Frontend config | `wrangler.jsonc` | `wrangler.staging.jsonc` |
+| Admin | https://admin.bce-construction.com (Cloudflare Access) | same console, previews staged content |
+| API | https://api.bce-construction.com | same API |
+| Backend | Netcup VPS `159.195.95.119` → `cloudflared` tunnel → Caddy → `bce-construction-api` (Hono on Node 22 in Docker) | same |
+| Database | `/opt/apps/bce-construction/server/data/content.db` (SQLite, WAL) | same file, `stage_*` columns |
+| Media | `/opt/apps/bce-construction/server/data/uploads` (local disk) | same |
+| Content view | published rows (`data`, `km`) | staged overlay (`stage_data`, `stage_km`) |
+| Writes | Access JWT + allowlist + IP-bound session | same backend, same guards |
+| Backups | daily `VACUUM INTO` at 03:35 server time, 30-day retention (`/etc/cron.d/bce-backups`) | same |
 
-Also provisioned: Cloudflare Access apps for the admin console and `bce-construction.com/api/admin`,
-Turnstile widget `bce-website` (public site key only; secret is a Worker secret), Workers AI
-binding `AI` on both Workers, Web Analytics on the zone, Pages fallbacks
-`https://bce-construction.pages.dev` and `https://bce-construction-staging.pages.dev`.
+Also provisioned: Cloudflare Access apps for the admin console (`admin.bce-construction.com`,
+720 h session + binding cookie) and the retired API path; Turnstile widget `bce-website` (public
+site key only; secret is a server env var); Web Analytics on the zone; the `bce-maintenance`
+Pages project behind `status.bce-construction.com`. The `api.` and `admin.` hostnames are proxied
+CNAMEs to the tunnel `10bfc40a-859a-4e61-a810-78686c757701.cfargotunnel.com`.
 
-Other environments: local dev (`vite` on 8443 + `wrangler dev` on 8787, local SQLite)
-and ephemeral Pages preview URLs (`<hash>.<project>.pages.dev`) for other branches.
-Neither is a managed environment.
+**Retired on 2026-12-11:** Cloudflare Workers `bce-api` / `bce-api-staging`, D1 `bce-content`,
+KV `bce-sessions*`, R2 `bce-media` and the Workers AI binding. The code was removed from the repo;
+the Cloudflare resources still exist with their data until they are deleted. Nothing at runtime
+references them.
+
+Other environments: local dev (`vite` on 8443 + `server` on 8790, local `server/data`) and
+`https://bce-construction.pages.dev` (legacy Pages deployment of the same bundle). Neither is a
+managed environment.
 
 ## 2. Environment matrix (runtime)
 
 | Behaviour | Production | Staging |
 | --- | --- | --- |
-| `ENVIRONMENT` | `production` | `staging` |
-| API deploy | `wrangler deploy --env production` | `wrangler deploy` (bare) |
-| Deploy script | `npm run deploy` | `npm run deploy:staging` |
-| Pages target | project `bce-construction`, branch `main` | project `bce-construction-staging`, branch `staging` |
+| Site deploy | `npm run deploy` → `wrangler deploy --config wrangler.jsonc` | `npm run deploy:staging` → `--config wrangler.staging.jsonc` |
 | CI branch | `main` | `staging` |
-| D1 migrations | applied by CI on `main` | never applied |
-| CORS origins | prod origins + local + staging | staging origins + local (allows prod list too — harmless) |
-| Admin API host guard | 404 on non-admin hosts | not applied; auth still required |
-| Leads (`POST /api/leads`) | Turnstile + rate limit | refused (403) |
-| Telegram lead alerts | optional secrets | none |
+| CI job | typecheck + build + publish static assets | same |
+| API host | `api.bce-construction.com` | same |
+| API `ENVIRONMENT` | `production` | same (single server) |
+| API `READ_ONLY` | `false` | same |
+| Content mode | published | staged (`?mode=staging`, sent by the staging host) |
+| Admin writes | admin host only | admin host only |
+| Leads | Turnstile + SQLite rate limit + optional Telegram/Resend alert | same |
+| Backend deploy | manual `npm run deploy:netcup` | same |
 
-**Wrangler layout is inverted on purpose:** the top-level config is **staging**
-(`name = "bce-api-staging"`); `[env.production]` is `bce-api`. A forgotten `--env` therefore
-publishes staging, never production. Bindings, vars, routes and triggers are not inherited, so
-`[env.production]` redeclares everything it needs.
+**Two deploy targets, one backend.** Frontend changes ship from git (CI or the npm scripts); API
+and admin-server changes ship with `npm run deploy:netcup` (rsync `server/` + `dist/`, then
+`docker-compose up -d --build` and a Caddy reload), because that needs SSH and the server `.env`.
+
+**Safe defaults.** Every wrangler command must pass `--config`; the npm scripts do. Do not run a
+bare `wrangler deploy` and do not publish the site with `wrangler pages deploy` — Pages is legacy
+and only `bce-maintenance` still uses it.
 
 ## 3. Request flow
 
 ```
-Public visitor (production)
-  bce-construction.com  ──Pages──▶ static React bundle
-        └─ /api/* ──route──▶ bce-api ──▶ D1 bce-content   (published rows only)
-                               └────▶ KV bce-sessions     (Access certs)
-                               └────▶ R2 bce-media        (uploads, variants)
-
-Public visitor (staging)
-  staging.bce-construction.com ──Pages (bce-construction-staging)──▶ static React bundle
-        └─ /api/* ──route──▶ bce-api-staging ──▶ D1 bce-content   (stage_* overlay)
-                                   └────▶ KV bce-sessions-staging
+Visitor
+  bce-construction.com, www ──Workers assets──▶ static React bundle (dist/)
+  staging.bce-construction.com ──Workers assets──▶ static React bundle (dist/)
+        │
+        └─ fetch https://api.bce-construction.com/api/*      (src/apiBase.ts)
+                └─ cloudflared tunnel ──▶ Caddy 127.0.0.1:8080
+                        ├─ /api/admin/*  → 404 (hard block)
+                        └─ /api/*        → bce-construction-api 127.0.0.1:8790
+                                              ├─▶ SQLite content.db
+                                              └─▶ uploads/ (media, lead files)
 
 Editor
-  admin.bce-construction.com ──Access──▶ admin UI
-        └─ /api/admin/* ──route──▶ bce-api ──▶ D1 writes stage_data / stage_km, bumps staging_version
-                                             └─▶ Telegram/Workers AI (optional)
+  admin.bce-construction.com ──Access (720 h, binding cookie)──▶ Caddy
+        ├─ /       static SPA from /opt/apps/bce-construction/dist
+        └─ /api/*  reverse_proxy → 8790 (same origin, no CORS)
+                     └─▶ SQLite: stage_data/stage_km, audit_log, staging_version++
 ```
 
-The frontend uses `src/contentStore.ts`: it renders the bundled TypeScript content first, then
-fetches `/api/content/bootstrap` and remounts. The bundled content is the offline fallback, so
-the site never blanks if the API is down.
+`src/contentStore.ts` renders the bundled TypeScript content first, then fetches
+`/api/content/bootstrap` and remounts. The bundled content is the offline fallback, so the site
+never blanks if the API is down.
+
+Admin API calls stay relative (`/api/admin/*`) because the console is served same-origin by Caddy.
+Local dev (`vite` :8443) proxies `/api` → `127.0.0.1:8790`; run the API with `npm run dev` inside
+`server/`.
 
 ## 4. Content lifecycle
 
-1. Editor saves in the admin → row gets `stage_data` / `stage_km`, `stage_status`, audit entry,
-   `staging_version` increments; bootstrap caches for staging are invalidated. The Khmer tab opens
-   prefilled from the bundled translation (`src/km`); only language-specific fields are written to
-   `stage_km` by `src/admin/kmSanitize.ts`.
-2. `staging.bce-construction.com` reads that pending overlay immediately (bootstrap cache ≤60 s,
-   or use **Clear cache**).
+1. Editor saves in the admin → the document row gets `stage_data` / `stage_km`, `stage_status`, an
+   audit entry, and `staging_version` increments. Khmer saves are sanitised by
+   `src/admin/kmSanitize.ts` so only language-specific fields are written.
+2. `staging.bce-construction.com` requests the bootstrap with `mode=staging`; the API also detects
+   the `staging.` hostname. Both read the `stage_*` overlay.
 3. Production is untouched and keeps serving published rows.
 4. **Publish** (Dashboard) or **Promote** (document) copies stage → published and bumps
-   `content_version`; production updates within the cache window.
-5. Staging cannot publish: its Worker returns `403 read_only` for every admin write.
+   `content_version`; production updates on the next bootstrap.
+5. The admin leave-guard confirms with the API that nothing is unsaved before closing an editor.
 
 ## 5. Invariants (do not break these)
 
-- A bare `wrangler deploy` must only ever target staging. Production always uses `--env production`.
-- Staging must stay read-only while D1 is shared. Turning off `READ_ONLY` without a separate
-  database re-opens the risk of staging writes hitting live content.
-- D1 migrations run from `main` only. Never run `wrangler d1 migrations apply` without
-  `--env production`.
-- `DEV_ADMIN_EMAIL` is local-only; the bypass is gated to `localhost` / `127.0.0.1` or
-  `ENVIRONMENT=development` (which only `.dev.vars` sets) in `worker/src/auth.ts`. Never set it
-  in deployed vars.
-- One host route belongs to exactly one Worker. Cutover order when moving a route:
-  release it on the old Worker first, then claim it on the new one.
-- A Pages custom domain serves exactly one project's production deployment. Keep
-  `staging.bce-construction.com` on `bce-construction-staging`; attaching it to
-  `bce-construction` silently serves production code on the staging URL.
-- Bindings, vars, routes and triggers are not inherited by `[env.production]` — mirror any
-  new binding in both blocks (and update the R2 docs if applicable).
-- Secrets are per environment: `wrangler secret put X` (staging) vs `--env production`.
-- Public content must keep rendering from the bundled fallback if the API fails, in both languages:
+- **Public frontends are 100% static.** Never add a Worker, Pages Function, service binding or
+  origin rule that proxies `/api/*`. The browser calls `api.bce-construction.com` directly.
+- **`api.bce-construction.com` hard-blocks `/api/admin/*`** with a Caddy `404`, and the server keeps
+  its admin-host guard (`404` on non-admin hosts in production). The two must agree.
+- **Admin auth fails closed in production:** RS256 Access JWT (`ACCESS_TEAM_DOMAIN` + `ACCESS_AUD`),
+  allowlist (`ADMIN_EMAILS`) and a session bound to the first `CF-Connecting-IP` (IPv4 or IPv6 /64)
+  in `admin_sessions`. An IP change returns `401 ip_changed` and the UI signs out.
+- **One host, one origin.** `api.` and `admin.` point at the tunnel; `bce-construction.com`, `www`
+  and `staging` stay bound to their own Workers assets.
+- **Always pass `--config`:** `wrangler.jsonc` = production, `wrangler.staging.jsonc` = staging.
+- **`server/data/` is runtime state** (SQLite DB, WAL, uploads, backups). Never commit it; restore
+  from a `VACUUM INTO` snapshot.
+- **Staging shares the production database.** Only `stage_*` columns change from the admin; a
+  schema change needs a backup, a rebuilt server and a migration note.
+- **Backend secrets live in `/opt/apps/bce-construction/server/.env`.** Only names are documented
+  here; `npm run deploy:netcup` excludes `.env` from rsync.
+- **Public content renders from the bundled fallback** if the API fails, in both languages:
   `src/km` is the bundled Khmer overlay and `src/contentStore.ts` merges it lazily only in Khmer mode.
-- Khmer overlays contain language-specific fields only. `slug`/`id` is a lookup key in the bundled
-  JSON and is stripped before merging; admin saves are sanitised so paths, hrefs, colours,
-  categories and counts always come from the English document. Run `npm run km:prune` after
-  changing a content schema.
+- **Khmer overlays contain language-specific fields only.** `slug`/`id` is a lookup key and is
+  stripped before merging; admin saves are sanitised so paths, hrefs, colours, categories and counts
+  always come from the English document. Run `npm run km:prune` after changing a content schema.
+- **Media stays on local disk.** `sharp` converts images to WebP (≤2200 px, q82), `ffmpeg` makes a
+  fast-start H.264 MP4 (≤1920 px) plus a WebP poster, and `/api/media/<key>` answers Range requests
+  with `206`.
 
 ## 6. Decisions
 
 | ID | Decision | Why | Revisit when |
 | --- | --- | --- | --- |
-| ADR-001 | Two Pages projects: `bce-construction` (prod) and `bce-construction-staging` | Pages custom domains always serve a project's production deployment, so a single project cannot put the staging branch on `staging.bce-construction.com` | Pages adds per-branch custom domains, or staging needs isolated build env vars |
-| ADR-002 | Shared `bce-content` D1, staging read-only | Pending `stage_*` edits must be previewable on the staging site; a separate DB breaks Stage → Preview → Publish | You need to test destructive migrations, or staging must own independent data → add `bce-content-staging` + cross-DB publish |
-| ADR-003 | Inverted Wrangler config (default = staging) | Makes the dangerous command the deliberate one; CI and agents forget flags | Wrangler changes env defaults, or tooling assumes top-level = production |
-| ADR-004 | Migrations only from `main` | Staging shares the schema production is serving | A separate staging DB exists |
-| ADR-005 | Staging site is public, admin writes blocked | Preview needs no Access app; writes are the real risk | Stakeholders need a private preview → add an Access app on the staging host |
+| ADR-001 | ~~Two Pages projects for prod and staging~~ **Superseded by ADR-007** | Pages custom domains always served a project's production deployment | — |
+| ADR-002 | ~~Shared D1, staging read-only~~ **Superseded by ADR-008** | Pending edits needed a preview without a second database | — |
+| ADR-003 | ~~Inverted Wrangler config (default = staging)~~ **Superseded by ADR-007** | Made the dangerous command the deliberate one | — |
+| ADR-004 | ~~D1 migrations only from `main`~~ **Superseded by ADR-006** | Staging shared production's schema | — |
+| ADR-005 | Staging site is public, writes blocked | Preview needs no Access app; writes are the real risk | Stakeholders need a private preview → add an Access app on the staging host |
+| ADR-006 | API + admin on one Netcup VPS behind `cloudflared` → Caddy, SQLite + local media | Removes Worker/Pages Function requests, D1/KV/R2 limits and cold starts; all state and media in one restorable per-project directory | The VPS is down for long periods, or traffic outgrows one node → add a replica and serve `/api/media` from a CDN |
+| ADR-007 | Static site on Cloudflare Workers assets (Pages retired) | Same edge, one `wrangler deploy --config`, no Functions, custom domains stay on the zone | Cloudflare changes assets-only hosting, or the admin needs edge rendering |
+| ADR-008 | One backend serves production and staging content (`mode=staging`) | One schema, one backup, one tunnel; staging previews staged rows without a second writeable database | Staging needs destructive schema tests → separate database and server |
+| ADR-009 | API/admin deploys are manual (`deploy:netcup`) | Needs SSH and the server `.env`; CI should not hold a root key | CI gets a dedicated deploy user with sealed secrets |
 
 ## 7. Command cheat-sheet
 
 ```bash
-# Inspect (read-only, safe)
-npx wrangler deployments list                 # staging Worker
-npx wrangler deployments list --env production
-npx wrangler d1 list
-npx wrangler kv namespace list
-npx wrangler pages project list
-npx wrangler pages deployment list --project-name=bce-construction
-npx wrangler pages deployment list --project-name=bce-construction-staging
+# Site (static assets)
+npm run dev                      # vite site on :8443 (proxies /api → :8790)
+npm run build                    # dist/
+npm run typecheck                # site tsc
+npm run deploy                   # export + build + wrangler deploy --config wrangler.jsonc
+npm run deploy:staging           # export + build + wrangler deploy --config wrangler.staging.jsonc
 
-# Deploy
-npm run worker:deploy            # production Worker
-npm run worker:deploy:staging    # staging Worker
-npm run deploy                   # prod: export + build + migrate + worker + Pages main
-npm run deploy:staging           # staging: export + build + worker + Pages staging
-npm run db:migrate               # production D1 only
+# API + admin server (Netcup)
+npm run typecheck:server         # tsc in server/
+npm run deploy:netcup            # export + build + rsync server/ and dist/ + rebuild container
+cd server && npm run dev          # API on :8790 with local ./data (writes enabled)
+cd server && npm run backup       # VACUUM INTO data/backups, prune > 30 days
+docker compose -f server/docker-compose.yml up -d --build   # on the VPS
 
-# Local
-npm run dev                      # vite site
-npm run worker:dev               # Worker on :8787, local D1, READ_ONLY=false
+# Inspect (read-only)
+curl -s https://api.bce-construction.com/api/health
+ssh root@159.195.95.119 'docker ps; tail -20 /var/log/caddy/*.log'
+npx wrangler deployments list --config wrangler.jsonc
+npx wrangler deployments list --config wrangler.staging.jsonc
 
-# Maintenance mode (public site only; admin and /api/* stay up)
+# Maintenance mode (public site only; admin and api stay up)
 npm run maintenance:status       # is the redirect live? check site, page and admin
-npm run maintenance:on           # 302 bce-construction.com + www → maintenance page
-npm run maintenance:off          # remove the redirect, serve the real site again
+npm run maintenance:on           # 302 bce-construction.com + www → status.bce-construction.com
+npm run maintenance:off          # remove the redirect and serve the real site again
 npm run maintenance:deploy       # publish maintenance/ to the bce-maintenance Pages project
+
+# Content
+npm run content:export           # seed/content.json + public/content-seed.json + sitemap
+npm run km:prune                 # keep Khmer overlays language-only
 ```
 
 ### Maintenance mode
 
-The public site can be put behind a branded maintenance page without touching the site deployment. `npm run
-maintenance:on` writes one rule into the zone's dynamic-redirect ruleset (`http_request_dynamic_redirect`,
-`scripts/maintenance.mjs`): document requests on `bce-construction.com` and `www.bce-construction.com` answer **302**
-to `https://status.bce-construction.com`, while `admin.bce-construction.com` (Access), every `/api/*` route (the
-Worker) and every other host are untouched. `off` deletes that rule; the Pages deployment is never replaced, so
-turning it off restores the exact build that was live before.
+The public site can be put behind a branded maintenance page without touching the site
+deployment. `npm run maintenance:on` writes one rule into the zone's dynamic-redirect ruleset
+(`http_request_dynamic_redirect`, `scripts/maintenance.mjs`): document requests on
+`bce-construction.com` and `www.bce-construction.com` answer **302** to
+`https://status.bce-construction.com`, while `admin.bce-construction.com` (Access),
+`api.bce-construction.com` and every other host are untouched. `off` clears the rule; the Workers
+assets deployment is never replaced, so turning it off restores the exact build that was live.
 
-The maintenance page is its own static Pages project, `bce-maintenance` (repo folder `maintenance/`, self-contained
-fonts + logo, `noindex`, `no-store`, auto-refresh every 2 minutes). Edit `maintenance/index.html`, run
-`npm run maintenance:deploy`, and the redirect picks the new page up on the next request. The custom domain
-`status.bce-construction.com` is a CNAME to `bce-maintenance.pages.dev` (proxied) on the same zone (the temporary `maintenance.` hostname is kept as an alias).
+The maintenance page is its own static Pages project, `bce-maintenance` (repo folder
+`maintenance/`, self-contained fonts + logo, `noindex`, `no-store`, auto-refresh every 2 minutes).
+Edit `maintenance/index.html`, run `npm run maintenance:deploy`, and the redirect picks the new page
+up on the next request. The custom domain `status.bce-construction.com` is a CNAME to
+`bce-maintenance.pages.dev` (proxied). This is the only Pages project still in use.
 
 ## 8. Verification recipe
 
 ```bash
-# 1. Both Workers answer with the right environment
-curl -s https://bce-construction.com/api/health
-curl -s https://staging.bce-construction.com/api/health
+# 1. API up, right environment and runtime
+curl -s https://api.bce-construction.com/api/health
+# → {"ok":true,"environment":"production","runtime":"node-sqlite",...}
 
-# 2. Content modes differ
-curl -sI https://bce-construction.com/api/content/bootstrap | grep -i x-content-mode
-curl -sI https://staging.bce-construction.com/api/content/bootstrap | grep -i x-content-mode
+# 2. Admin API is blocked on the public API host (expect 404)
+curl -s -o /dev/null -w '%{http_code}\n' https://api.bce-construction.com/api/admin/me
 
-# 3. Staging is read-only (expect 403 read_only)
-curl -s -X POST https://staging.bce-construction.com/api/leads \
-  -H 'content-type: application/json' -d '{"name":"probe"}'
+# 3. Admin hands off to Access (expect 302 to *.cloudflareaccess.com)
+curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' https://admin.bce-construction.com/
 
-# 4. Staging admin requires Access (expect 401, not a bypass)
-curl -s https://staging.bce-construction.com/api/admin/me
+# 4. Content modes differ (x-content-mode or the document bodies)
+curl -s 'https://api.bce-construction.com/api/content/bootstrap?mode=staging&ts=1' | head -c 120
+curl -s 'https://api.bce-construction.com/api/content/bootstrap?ts=1' | head -c 120
 
-# 5. Production admin still hands off to Access (expect 302)
-curl -s -o /dev/null -w '%{http_code}\n' -X POST https://bce-construction.com/api/admin/revalidate \
-  -H 'content-type: application/json' -d '{}'
-
-# 6. Staging serves the staging build, production serves main (asset hashes differ)
-curl -s https://staging.bce-construction.com/ | grep -o '/assets/index-[^"]*\.js' | head -1
+# 5. Sites are static assets, not Pages Functions
 curl -s https://bce-construction.com/ | grep -o '/assets/index-[^"]*\.js' | head -1
+curl -s https://staging.bce-construction.com/ | grep -o '/assets/index-[^"]*\.js' | head -1
+
+# 6. VPS container and backups
+ssh root@159.195.95.119 'docker ps --format "{{.Names}} {{.Status}}"; ls -lh /opt/apps/bce-construction/server/data/backups | tail -2'
 ```
 
 ## 9. Known gaps
 
-- Staging and production share one D1, so a staging deploy cannot safely test schema changes.
-- The staging host is public; only writes are blocked.
-- `.env` still holds a Global API Key; a scoped CI token is the recommended replacement.
-- D1 now mirrors the bundle: 42 published documents, one per slug, with `homepage`, `about`, `quality` and `partners` stored under the admin's canonical slug `home` (the seed previously wrote `about:about` / `quality:quality`, which created a second document per singleton). `scripts/content-entry.ts` and the admin defaults must stay aligned on `home`. A later `npm run content:seed` overwrites live rows, so treat it as a deliberate reset; the retired `capabilities:home` row was deleted (backup taken before the change).
+- The D1 database `bce-content`, KV namespaces, R2 bucket and Worker scripts still exist in the
+  Cloudflare account. Nothing reads them; delete them once the SQLite backup is confirmed.
+- The Access application “BCE Operations API” on `bce-construction.com/api/admin` is unused; remove
+  it so only `admin.bce-construction.com` is protected.
+- Admin AI translation returns `503 ai_not_configured`; the button is visible but inert.
+- There is no separate staging backend: staged previews and production share one SQLite file.
+- The VPS is a single node (API + admin SPA); only the static site is edge-cached.
+- `server/seed/content.json` is a generated copy of `seed/content.json`; `deploy:netcup` refreshes it,
+  so expect it to change after a deploy that includes content edits.
+- Backups sit on the same disk as the database; copy them off-box for disaster recovery.
 
 ## 10. Updating this file
 
@@ -214,13 +242,14 @@ When architecture changes, in the same commit:
 2. Add or revise an [ADR](#6-decisions) if a real trade-off was made.
 3. Append a row to the changelog below (newest first).
 4. Re-run [Verification](#8-verification-recipe) and bump **Last verified**.
-5. Keep `docs/CLOUDFLARE.md` (deep setup/troubleshooting) and `AGENTS.md` (agent rules) consistent.
+5. Keep `docs/NETCUP-DEPLOY.md` (VPS runbook), `docs/CLOUDFLARE.md` (legacy reference) and `AGENTS.md` (agent rules) consistent.
 6. Never paste secret values; use variable names only.
 
 ## 11. Changelog
 
 | Date | Change | Files | Verified |
 | --- | --- | --- | --- |
+| 2026-12-11 | API and admin moved off Cloudflare Workers/D1/R2 to one Netcup VPS (Hono + Node 22 + SQLite + local media) behind a `cloudflared` tunnel and Caddy; the public site is now Workers static assets and calls `https://api.bce-construction.com` directly. The Worker API, `wrangler.toml`, D1 migrations, `seed/seed.sql` and the KV/R2/AI bindings are retired from the repo; CI publishes static assets only; API/admin ship with `deploy:netcup`. Added the Archived tab, API-origin resolver, VPS deploy script and `docs/NETCUP-DEPLOY.md` | `server/*`, `scripts/deploy-netcup.sh`, `scripts/default-settings.ts`, `scripts/export-content.mjs`, `src/apiBase.ts`, `src/contentStore.ts`, `src/leads.ts`, `src/admin/ArchivedManager.tsx`, `src/admin/AdminApp.tsx`, `src/admin/adminApi.ts`, `src/*.tsx` media helpers, `wrangler.jsonc`, `wrangler.staging.jsonc`, `.github/workflows/deploy.yml`, `package.json`, `.gitignore`, `docs/*` | site `npm run typecheck` + `npm run build` clean; server `tsc --noEmit` clean; `api.bce-construction.com/api/health` → `node-sqlite`, production; `/api/admin/me` → 404 on the API host; `admin.` → 302 to Access with 720 h + binding cookie; container healthy and daily backup present; staging build matches the live bundle hash |
 | 2026-11-23 | 404 pages: the React fallback (invalid detail slugs) and the static Pages `404.html` now use the maintenance page's layout — BCE lockup, spinning gear mark, orange Error 404 kicker, uppercase title — while keeping every escape route (Home, Projects, Our businesses, Quality & HSE, Resources, Contact us). Both are noindex; the React copy follows the active language | `src/NotFoundPage.tsx`, `src/notfound.css`, `src/main.tsx`, `public/404.html`, `src/i18n.ts`, `docs/ARCHITECTURE.md` | `npm run typecheck` + `npm run build` clean; `/nope` and `/404.html` at 1440 × 900 and 390 × 844 render the lockup, gear and all six CTAs with no horizontal overflow; robots = noindex on both; `/nope?lang=km` shows the Khmer kicker/title/CTAs |
 | 2026-11-23 | Clients & partners page: `/partners` carries the full register from the Corporate Profile 2026 — 67 entries (16 government, 36 contractors/clients, 15 suppliers; the profile itself skips number 17) — with the profile PDF download. The page uses the existing system only: `ParallaxHero` cover, `LabelCopy` introduction, the Projects/Resources `FilterBar` (one Group facet, multi-select, URL-synced), the homepage's `glance` layout — each group's orange all-caps section tag and sticky title on the left, its logo grid on the right — and the shared quote band and footer. The filter shows only its tags, not a total result count. `filter.css` now keeps a single-facet panel on screen on phones. The list is a new singleton `partners` content type so the homepage “Trusted partners & clients” grid now renders its 17 featured entries from the same document (fourteen have approved artwork under `public/assets/partners/`; the rest stay wordmarks), with a link and count to the register. Khmer copy and ministry names ship in `src/km/partners.json`. The profile's “Cemicals” typo is corrected to “Chemicals”. The intro hairline (`qx-intro`) is removed from the shared page pattern, so Partners, Quality, Coverage and Fleet no longer draw a separate line under the introduction. Production remains behind maintenance mode | `src/partners.ts`, `src/PartnersPage.tsx`, `src/Glance.tsx`, `src/homepage.ts`, `src/routes.ts`, `src/main.tsx`, `src/seo.ts`, `src/i18n.ts`, `src/index.css`, `src/filter.css`, `src/FilterBar.tsx`, `src/contentStore.ts`, `src/admin/adminSchemas.ts`, `src/admin/ContentPreview.tsx`, `src/km/partners.json`, `src/km/index.ts`, `scripts/content-entry.ts`, `scripts/export-content.mjs`, `worker/src/types.ts`, `public/assets/partners/*`, `public/_redirects`, `seed/*`, `public/content-seed.json`, `public/sitemap.xml` | `npm run typecheck` + `npm run build` clean; `/partners` renders the cover, introduction, Group filter and 3 group sections in the homepage's two-column layout (each section's sticky title left / logos right at ≥1024, stacked below), with 67 name cells and 14 logos and 0 broken images; at 1440 the sticky title changes Government → Contractors, partners & corporate clients → Key suppliers as each section scrolls, in EN and KM, each preceded by its orange all-caps section tag; the total “67 partners” line is removed while the per-section count stays; the facet filters to 16 government / 36 clients / 15 suppliers (multi-select gives 52), writes `?group=` to the URL and clears back to 67; the single-facet panel fits a 390 px screen; homepage shows 17 featured entries, the register link and “67 organisations & individuals”; EN and KM checked at 1000 px and 390 px; `seed/content.json` carries the `partners:home` document (67 entries, 14 logos, 17 featured) and `public/sitemap.xml` includes `/partners` |
 | 2026-11-22 | Production release of the search metadata pass, then maintenance lifted: homepage title kept (`BCE — Battambang Construction and Engineering Co., Ltd.`) and `BCE., Ltd.` declared as the site name through a `WebSite` schema node plus `og:site_name`; inner pages got unique place-led titles (≤60 chars), place/proof descriptions, self-referential `?lang=km` canonicals, and the `GeneralContractor` graph gained `geo`, `areaServed` (15), `hasOfferCatalog` (5 services), slogan and languages. `maintenance:off` now writes an empty ruleset instead of DELETE (the global key gets 10405). Deployed to Pages from a `main` worktree carrying only these commits; the coverage redesign stays on staging | `src/seo.ts`, `src/i18n.ts`, `src/siteSettings.ts`, `.figma/make/site.json`, `src/*Page.tsx`, `src/main.tsx`, `scripts/maintenance.mjs`, `docs/ARCHITECTURE.md` | Deployment `301365af` live; `/`, `/contact`, `/coverage` → 200 after the redirect rule was cleared; home title unchanged, `og:site_name` and `WebSite.name` = `BCE., Ltd.`; `/contact` → “Contact BCE — Construction Company in Battambang”, `/contact?lang=km` canonical stays `?lang=km` with the Khmer title; admin still 302 to Access; `/api/health` 200; staging 200 |

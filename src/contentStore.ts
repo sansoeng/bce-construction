@@ -2,11 +2,12 @@
  * Runtime content bridge.
  *
  * The site renders from the bundled TypeScript data first, then replaces it
- * with the Cloudflare D1 payload. Each D1 item carries an optional `__km`
+ * with the API payload. Each item carries an optional `__km`
  * overlay; the active language decides whether that overlay is merged.
  */
 
 import { getLang, onLangChange, type Lang } from "./i18n";
+import { apiUrl, isStagingHost, rewriteMediaDeep } from "./apiBase";
 import { applySiteSettings, type SiteSettings } from "./siteSettings";
 
 type Applier = (items: unknown[]) => void;
@@ -24,7 +25,7 @@ let activeLang: Lang = getLang();
 /**
  * A deep copy of each content type's bundled English defaults, captured when
  * the module registers. When the API is unavailable the site renders from the
- * bundled data exactly as it did before D1 existed, and the Khmer overlay is
+ * bundled data exactly as it did before the API existed, and the Khmer overlay is
  * applied to that copy as well.
  */
 const bundledContent = new Map<string, unknown[]>();
@@ -63,7 +64,7 @@ const overlayFor = (type: string, en: Record<string, unknown>, stored: Record<st
   const bundled = kmDefaults?.[type]?.[slug];
   if (!bundled && !stored) return en;
 
-  // Older D1 rows can predate fields that the bundled document already has (the homepage
+  // Older stored rows can predate fields that the bundled document already has (the homepage
   // banner's slide deck, for example). Fill those gaps from the bundled English defaults
   // before applying the Khmer overlay: the overlay is language-only, so it needs the
   // English document to supply images, links and other non-translatable values.
@@ -179,7 +180,7 @@ const renderContent = (lang: Lang) => {
 
 /**
  * Files we have replaced under a new name to bust the one-year immutable cache on /assets/*.
- * Live D1 rows can still carry the old path, so upgrade them as they arrive instead of
+ * Live stored rows can still carry the old path, so upgrade them as they arrive instead of
  * requiring every content document to be re-saved in the admin console.
  */
 const LEGACY_ASSETS: Record<string, string> = {
@@ -210,8 +211,8 @@ export const applyContent = (content: Record<string, unknown[]>, settings?: Part
       const { __km, _meta, ...en } = item as Record<string, unknown>;
       const km = __km && typeof __km === "object" && !Array.isArray(__km) ? (__km as Record<string, unknown>) : null;
       return {
-        en: upgradeAssetUrls(en) as Record<string, unknown>,
-        km: km ? (upgradeAssetUrls(km) as Record<string, unknown>) : null,
+        en: rewriteMediaDeep(upgradeAssetUrls(en) as Record<string, unknown>),
+        km: km ? rewriteMediaDeep(upgradeAssetUrls(km) as Record<string, unknown>) : null,
       };
     });
     total += items.length;
@@ -247,7 +248,8 @@ export const bootstrapContent = async (): Promise<boolean> => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 2500);
   try {
-    const response = await fetch(`/api/content/bootstrap?ts=${Date.now()}`, {
+    const modeParam = isStagingHost() ? "mode=staging&" : "";
+    const response = await fetch(apiUrl(`/api/content/bootstrap?${modeParam}ts=${Date.now()}`), {
       signal: controller.signal,
       headers: { accept: "application/json" },
       credentials: "omit",

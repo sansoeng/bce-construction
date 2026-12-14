@@ -6,15 +6,14 @@ import QuoteCta from "./QuoteCta";
 import ArrowButton from "./ArrowButton";
 import { Turnstile } from "./turnstile";
 import { submitLead } from "./leads";
+import { offerings } from "./company";
 import SubmissionFeedback from "./SubmissionFeedback";
 import { siteSettings } from "./siteSettings";
 import { usePageSetup } from "./usePageSetup";
 
 const phones = siteSettings.contact.phones;
 const tel = (n: string) => `tel:+855${n.replace(/\s/g, "").slice(1)}`;
-const MAPS =
-  "https://www.google.com/maps/search/?api=1&query=" +
-  encodeURIComponent("O'Char, Battambang, Cambodia");
+const MAPS = "https://www.google.com/maps/search/?api=1&query=13.089151,103.175630";
 
 const iconProps = {
   viewBox: "0 0 24 24",
@@ -91,7 +90,11 @@ function ChannelCard({
 export default function ContactPage() {
   usePageSetup("Contact BCE — Construction Company in Battambang");
 
-  const [form, setForm] = useState<Record<string, string>>({});
+  // The old /quote page linked here with ?service=<slug>; keep that selection.
+  const requestedService = new URLSearchParams(location.search).get("service") ?? "";
+  const [form, setForm] = useState<Record<string, string>>(() => ({
+    service: offerings.some((business) => business.slug === requestedService) ? requestedService : "",
+  }));
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
@@ -101,7 +104,7 @@ export default function ContactPage() {
 
   const set =
     (key: string) =>
-    (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
       setForm((value) => ({ ...value, [key]: event.target.value }));
       setInvalid((prev) => prev.filter((x) => x !== key));
     };
@@ -123,6 +126,11 @@ export default function ContactPage() {
     setInvalid([]);
   };
 
+  const serviceLabel =
+    form.service === "general"
+      ? "General enquiry"
+      : offerings.find((business) => business.slug === form.service)?.name ?? "";
+
   const send = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!siteSettings.features.leadsEnabled)
@@ -130,6 +138,7 @@ export default function ContactPage() {
     const missing: string[] = [];
     if (!form.name?.trim()) missing.push("name");
     if (!form.phone?.trim()) missing.push("phone");
+    if (!form.service?.trim()) missing.push("service");
     if (!form.message?.trim()) missing.push("message");
     setInvalid(missing);
     if (missing.length) {
@@ -151,8 +160,9 @@ export default function ContactPage() {
         name: form.name,
         phone: form.phone,
         email: form.email,
+        service: serviceLabel,
         message: form.message,
-        summary: `BCE contact request\n\nName: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email ?? ""}\n\n${form.message}`,
+        summary: `BCE contact request\n\nService: ${serviceLabel}\nName: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email ?? ""}\n\n${form.message}`,
         website: form.website ?? "",
         turnstileToken: token,
       });
@@ -337,6 +347,25 @@ export default function ContactPage() {
                         </label>
                       </div>
 
+                      <label className={`qf-field${invalid.includes("service") ? " is-invalid" : ""}`}>
+                        <span className="qf-label">Business service *</span>
+                        <select
+                          id="contact-service"
+                          value={form.service ?? ""}
+                          onChange={set("service")}
+                          className="qf-input"
+                          aria-invalid={invalid.includes("service") || undefined}
+                        >
+                          <option value="">Select a service…</option>
+                          {offerings.map((business) => (
+                            <option key={business.slug} value={business.slug}>
+                              {business.name}
+                            </option>
+                          ))}
+                          <option value="general">General enquiry</option>
+                        </select>
+                      </label>
+
                       <label className={`qf-field${invalid.includes("message") ? " is-invalid" : ""}`}>
                         <span className="qf-label">Message *</span>
                         <textarea
@@ -392,7 +421,7 @@ export default function ContactPage() {
           </div>
         </section>
 
-        <QuoteCta href="/quote" />
+        <QuoteCta href="/contact" />
         <Footer phones={phones} tel={tel} base="/" />
         <FluidCursor />
       </main>

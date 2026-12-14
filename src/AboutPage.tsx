@@ -26,9 +26,9 @@ const phones = siteSettings.contact.phones;
 const tel = (n: string) => `tel:+855${n.replace(/\s/g, "").slice(1)}`
 // Stand-in Unsplash photo fallback
 const unsplash = (id: string, w = 1600) =>
-  id.startsWith("/") ? id : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=72`
+  !id || /^(\/|https?:\/\/|data:)/i.test(id) ? id : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=72`
 
-// Milestones, the message and the Explore tiles all come from `src/about.ts`, which the admin edits through D1.
+// Milestones, the message and the Explore tiles all come from `src/about.ts`, which the admin edits through the admin API.
 
 function SampleTag({ dark }: { dark?: boolean }) {
   return (
@@ -381,7 +381,7 @@ export default function AboutPage() {
           {about.explore.tiles.map((t) => (
             <div key={t.title} data-px="media" className="ab-tile">
               <div className="ab-tile-media ol-px-media">
-                <img className="no-radius" src={t.image.startsWith("/") ? t.image : unsplash(t.image, 1800)} alt={t.imageAlt} loading="lazy" />
+                <img className="no-radius" src={unsplash(t.image, 1800)} alt={t.imageAlt} loading="lazy" />
               </div>
               <div className="ab-tile-content">
                 <p data-split="content" className="ab-tile-label">
@@ -402,7 +402,7 @@ export default function AboutPage() {
         </section>
       </div>
 
-      <QuoteCta href="/quote" />
+      <QuoteCta href="/contact" />
       <Footer phones={phones} tel={tel} base="/" />
       <FluidCursor />
     </main>

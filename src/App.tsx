@@ -68,7 +68,7 @@ const year = (period: string) => (period.match(/\d{4}/g) ?? []).pop() ?? "";
 function HeroLatestNews({ compact = false }: { compact?: boolean }) {
   const { newsKicker, newsTitle, newsHref, newsDownload, newsImage, newsAlt } = homepage.hero;
   // The hero card shows the newest journal post (the Recommendation's "latest news" on the homepage) and falls back to
-  // the company-profile download while there are no posts. Sorting by date keeps it correct whichever order D1 serves.
+  // the company-profile download while there are no posts. Sorting by date keeps it correct whichever order the API serves.
   const latest = [...BLOG_POSTS].sort((a, b) => Date.parse(b.date) - Date.parse(a.date))[0];
   const href = latest ? `/blog?post=${encodeURIComponent(latest.slug)}` : newsHref;
   const external = !latest;
@@ -121,7 +121,7 @@ function HeroLatestNews({ compact = false }: { compact?: boolean }) {
 
 function App() {
   const [showLoader] = useState(() => document.documentElement.classList.contains("is-loading"));
-  // Read on every render, not once at import: the content bridge replaces the hero when D1 answers. A saved document
+  // Read on every render, not once at import: the content bridge replaces the hero when the API answers. A saved document
   // from before the banner slider carries no panels, so the bundled set keeps the hero whole.
   const savedSlides = (homepage.hero.slides ?? []).filter((slide) => slide?.titleLines?.length && (slide.image || slide.video));
   const heroSlides = savedSlides.length ? savedSlides : DEFAULT_HOMEPAGE.hero.slides;

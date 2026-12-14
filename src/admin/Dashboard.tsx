@@ -80,7 +80,12 @@ export default function Dashboard({ me, onNavigate }: { me: Me; onNavigate: (has
   };
 
   const restoreBundled = async () => {
-    if (!window.confirm("Stage the bundled content snapshot? It stays on staging until you publish.")) return;
+    if (
+      !window.confirm(
+        "Stage the bundled content snapshot? This replaces every document's staged copy with the version built into the site — admin edits and uploaded photos that only exist in the database are overwritten. It stays on staging until you publish.",
+      )
+    )
+      return;
     setBusy("import");
     setError("");
     try {

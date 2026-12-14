@@ -1,21 +1,26 @@
-# BCE Cloudflare Platform
+# BCE Cloudflare Platform (legacy — read with care)
 
-> Current environment layout, invariants and decision log: [`ARCHITECTURE.md`](ARCHITECTURE.md). This file is the deep setup and troubleshooting guide.
+> **2026-12-11:** the API and admin moved to a Netcup VPS (Hono + SQLite) behind a
+> `cloudflared` tunnel, and the public site is now Cloudflare **Workers static assets**. The
+> Worker API, D1, KV, R2 and Workers AI described below are retired and their code is gone.
+> Use [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`NETCUP-DEPLOY.md`](NETCUP-DEPLOY.md) for the
+> current system; this page is kept for Access/Turnstile/DNS history and Cloudflare housekeeping.
+> The only Pages project still in use is `bce-maintenance` for maintenance mode.
 
-The site now has a small, free-tier content platform on Cloudflare:
+The site used to run on a small, free-tier content platform on Cloudflare:
 
-- **Cloudflare Pages** serves the React/Vite site.
-- **Cloudflare Worker `bce-api`** serves `/api/*` for production (public content + admin API).
-- **Cloudflare Worker `bce-api-staging`** serves `/api/*` for `staging.bce-construction.com` and is read-only.
-- **Cloudflare D1 `bce-content`** stores content, leads, media metadata, settings and audit rows (shared by both Workers).
-- **Cloudflare KV `bce-sessions`** caches Access certificates and short-lived values in production.
-- **Cloudflare KV `bce-sessions-staging`** does the same for staging.
-- **Cloudflare R2 `bce-media`** stores uploads (one dashboard step still needed).
+- **Cloudflare Pages** served the React/Vite site.
+- **Cloudflare Worker `bce-api`** served `/api/*` for production (public content + admin API).
+- **Cloudflare Worker `bce-api-staging`** served `/api/*` for `staging.bce-construction.com` and was read-only.
+- **Cloudflare D1 `bce-content`** stored content, leads, media metadata, settings and audit rows (shared by both Workers).
+- **Cloudflare KV `bce-sessions`** cached Access certificates and short-lived values in production.
+- **Cloudflare KV `bce-sessions-staging`** did the same for staging.
+- **Cloudflare R2 `bce-media`** stored uploads (one dashboard step still needed).
 - **Cloudflare Access** protects `admin.bce-construction.com` and `/api/admin/*`.
 - **Cloudflare Turnstile** protects the public quote form.
-- **Cloudflare Web Analytics** is already auto-installed on the `bce-construction.com` zone.
-- **Cloudflare Workers AI** provides optional EN↔KM translation in the admin.
-- **Cron Trigger** runs daily housekeeping at 03:17 UTC.
+- **Cloudflare Web Analytics** is still auto-installed on the `bce-construction.com` zone.
+- **Cloudflare Workers AI** provided optional EN↔KM translation in the admin (now `503`).
+- **Cron Trigger** ran daily housekeeping at 03:17 UTC (now the VPS cron).
 
 ## BCE Operations console
 
