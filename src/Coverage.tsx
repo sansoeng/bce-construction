@@ -917,7 +917,7 @@ export default function Coverage() {
             </div>
             <div className={`ac-story-step ac-story-step--right${!free && phase === "projects" ? " is-on" : ""}`}>
               <p className="ac-story-eyebrow">{step(2).label}</p>
-              <p className="ac-story-num"><CountUp to={totalProjects} run={!free && phase === "projects"} /><span>+</span></p>
+              <p className="ac-story-num"><CountUp to={totalProjects} run={!free && phase === "projects"} /></p>
               <p className="ac-story-lead">{step(2).lead}</p>
             </div>
             <div className={`ac-story-step ac-story-step--right${!free && phase === "equip" ? " is-on" : ""}`}>

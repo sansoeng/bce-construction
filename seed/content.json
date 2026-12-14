@@ -290,20 +290,20 @@
           "hint": "Click on a province to see more details",
           "story": [
             {
-              "label": "Operational coverage",
-              "lead": "Locations covered across Cambodia"
+              "label": "Locations Served",
+              "lead": "13 provinces and Phnom Penh, served since establishment"
             },
             {
-              "label": "Years of experience",
-              "lead": "Building from Battambang since 1995"
+              "label": "Years of Experience",
+              "lead": "Based in Battambang since 1995"
             },
             {
-              "label": "Completed projects",
-              "lead": "Projects completed in 2025 across Cambodia"
+              "label": "Projects Completed in 2025",
+              "lead": "Across Cambodia"
             },
             {
-              "label": "Equipment fleet",
-              "lead": "Machines in our own fleet"
+              "label": "Plants, Vehicles & Equipment.",
+              "lead": "Company-owned batching plants, vehicles and construction equipment"
             }
           ],
           "fleetNote": "Plus our own piling rigs.",
@@ -721,20 +721,20 @@
           "hint": "ចុចលើខេត្តមួយ ដើម្បីមើលព័ត៌មានលម្អិត",
           "story": [
             {
-              "label": "តំបន់ប្រតិបត្តិការ",
-              "lead": "ទីតាំងដែលយើងគ្របដណ្តប់ទូទាំងកម្ពុជា"
+              "label": "ទីតាំងដែលយើងផ្តល់សេវា",
+              "lead": "ខេត្ត ១៣ និងរាជធានីភ្នំពេញ ផ្តល់សេវាតាំងពីបង្កើតក្រុមហ៊ុន"
             },
             {
               "label": "ឆ្នាំនៃបទពិសោធន៍",
-              "lead": "កសាងពីបាត់ដំបងតាំងពីឆ្នាំ ១៩៩៥"
+              "lead": "មានមូលដ្ឋាននៅបាត់ដំបងតាំងពីឆ្នាំ ១៩៩៥"
             },
             {
-              "label": "គម្រោងបានបញ្ចប់",
-              "lead": "គម្រោងបានបញ្ចប់ក្នុងឆ្នាំ ២០២៥ នៅទូទាំងប្រទេសកម្ពុជា"
+              "label": "គម្រោងបានបញ្ចប់ក្នុងឆ្នាំ ២០២៥",
+              "lead": "ទូទាំងប្រទេសកម្ពុជា"
             },
             {
-              "label": "កងយានយន្ត និងគ្រឿងចក្រ",
-              "lead": "គ្រឿងចក្ររបស់យើងផ្ទាល់"
+              "label": "រោងចក្រ យានយន្ត និងគ្រឿងចក្រ",
+              "lead": "រោងចក្រលាយបេតុង យានយន្ត និងគ្រឿងចក្រសំណង់របស់ក្រុមហ៊ុន"
             }
           ],
           "fleetNote": "បូករួមទាំងម៉ាស៊ីនបោះសសរស្ដម្ភផ្ទាល់ខ្លួន។",

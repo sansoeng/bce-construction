@@ -208,7 +208,7 @@ export default function CoveragePage() {
               <div className="glance-title-col">
                 <div className="glance-title-sticky">
                   <p data-split="content" className="ol-label">Key figures</p>
-                  <h2 id="cv-figures" data-split className="ol-capacity-title">{copy.story[0].lead}</h2>
+                  <h2 id="cv-figures" data-split className="ol-capacity-title">Locations covered across Cambodia</h2>
                 </div>
               </div>
               <div ref={glanceRef} className={`glance ${glanceIn ? "is-in" : ""}`}>
