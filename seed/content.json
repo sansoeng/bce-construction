@@ -1628,7 +1628,7 @@
               "label": "Lifts",
               "value": "07",
               "note": "Work at height",
-              "image": "/Image/bce/site/fleet-lift.webp"
+              "image": "/Image/bce/site/fleet-lift-close.jpg"
             }
           ],
           "galleryLabel": "Fleet gallery",
@@ -1673,7 +1673,7 @@
             {
               "title": "Lifts",
               "subtitle": "07 · Work at height",
-              "image": "/Image/bce/fleet/09-lift.jpg"
+              "image": "/Image/bce/site/fleet-lift-close.jpg"
             },
             {
               "title": "Laboratory testing",

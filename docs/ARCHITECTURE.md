@@ -37,9 +37,9 @@ KV `bce-sessions*`, R2 `bce-media` and the Workers AI binding. The code was remo
 the Cloudflare resources still exist with their data until they are deleted. Nothing at runtime
 references them.
 
-Other environments: local dev (`vite` on 8443 + `server` on 8790, local `server/data`) and
-`https://bce-construction.pages.dev` (legacy Pages deployment of the same bundle). Neither is a
-managed environment.
+Other environments: local dev (`vite` on 8443 + `server` on 8790, local `server/data`). It is not a
+managed environment. The legacy `bce-construction` / `bce-construction-staging` Pages projects were
+deleted on 2026-12-14; `bce-maintenance` is the only Pages project left.
 
 ## 2. Environment matrix (runtime)
 
@@ -136,6 +136,7 @@ Local dev (`vite` :8443) proxies `/api` → `127.0.0.1:8790`; run the API with `
 
 | ID | Decision | Why | Revisit when |
 | --- | --- | --- | --- |
+| 2026-12-14 | Fleet figures reconciled to one inventory: 8 categories summing 88 (lifts 7). `/coverage` shows an 8-photo slider beside the full list, each row now carrying its own photo (admin field). The homepage map card lists all 8 groups; `/fleet` gallery order matches; a lift close-up replaces the wide site shot. Removed the dead “Workers AI assist” toggle and deleted the legacy `bce-construction` / `bce-construction-staging` Pages projects | `src/quality.ts`, `src/Coverage.tsx`, `src/CoveragePage.tsx`, `src/coverage-map.css`, `src/admin/SettingsManager.tsx`, `src/admin/adminSchemas.ts`, `src/FleetPage.tsx`, `public/Image/bce/site/fleet-lift-close.jpg`, `docs/*`, `AGENTS.md` | typecheck + build clean; staging EN/KM: 8 slider images, 8 list rows, 88 everywhere; desktop 1440 px QA of `/coverage` and `/fleet`; CI green |
 | 2026-12-14 | Deleted the retired Cloudflare resources: Workers `bce-api` / `bce-api-staging`, D1 `bce-content`, KV `bce-sessions` / `bce-sessions-staging`, R2 `bce-media` and the unused “BCE Operations API” Access app. Media was verified identical on the VPS (19 files) and an off-box copy was kept before the bucket was removed; the zone has no Worker routes and `api.`/`admin.` stay on the tunnel CNAME | Cloudflare account, `docs/ARCHITECTURE.md` | API health ok, admin still 302 to Access, staging 200, `/api/media/...` 200 from local disk, production still behind maintenance |
 | 2026-12-14 | Retired the Request-a-Quote page into Contact: `/quote` and `/?quote` rewrite to `/contact` (keeping `?service=`), the header CTA is now “Contact us”, every quote button, footer link and closing band points at the form, and Contact gains a required **Business service** dropdown that is stored on the lead and included in alerts. Also fixed the admin content-type allowlist (`homepage`, `about`, `quality`, `partners` had been dropped in the Worker port) and applied the 12 Dec client copy updates + six-slide hero | `src/ContactPage.tsx`, `src/SiteHeader.tsx`, `src/routes.ts`, `src/main.tsx`, `src/company.ts`, `src/homepage.ts`, `src/quality.ts`, `src/seo.ts`, `scripts/export-content.mjs`, `server/src/types.ts`, `server/src/routes/media.ts`, `src/admin/*`, `docs/*` | site typecheck + build clean, server `tsc --noEmit` clean; staging and production bundles deployed; `/contact?service=piling` preselects Foundation Piling; `/quote?service=piling` lands on `/contact?service=piling`; live API stores `service` on the lead; admin content screens return 200 for homepage/about/quality/partners |
 | ADR-001 | ~~Two Pages projects for prod and staging~~ **Superseded by ADR-007** | Pages custom domains always served a project's production deployment | — |

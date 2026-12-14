@@ -9,7 +9,6 @@ This repository contains the official, high-performance bilingual corporate web 
 ## 1. Project Context & Corporate Profile
 
 - **Official Domain**: [https://bce-construction.com/](https://bce-construction.com/) (Also [https://www.bce-construction.com/](https://www.bce-construction.com/))
-- **Static-site fallback**: [https://bce-construction.pages.dev/](https://bce-construction.pages.dev/) (legacy Pages deployment; the live site is Workers assets)
 - **Company Name (English)**: Battambang Construction and Engineering Co., Ltd. (BCE)
 - **Company Name (Khmer)**: ក្រុមហ៊ុន បាត់ដំបង ខនស្ត្រាក់សិន អេន អេនជីនារីង ខូអិលធីឌី
 - **Heritage**: Established in 1995 under Hong Huot Ly Co., Ltd. Restructured in 2015 and officially incorporated as BCE in 2020. 30+ years of operational excellence.

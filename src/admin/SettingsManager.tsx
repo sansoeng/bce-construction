@@ -145,7 +145,6 @@ export default function SettingsManager() {
             </div>
             <div className="flex flex-col gap-4">
               <Toggle checked={Boolean(features.leadsEnabled)} onChange={(value) => update("features", "leadsEnabled", value)} label="Accept website leads" />
-              <Toggle checked={Boolean(features.aiAssistEnabled)} onChange={(value) => update("features", "aiAssistEnabled", value)} label="Enable Workers AI assist" />
               <Toggle checked={Boolean(features.mediaEnabled)} onChange={(value) => update("features", "mediaEnabled", value)} label="Enable media uploads" />
               <p className="adm-hint">
                 These flags are returned by the public settings endpoint and can be used to hide features during maintenance.

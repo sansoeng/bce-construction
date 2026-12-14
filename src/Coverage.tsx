@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { khmProvinces } from "./cambodiaMap";
 import { translate } from "./i18n";
 import { homepage } from "./homepage";
+import { quality } from "./quality";
 import "./coverage-map.css";
 
 // Operational coverage, after aircenter.space/location ("Transport accessibility"): a pinned, full-screen dark map
@@ -151,10 +152,7 @@ export const provinceDetails: Record<string, { projects?: number; suffix?: strin
 type Equip = [count: number, label: string];
 export const equipmentByProvince: Record<string, Equip[]> = {};
 
-// Fleet totals from the Corporate Profile (the story's equipment step); BCE also runs its own piling rigs.
-export const FLEET: Equip[] = [[4, "Batching plants"], [41, "Mixer trucks"], [8, "Pump trucks"]];
 // Company-owned total across plants, vehicles and equipment (the Corporate Profile figure).
-// FLEET stays as the headline breakdown shown under the number.
 export const fleetTotal = 88;
 
 const KM_PER_UNIT = 0.5753;
@@ -923,13 +921,15 @@ export default function Coverage() {
             <div className={`ac-story-step ac-story-step--right${!free && phase === "equip" ? " is-on" : ""}`}>
               <p className="ac-story-eyebrow">{step(3).label}</p>
               <p className="ac-story-num"><CountUp to={fleetTotal} run={!free && phase === "equip"} /></p>
-              <p className="ac-story-lead">{step(3).lead}</p>
               <ul className="ac-story-fleet">
-                {FLEET.map(([n, label]) => (
-                  <li key={label}><span><CountUp to={n} run={!free && phase === "equip"} pad={2} /></span>{label}</li>
+                {quality.fleet.rows.map((row) => (
+                  <li key={row.label}>
+                    <span>{row.value.split("/")[0].trim()}</span>
+                    {row.label}
+                  </li>
                 ))}
               </ul>
-              <p className="ac-story-note">{copy.fleetNote}</p>
+              <p className="ac-story-note">{step(3).lead}</p>
             </div>
           </div>
 
