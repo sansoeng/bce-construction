@@ -215,29 +215,31 @@ export default function CoveragePage() {
                 <dl className="glance-grid">
                   <div className="glance-cell" style={{ "--i": 0 } as CSSProperties}>
                     <dt className="glance-label">
-                      <span className="glance-label-title">Locations covered</span>
-                      <span className="glance-label-note">13 provinces + Phnom Penh</span>
+                      <span className="glance-label-title">Locations Served</span>
+                      <span className="glance-label-note">13 provinces and Phnom Penh, served since establishment</span>
                     </dt>
                     <dd className="glance-num"><span>{provinceTotal + 1}</span></dd>
                   </div>
                   <div className="glance-cell" style={{ "--i": 1 } as CSSProperties}>
                     <dt className="glance-label">
-                      <span className="glance-label-title">{copy.story[1].label}</span>
-                      <span className="glance-label-note">{copy.story[1].lead}</span>
+                      <span className="glance-label-title">Years of Experience</span>
+                      <span className="glance-label-note">Based in Battambang since 1995</span>
                     </dt>
                     <dd className="glance-num"><span>30+</span></dd>
                   </div>
                   <div className="glance-cell" style={{ "--i": 2 } as CSSProperties}>
                     <dt className="glance-label">
-                      <span className="glance-label-title">{copy.story[2].label}</span>
-                      <span className="glance-label-note">{copy.story[2].lead}</span>
+                      <span className="glance-label-title">Projects Completed in 2025</span>
+                      <span className="glance-label-note">Across Cambodia</span>
                     </dt>
                     <dd className="glance-num"><span>{totalProjects}</span></dd>
                   </div>
                   <div className="glance-cell" style={{ "--i": 3 } as CSSProperties}>
                     <dt className="glance-label">
-                      <span className="glance-label-title">{copy.story[3].lead}</span>
-                      <span className="glance-label-note">{copy.fleetNote}</span>
+                      <span className="glance-label-title">Plants, Vehicles &amp; Equipment.</span>
+                      <span className="glance-label-note">
+                        Company-owned batching plants, vehicles and construction equipment
+                      </span>
                     </dt>
                     <dd className="glance-num"><span>{fleetTotal}</span></dd>
                   </div>

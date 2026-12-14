@@ -153,7 +153,9 @@ export const equipmentByProvince: Record<string, Equip[]> = {};
 
 // Fleet totals from the Corporate Profile (the story's equipment step); BCE also runs its own piling rigs.
 export const FLEET: Equip[] = [[4, "Batching plants"], [41, "Mixer trucks"], [8, "Pump trucks"]];
-export const fleetTotal = FLEET.reduce((n, [c]) => n + c, 0);
+// Company-owned total across plants, vehicles and equipment (the Corporate Profile figure).
+// FLEET stays as the headline breakdown shown under the number.
+export const fleetTotal = 88;
 
 const KM_PER_UNIT = 0.5753;
 const NEAR_KM = 150;
