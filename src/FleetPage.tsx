@@ -45,11 +45,6 @@ const LEGACY_FLEET_MAP: Record<string, string> = {
 
 const EXTRA_FLEET_GALLERY = [
   {
-    title: "Dump trucks",
-    subtitle: "Earthworks, aggregates and site haulage",
-    image: "/Image/bce/site/fleet-dump-truck.webp",
-  },
-  {
     title: "Material transport trucks",
     subtitle: "Steel, formwork and site supply delivery",
     image: "/Image/bce/site/fleet-transport-truck.webp",
@@ -64,27 +59,6 @@ const EXTRA_FLEET_GALLERY = [
     subtitle: "Hydraulic excavator rigs for foundation piling",
     image: "/Image/bce/site/fleet-excavator-piler.webp",
   },
-  {
-    title: "Industrial power generators",
-    subtitle: "Continuous backup power for plants and sites",
-    image: "/Image/bce/site/fleet-generator.webp",
-  },
-  {
-    title: "Site dispatch & support vehicles",
-    subtitle: "Engineering supervision and rapid site coordination",
-    image: "/Image/bce/site/fleet-support-pickup.webp",
-  },
-] as const
-
-const FLEET_PHOTOS = [
-  "/Image/bce/site/biz-ready-mix.webp",
-  "/Image/bce/site/bd-rental-mixer.webp",
-  "/Image/bce/site/fleet-pump.webp",
-  "/Image/bce/site/fleet-loader.webp",
-  "/Image/bce/site/fleet-piling.webp",
-  "/Image/bce/site/fleet-crane-truck.webp",
-  "/Image/bce/site/fleet-tower-crane.webp",
-  "/Image/bce/site/fleet-lift.webp",
 ] as const
 
 export default function FleetPage() {
@@ -108,10 +82,10 @@ export default function FleetPage() {
     fleet.galleryItems && fleet.galleryItems.length > 0
       ? fleet.galleryItems
       : [
-          ...fleet.rows.map((row, index) => ({
+          ...fleet.rows.map((row) => ({
             title: row.label,
             subtitle: `${row.value}${row.note && !row.value.includes(row.note) ? ` · ${row.note}` : ""}`,
-            image: row.image || FLEET_PHOTOS[index] || "/Image/bce/site/biz-ready-mix.webp",
+            image: row.image || "/Image/bce/site/biz-ready-mix.webp",
           })),
           {
             title: translate("Laboratory testing"),
