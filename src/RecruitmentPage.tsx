@@ -147,12 +147,13 @@ const ShareIcon = ({ network }: { network: "facebook" | "linkedin" | "telegram" 
 
 // One step of the job page, after the quote page's numbered steps: the title holds the left column, the content sits in
 // a grey panel on the right. It keeps the two pages on the same rhythm.
-function JobStep({ n, title, children }: { n: number; title: string; children: ReactNode }) {
+function JobStep({ n, title, children, underTitle }: { n: number; title: string; children: ReactNode; underTitle?: ReactNode }) {
   return (
     <section className="grid gap-y-8 pt-20 md:grid-cols-12 md:gap-x-5 md:pt-32">
       <div className="md:col-span-5">
         <p className="text-[.95rem] text-black/45">{pad(n)}</p>
         <h2 data-split className="pd-h2 job-step-title mt-4">{title}</h2>
+        {underTitle}
       </div>
       <div className="md:col-span-7 md:col-start-6 lg:col-span-6 lg:col-start-7">{children}</div>
     </section>
@@ -433,31 +434,34 @@ export default function RecruitmentPage() {
                   </div>
                 </JobStep>
 
-                <JobStep n={6} title={translate(currentOpen ? "Apply for this role" : "This role is closed")}>
+                <JobStep
+                  n={6}
+                  title={translate(currentOpen ? "Apply for this role" : "This role is closed")}
+                  underTitle={
+                    currentOpen ? (
+                      <ArrowButton
+                        href={mailtoFor(currentJob.title)}
+                        label="Apply by Email"
+                        theme="white"
+                        className="mt-8 !h-11 !rounded-[8px] !border-transparent !bg-[#EFEFEF] !px-5 !text-[12px] !font-mono !uppercase !tracking-[0.06em] hover:!bg-[#111] hover:!text-white"
+                      />
+                    ) : undefined
+                  }
+                >
                   <div className="qf-panel">
-                    <div className="flex flex-wrap items-start justify-between gap-4">
-                      <div className="space-y-1 text-[16px] text-black/70">
-                        <p>
-                          Email:{" "}
-                          <a href={`mailto:${HR_EMAIL}`} className="underline underline-offset-4 hover:opacity-100">
-                            {HR_EMAIL}
-                          </a>
-                        </p>
-                        <p>
-                          Hotline:{" "}
-                          <a href={tel("012 932 700")} className="underline underline-offset-4 hover:opacity-100">
-                            012 932 700
-                          </a>
-                        </p>
-                      </div>
-                      {currentOpen && (
-                        <ArrowButton
-                          href={mailtoFor(currentJob.title)}
-                          label="Apply by Email"
-                          theme="white"
-                          className="!h-11 !rounded-[8px] !border-transparent !bg-[#EFEFEF] !px-5 !text-[12px] !font-mono !uppercase !tracking-[0.06em] hover:!bg-[#111] hover:!text-white"
-                        />
-                      )}
+                    <div className="space-y-1 text-[16px] text-black/70">
+                      <p>
+                        Email:{" "}
+                        <a href={`mailto:${HR_EMAIL}`} className="underline underline-offset-4 hover:opacity-100">
+                          {HR_EMAIL}
+                        </a>
+                      </p>
+                      <p>
+                        Hotline:{" "}
+                        <a href={tel("012 932 700")} className="underline underline-offset-4 hover:opacity-100">
+                          012 932 700
+                        </a>
+                      </p>
                     </div>
                     {currentOpen ? (
                       <div className="mt-6 border-t border-[#111]/10 pt-6">

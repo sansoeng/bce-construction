@@ -5803,7 +5803,7 @@ html[lang="km"] .fg-btn.is-outline-white {
   --btn-border: #111;
   --btn-fg: #fff;
   --btn-bg-hover: #fff;
-  --btn-border-hover: #111;
+  --btn-border-hover: transparent;
   --btn-fg-hover: var(--ink-editorial);
 }
 .cg-nav .fg-btn.cg-quote {
