@@ -439,12 +439,7 @@ export default function RecruitmentPage() {
                   title={translate(currentOpen ? "Apply for this role" : "This role is closed")}
                   underTitle={
                     currentOpen ? (
-                      <ArrowButton
-                        href={mailtoFor(currentJob.title)}
-                        label="Apply by Email"
-                        theme="white"
-                        className="mt-8 !h-11 !rounded-[8px] !border-transparent !bg-[#EFEFEF] !px-5 !text-[12px] !font-mono !uppercase !tracking-[0.06em] hover:!bg-[#111] hover:!text-white"
-                      />
+                      <ArrowButton href={mailtoFor(currentJob.title)} label="Apply by Email" className="mt-8" />
                     ) : undefined
                   }
                 >

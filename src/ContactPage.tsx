@@ -126,6 +126,10 @@ export default function ContactPage() {
     setInvalid([]);
   };
 
+  const canSend = Boolean(
+    form.name?.trim() && form.phone?.trim() && form.service?.trim() && form.message?.trim(),
+  );
+
   const serviceLabel =
     form.service === "general"
       ? "General enquiry"
@@ -400,7 +404,7 @@ export default function ContactPage() {
                         theme="black"
                         label={sending ? "Sending…" : "Send message"}
                         className="mt-2 self-start contact-send"
-                        disabled={sending}
+                        disabled={sending || !canSend}
                       />
                       <p className="max-w-[34rem] text-[13px] leading-[1.6] text-[#111]/45">
                         By sending this message you agree to our{" "}
