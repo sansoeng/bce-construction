@@ -20,6 +20,8 @@ export interface ResourceDocument {
   downloadUrl: string;
   /** No public file yet: the card asks the visitor to request a copy. */
   onRequest?: boolean;
+  /** Still being prepared: the card shows "Coming Soon" instead of the request button. */
+  comingSoon?: boolean;
 }
 
 const PROFILE_URL = "/assets/BCE_Corporate_Profile_2026_web.pdf";
@@ -35,7 +37,7 @@ export const DOCUMENTS: ResourceDocument[] = [
       "BCE's official 55-page corporate profile: Chairwoman's message, company statistics, milestones, core business areas, fleet, operational coverage, laboratory and quality control, HSE, project experience, clients and partners, and the licence and certificate annex.",
     fileFormat: "PDF",
     fileSize: "8.4 MB",
-    language: "English",
+    language: "Bilingual (EN / KM)",
     revisionDate: "2026 edition",
     year: "2026",
     downloadUrl: PROFILE_URL,
@@ -52,10 +54,11 @@ export const DOCUMENTS: ResourceDocument[] = [
     fileFormat: "PDF",
     fileSize: "",
     language: "English",
-    revisionDate: "Available on request",
+    revisionDate: "2026",
     year: "2026",
     downloadUrl: "",
     onRequest: true,
+    comingSoon: true,
   },
   {
     id: "piling-rigs-catalog",
@@ -67,10 +70,11 @@ export const DOCUMENTS: ResourceDocument[] = [
     fileFormat: "PDF",
     fileSize: "",
     language: "English",
-    revisionDate: "Available on request",
+    revisionDate: "2026",
     year: "2026",
     downloadUrl: "",
     onRequest: true,
+    comingSoon: true,
   },
   {
     id: "concrete-pump-reach",
@@ -82,10 +86,11 @@ export const DOCUMENTS: ResourceDocument[] = [
     fileFormat: "PDF",
     fileSize: "",
     language: "English",
-    revisionDate: "Available on request",
+    revisionDate: "2026",
     year: "2026",
     downloadUrl: "",
     onRequest: true,
+    comingSoon: true,
   },
   {
     id: "aggregate-sieve-analysis",
@@ -97,10 +102,11 @@ export const DOCUMENTS: ResourceDocument[] = [
     fileFormat: "PDF",
     fileSize: "",
     language: "English",
-    revisionDate: "Available on request",
+    revisionDate: "2026",
     year: "2026",
     downloadUrl: "",
     onRequest: true,
+    comingSoon: true,
   },
 
   // 3. Licenses & Certifications — copies released for tender and procurement reviews.
@@ -118,6 +124,7 @@ export const DOCUMENTS: ResourceDocument[] = [
     year: "2020",
     downloadUrl: "",
     onRequest: true,
+    comingSoon: true,
   },
   {
     id: "laboratory-calibration",
@@ -129,25 +136,11 @@ export const DOCUMENTS: ResourceDocument[] = [
     fileFormat: "PDF",
     fileSize: "",
     language: "English / Khmer",
-    revisionDate: "Available on request",
+    revisionDate: "2026",
     year: "2026",
     downloadUrl: "",
     onRequest: true,
-  },
-  {
-    id: "hse-policy",
-    title: "Health, Safety & Environment (HSE) policy",
-    category: "licenses",
-    categoryLabel: "Licenses & Certifications",
-    description:
-      "BCE's health, safety and environment policy, covering PPE, site inspections, safe pumping procedures and environmental responsibilities. Copies are available on request.",
-    fileFormat: "PDF",
-    fileSize: "",
-    language: "English / Khmer",
-    revisionDate: "Available on request",
-    year: "2026",
-    downloadUrl: "",
-    onRequest: true,
+    comingSoon: true,
   },
 ];
 
@@ -165,13 +158,22 @@ registerContentType(
         ...doc,
         downloadUrl: PROFILE_URL,
         fileSize: "8.4 MB",
-        language: "English",
+        language: "Bilingual (EN / KM)",
         revisionDate: "2026 edition",
         onRequest: false,
+        comingSoon: false,
       };
     }
     if (legacy || !doc.downloadUrl) {
-      return { ...doc, downloadUrl: "", onRequest: true, fileSize: "", revisionDate: "Available on request" };
+      const comingSoon = doc.comingSoon ?? true;
+      return {
+        ...doc,
+        downloadUrl: "",
+        onRequest: true,
+        comingSoon,
+        fileSize: "",
+        revisionDate: comingSoon ? doc.revisionDate || "2026" : "Available on request",
+      };
     }
     return doc;
   });

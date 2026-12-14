@@ -123,7 +123,7 @@ export default function ResourcesPage() {
               Resources
             </h1>
             <p className="mx-auto mt-5 max-w-[38rem] text-[15px] leading-relaxed text-[#111]/55 sm:text-[16px]">
-              Corporate publications, technical documents and credentials. Documents not yet published can be requested from our team.
+              Company publications, technical documents and company credentials. Download available documents or contact our team for further information.
             </p>
           </div>
 
@@ -183,12 +183,16 @@ export default function ResourcesPage() {
                         )}
                       </div>
 
-                      {doc.onRequest || !doc.downloadUrl ? (
+                      {doc.comingSoon ? (
+                        <span className="inline-flex h-10 items-center justify-center rounded-[8px] bg-[#E6E7E9] px-4 text-[13px] font-medium text-[#111]/45">
+                          Coming Soon
+                        </span>
+                      ) : doc.onRequest || !doc.downloadUrl ? (
                         <a
                           href="/contact"
                           className="inline-flex h-10 items-center justify-center rounded-[8px] bg-[#111] px-4 text-[13px] font-medium text-white transition-opacity hover:opacity-90"
                         >
-                          Request this document
+                          Request This Document
                         </a>
                       ) : (
                       <div className="flex items-center gap-1">

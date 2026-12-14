@@ -254,7 +254,7 @@ export default function RecruitmentPage() {
               </h1>
 
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-                <ArrowButton href={mailtoFor(currentJob.title)} label="Apply" />
+                <ArrowButton href={mailtoFor(currentJob.title)} label="Apply by Email" />
                 <div className="flex items-center gap-2">
                   <span className="mr-1 font-mono text-[11px] uppercase tracking-[0.06em] text-[#111]/40">Share</span>
                   {(["facebook", "linkedin", "telegram"] as const).map((network) => (
@@ -509,17 +509,22 @@ export default function RecruitmentPage() {
                         className="career-row site-bleed site-pad group relative isolate grid grid-cols-1 items-center gap-2 border-b border-[#111]/10 py-5 text-[#111] transition-colors hover:opacity-100 md:grid-cols-12 md:gap-5 md:py-[27px]"
                       >
                         <span className="career-row-wipe" aria-hidden />
-                        <h3 className="text-[16px] font-normal leading-snug tracking-[-0.005em] transition-colors duration-500 group-hover:text-[#F8F8F9] md:col-span-5">
+                        <h3 className="text-[16px] font-normal leading-snug tracking-[-0.005em] transition-colors duration-500 group-hover:text-[#F8F8F9] md:col-span-4">
                           {v.title}
                         </h3>
-                        <span className="text-[13px] font-medium uppercase tracking-[0.02em] text-[#FB290E] md:col-span-4">{v.department}</span>
-                        <span className="flex items-center justify-between gap-3 md:col-span-2">
+                        <span className="text-[13px] leading-snug text-[#111]/55 transition-colors duration-500 group-hover:text-[#F8F8F9]/70 md:col-span-3">
+                          {v.location}
+                        </span>
+                        <span className="flex items-center md:col-span-3">
                           <span className="rounded-[4px] bg-[#F1F1EF] px-2.5 py-1 text-[13px] text-[#111]">{v.deadline}</span>
+                        </span>
+                        <span className="flex items-center justify-between gap-3 md:col-span-2 md:justify-self-end">
+                          <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#111] transition-colors duration-500 group-hover:text-[#F8F8F9]">
+                            How to Apply
+                          </span>
                           <ArrowRight className="size-4 shrink-0 text-[#111] transition-colors duration-500 group-hover:text-[#F8F8F9]" />
                         </span>
-                        <span className="sr-only">
-                          {v.location} — {v.type}
-                        </span>
+                        <span className="sr-only">{v.type}</span>
                       </a>
                     </li>
                   ))}

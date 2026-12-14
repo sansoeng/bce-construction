@@ -4424,7 +4424,7 @@
         "description": "BCE's official 55-page corporate profile: Chairwoman's message, company statistics, milestones, core business areas, fleet, operational coverage, laboratory and quality control, HSE, project experience, clients and partners, and the licence and certificate annex.",
         "fileFormat": "PDF",
         "fileSize": "8.4 MB",
-        "language": "English",
+        "language": "Bilingual (EN / KM)",
         "revisionDate": "2026 edition",
         "year": "2026",
         "downloadUrl": "/assets/BCE_Corporate_Profile_2026_web.pdf"
@@ -4449,10 +4449,11 @@
         "fileFormat": "PDF",
         "fileSize": "",
         "language": "English",
-        "revisionDate": "Available on request",
+        "revisionDate": "2026",
         "year": "2026",
         "downloadUrl": "",
-        "onRequest": true
+        "onRequest": true,
+        "comingSoon": true
       },
       "km": {
         "title": "រូបមន្តលាយបេតុងដែលបានអនុម័ត",
@@ -4475,10 +4476,11 @@
         "fileFormat": "PDF",
         "fileSize": "",
         "language": "English",
-        "revisionDate": "Available on request",
+        "revisionDate": "2026",
         "year": "2026",
         "downloadUrl": "",
-        "onRequest": true
+        "onRequest": true,
+        "comingSoon": true
       },
       "km": {
         "title": "ឯកសារសមត្ថភាពម៉ាស៊ីនបោះសសរស្ដម្ភ",
@@ -4501,10 +4503,11 @@
         "fileFormat": "PDF",
         "fileSize": "",
         "language": "English",
-        "revisionDate": "Available on request",
+        "revisionDate": "2026",
         "year": "2026",
         "downloadUrl": "",
-        "onRequest": true
+        "onRequest": true,
+        "comingSoon": true
       },
       "km": {
         "title": "ព័ត៌មានការដាក់ពង្រាយរថយន្តបូមបេតុង",
@@ -4527,10 +4530,11 @@
         "fileFormat": "PDF",
         "fileSize": "",
         "language": "English",
-        "revisionDate": "Available on request",
+        "revisionDate": "2026",
         "year": "2026",
         "downloadUrl": "",
-        "onRequest": true
+        "onRequest": true,
+        "comingSoon": true
       },
       "km": {
         "title": "របាយការណ៍តេស្តថ្ម ខ្សាច់ និងវត្ថុធាតុដើម",
@@ -4556,7 +4560,8 @@
         "revisionDate": "2020 incorporation",
         "year": "2020",
         "downloadUrl": "",
-        "onRequest": true
+        "onRequest": true,
+        "comingSoon": true
       },
       "km": {
         "title": "ការចុះបញ្ជីអាជីវកម្ម & ការចាត់ថ្នាក់អ្នកម៉ៅការ",
@@ -4579,10 +4584,11 @@
         "fileFormat": "PDF",
         "fileSize": "",
         "language": "English / Khmer",
-        "revisionDate": "Available on request",
+        "revisionDate": "2026",
         "year": "2026",
         "downloadUrl": "",
-        "onRequest": true
+        "onRequest": true,
+        "comingSoon": true
       },
       "km": {
         "title": "វិញ្ញាបនបត្រក្រិតខ្នាតមន្ទីរពិសោធន៍ & ឧបករណ៍",
@@ -4590,32 +4596,6 @@
         "description": "វិញ្ញាបនបត្រក្រិតខ្នាតសម្រាប់ជញ្ជីងថ្លឹងវត្ថុធាតុ ម៉ាស៊ីនតេស្តកម្លាំងសង្កត់ និងឧបករណ៍មន្ទីរពិសោធន៍ដែលប្រើក្នុងផលិតកម្ម និងការត្រួតពិនិត្យគុណភាព។ ច្បាប់ចម្លងមានជូនតាមការស្នើសុំ។",
         "onRequest": true,
         "id": "laboratory-calibration"
-      }
-    },
-    {
-      "type": "resources",
-      "slug": "hse-policy",
-      "sort": 7,
-      "data": {
-        "id": "hse-policy",
-        "title": "Health, Safety & Environment (HSE) policy",
-        "category": "licenses",
-        "categoryLabel": "Licenses & Certifications",
-        "description": "BCE's health, safety and environment policy, covering PPE, site inspections, safe pumping procedures and environmental responsibilities. Copies are available on request.",
-        "fileFormat": "PDF",
-        "fileSize": "",
-        "language": "English / Khmer",
-        "revisionDate": "Available on request",
-        "year": "2026",
-        "downloadUrl": "",
-        "onRequest": true
-      },
-      "km": {
-        "title": "គោលការណ៍សុខភាព សុវត្ថិភាព និងបរិស្ថាន (HSE)",
-        "categoryLabel": "អាជ្ញាប័ណ្ណ & វិញ្ញាបនបត្រ",
-        "description": "គោលការណ៍សុខភាព សុវត្ថិភាព និងបរិស្ថានរបស់ BCE ដែលគ្របដណ្តប់លើឧបករណ៍ការពារខ្លួន (PPE) ការត្រួតពិនិត្យការដ្ឋាន នីតិវិធីបូមបេតុងប្រកបដោយសុវត្ថិភាព និងការទទួលខុសត្រូវផ្នែកបរិស្ថាន។ ច្បាប់ចម្លងមានជូនតាមការស្នើសុំ។",
-        "onRequest": true,
-        "id": "hse-policy"
       }
     },
     {

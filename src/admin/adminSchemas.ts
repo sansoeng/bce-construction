@@ -271,7 +271,7 @@ export const SCHEMAS: Record<string, ContentSchema> = {
       year: String(new Date().getFullYear()),
       downloadUrl: "",
     }),
-    skipKm: ["id", "category", "fileFormat", "fileSize", "language", "revisionDate", "year", "downloadUrl"],
+    skipKm: ["id", "category", "fileFormat", "fileSize", "language", "revisionDate", "year", "downloadUrl", "comingSoon"],
     sections: [
       { id: "document", title: "Document", hint: "Title, category and the summary shown in the list.", keys: ["title", "id", "category", "categoryLabel", "description"] },
       { id: "file", title: "File", hint: "Format, size and the download link.", keys: ["fileFormat", "fileSize", "language", "revisionDate", "year", "downloadUrl"] },
@@ -288,6 +288,7 @@ export const SCHEMAS: Record<string, ContentSchema> = {
       { key: "revisionDate", label: "Revision", type: "text" },
       { key: "year", label: "Year", type: "text" },
       { key: "downloadUrl", label: "Download URL", type: "text", wide: true },
+      { key: "comingSoon", label: "Coming soon", type: "boolean", hint: "Shows a Coming Soon label until the document is ready; turn it off to show Request This Document." },
     ],
   },
 
