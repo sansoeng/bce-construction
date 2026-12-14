@@ -435,19 +435,29 @@ export default function RecruitmentPage() {
 
                 <JobStep n={6} title={translate(currentOpen ? "Apply for this role" : "This role is closed")}>
                   <div className="qf-panel">
-                    <div className="space-y-1 text-[16px] text-black/70">
-                      <p>
-                        Email:{" "}
-                        <a href={`mailto:${HR_EMAIL}`} className="underline underline-offset-4 hover:opacity-100">
-                          {HR_EMAIL}
-                        </a>
-                      </p>
-                      <p>
-                        Hotline:{" "}
-                        <a href={tel("012 932 700")} className="underline underline-offset-4 hover:opacity-100">
-                          012 932 700
-                        </a>
-                      </p>
+                    <div className="flex flex-wrap items-start justify-between gap-4">
+                      <div className="space-y-1 text-[16px] text-black/70">
+                        <p>
+                          Email:{" "}
+                          <a href={`mailto:${HR_EMAIL}`} className="underline underline-offset-4 hover:opacity-100">
+                            {HR_EMAIL}
+                          </a>
+                        </p>
+                        <p>
+                          Hotline:{" "}
+                          <a href={tel("012 932 700")} className="underline underline-offset-4 hover:opacity-100">
+                            012 932 700
+                          </a>
+                        </p>
+                      </div>
+                      {currentOpen && (
+                        <ArrowButton
+                          href={mailtoFor(currentJob.title)}
+                          label="Apply by Email"
+                          theme="white"
+                          className="!h-11 !rounded-[8px] !border-transparent !bg-[#EFEFEF] !px-5 !text-[12px] !font-mono !uppercase !tracking-[0.06em] hover:!bg-[#111] hover:!text-white"
+                        />
+                      )}
                     </div>
                     {currentOpen ? (
                       <div className="mt-6 border-t border-[#111]/10 pt-6">
