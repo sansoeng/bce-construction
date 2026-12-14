@@ -201,10 +201,10 @@ export default function ResourcesPage() {
                           onClick={() => void copyLink(doc)}
                           aria-label={copiedId === doc.id ? "Link copied" : "Copy link"}
                           title={copiedId === doc.id ? "Link copied" : "Copy link"}
-                          className={`resource-action inline-flex size-10 items-center justify-center rounded-[8px] transition-[background-color,color,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(0,0,0,0.18)] active:translate-y-0 active:scale-[0.985] ${
+                          className={`resource-action fx-wipe inline-flex size-10 items-center justify-center rounded-[8px] [--fx-bg:#D9DBDE] [--fx-bg-hover:#111] [--fx-text:#111] [--fx-text-hover:#fff] ${
                             copiedId === doc.id
-                              ? "bg-[#111] text-white"
-                              : "bg-[#D9DBDE] text-[#111] hover:bg-[#111] hover:text-white"
+                              ? "[--fx-bg:#111] [--fx-bg-hover:#111] [--fx-text:#fff] [--fx-text-hover:#fff]"
+                              : ""
                           }`}
                         >
                           {copiedId === doc.id ? (
@@ -226,7 +226,7 @@ export default function ResourcesPage() {
                           rel="noopener"
                           aria-label="Preview"
                           title="Preview"
-                          className="inline-flex size-10 items-center justify-center rounded-[8px] transition-[background-color,color,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(0,0,0,0.18)] active:translate-y-0 active:scale-[0.985] bg-[#D9DBDE] text-[#111] hover:bg-[#111] hover:text-white"
+                          className="fx-wipe inline-flex size-10 items-center justify-center rounded-[8px] [--fx-bg:#D9DBDE] [--fx-bg-hover:#111] [--fx-text:#111] [--fx-text-hover:#fff]"
                         >
                           <svg width="16" height="9" viewBox="0 0 14 8" fill="none" aria-hidden>
                             <path d="M5.01064 6.73084L0.890625 3.92585L5.01064 1.11985C5.6049 0.715166 6.29648 0.5 7.00296 0.5C7.70944 0.5 8.40102 0.715166 8.99528 1.11985L13.1153 3.92585L8.99528 6.73084C8.40102 7.13553 7.70944 7.35069 7.00296 7.35069C6.29648 7.35069 5.6049 7.13553 5.01064 6.73084Z" stroke="currentColor" strokeMiterlimit="10" />
@@ -239,7 +239,7 @@ export default function ResourcesPage() {
                           download
                           aria-label="Download"
                           title="Download"
-                          className="inline-flex size-10 items-center justify-center rounded-[8px] transition-[background-color,color,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(0,0,0,0.18)] active:translate-y-0 active:scale-[0.985] bg-[#D9DBDE] text-[#111] hover:bg-[#111] hover:text-white"
+                          className="fx-wipe inline-flex size-10 items-center justify-center rounded-[8px] [--fx-bg:#D9DBDE] [--fx-bg-hover:#111] [--fx-text:#111] [--fx-text-hover:#fff]"
                         >
                           <svg width="10" height="12" viewBox="0 0 9 11" fill="none" aria-hidden>
                             <path d="M0 10H8.33333" stroke="currentColor" />
