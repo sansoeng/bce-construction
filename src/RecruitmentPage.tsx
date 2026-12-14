@@ -13,6 +13,9 @@ import ArrowButton from "./ArrowButton";
 import { unsplash } from "./company";
 import { transitionView } from "./pageTransition";
 import ApplyForm from "./ApplyForm";
+import { FilterBar, type FilterFacet, type FilterSelection } from "./FilterBar";
+import { Search } from "lucide-react";
+import "./filter.css";
 
 // Careers after olympic.no/career-crew: the shared ParallaxHero cover (a full-height photo whose title drifts on
 // scroll, as Our Businesses), a label-with-copy standfirst, a hairline-free board of open roles with an
@@ -57,8 +60,8 @@ const PAPER = "#F8F8F9";
 const ACCENT = "#FB290E";
 const pad = (n: number) => String(n).padStart(2, "0");
 
-const GROUPS = ["All roles", "Battambang", "On site"] as const;
-type Group = (typeof GROUPS)[number];
+type Group = "Battambang" | "On site";
+const LOCATION_OPTIONS: Group[] = ["Battambang", "On site"];
 
 const groupOf = (v: Vacancy): Exclude<Group, "All roles"> =>
   v.location.toLowerCase().includes("site deployment") ? "On site" : "Battambang";
@@ -167,7 +170,8 @@ export default function RecruitmentPage() {
     return new URLSearchParams(window.location.search).get("job");
   });
 
-  const [group, setGroup] = useState<Group>("All roles");
+  const [search, setSearch] = useState("");
+  const [selection, setSelection] = useState<FilterSelection>({ department: [], location: [] });
   const shareHref = typeof window !== "undefined" ? window.location.href : "";
 
   useEffect(() => {
@@ -223,7 +227,53 @@ export default function RecruitmentPage() {
       window.history.pushState(null, "", url.toString());
     });
 
-  const filtered = useMemo(() => openVacancies.filter((v) => group === "All roles" || groupOf(v) === group), [group, openVacancies]);
+  const facets = useMemo<FilterFacet[]>(() => {
+    const departments = [...new Set(openVacancies.map((v) => v.department))];
+    return [
+      {
+        key: "department",
+        label: "Department",
+        options: departments.map((department) => ({
+          value: department,
+          label: department,
+          count: openVacancies.filter((v) => v.department === department).length,
+        })),
+      },
+      {
+        key: "location",
+        label: "Location",
+        options: LOCATION_OPTIONS.map((location) => ({
+          value: location,
+          label: location,
+          count: openVacancies.filter((v) => groupOf(v) === location).length,
+        })),
+      },
+    ];
+  }, [openVacancies]);
+
+  const toggleValue = (key: string, value: string) =>
+    setSelection((current) => {
+      const chosen = current[key] ?? [];
+      return { ...current, [key]: chosen.includes(value) ? chosen.filter((x) => x !== value) : [...chosen, value] };
+    });
+  const clearFacet = (key: string) => setSelection((current) => ({ ...current, [key]: [] }));
+  const clearFilters = () => {
+    setSelection({ department: [], location: [] });
+    setSearch("");
+  };
+
+  const filtered = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    const departments = selection.department ?? [];
+    const locations = selection.location ?? [];
+    return openVacancies.filter((v) => {
+      const matchesSearch =
+        !query || `${v.title} ${v.department} ${v.location} ${v.type}`.toLowerCase().includes(query);
+      const matchesDepartment = departments.length === 0 || departments.includes(v.department);
+      const matchesLocation = locations.length === 0 || locations.includes(groupOf(v));
+      return matchesSearch && matchesDepartment && matchesLocation;
+    });
+  }, [openVacancies, search, selection]);
 
   return (
     <>
@@ -435,38 +485,26 @@ export default function RecruitmentPage() {
               id="open-positions"
               className="site-pad scroll-mt-20 bg-white pb-16 pt-12 md:pb-24 md:pt-16"
             >
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-center md:gap-5">
-                <fieldset
-                  className="inline-flex w-fit items-center rounded-[4px] bg-[#111]/10 p-[3px] md:col-span-5"
-                  aria-label="Role groups"
-                >
-                  <legend className="sr-only">Role groups</legend>
-                  {GROUPS.map((item) => {
-                    const active = group === item;
-                    return (
-                      <button
-                        key={item}
-                        type="button"
-                        data-slot="career-switch"
-                        aria-pressed={active}
-                        onClick={() => setGroup(item)}
-                        className={`inline-flex h-[30px] items-center rounded-[3px] px-3 font-mono text-[14px] uppercase leading-none tracking-[0.02em] transition-colors ${
-                          active ? "bg-[#111] text-white" : "text-[#111]/35 hover:text-[#111]/70"
-                        }`}
-                      >
-                        {item}
-                      </button>
-                    );
-                  })}
-                </fieldset>
-
-                <Kicker className="hidden md:col-span-4 md:block" style={{ color: INK }}>
-                  Department
-                </Kicker>
-                <Kicker className="hidden md:col-span-2 md:block" style={{ color: INK }}>
-                  Deadline
-                </Kicker>
-              </div>
+              <FilterBar
+                facets={facets}
+                selection={selection}
+                onToggle={toggleValue}
+                onClearFacet={clearFacet}
+                onClearAll={clearFilters}
+                label="Filter jobs"
+                leading={
+                  <label className="fx-search">
+                    <Search aria-hidden />
+                    <input
+                      type="search"
+                      value={search}
+                      onChange={(event) => setSearch(event.target.value)}
+                      placeholder="Search jobs or keywords"
+                      aria-label="Search jobs"
+                    />
+                  </label>
+                }
+              />
 
               {openVacancies.length === 0 ? (
                 <div className="py-20">
@@ -486,14 +524,14 @@ export default function RecruitmentPage() {
                 </div>
               ) : filtered.length === 0 ? (
                 <div className="py-20">
-                  <p className="text-[17px] font-medium">{translate("There are currently no open positions.")}</p>
+                  <p className="text-[17px] font-medium">{translate("No roles match these filters.")}</p>
                   <button
                     type="button"
                     data-slot="career-reset"
-                    onClick={() => setGroup("All roles")}
+                    onClick={clearFilters}
                     className="mt-5 inline-flex h-10 items-center rounded-[3px] bg-[#111] px-5 font-mono text-[14px] uppercase tracking-[0.02em] text-white"
                   >
-                    Show all roles
+                    Clear filters
                   </button>
                 </div>
               ) : (

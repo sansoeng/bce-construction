@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import "./filter.css";
 
 // The filter bar shared by the project archive and the Resources library: mono pill triggers that drop a grey panel
@@ -16,6 +16,8 @@ type BarProps = {
   onClearFacet: (key: string) => void;
   onClearAll: () => void;
   label?: string;
+  /** Optional control shown in the left band, e.g. a search field. */
+  leading?: ReactNode;
   /** `bar` sits the facets on the right of a hairline row; `column` stacks them full width for a sidebar. */
   layout?: "bar" | "column";
 };
@@ -30,6 +32,7 @@ export function FilterBar({
   onClearFacet,
   onClearAll,
   label = "Filter",
+  leading,
   layout = "bar",
 }: BarProps) {
   const [openKey, setOpenKey] = useState<string | null>(null);
@@ -80,6 +83,7 @@ export function FilterBar({
 
   return (
     <div className={`fx-bar${layout === "column" ? " fx-bar--column" : ""}`} role="group" aria-label={label} ref={rootRef}>
+      {leading ? <div className="fx-leading">{leading}</div> : null}
       <div className="fx-facets">
         {facets.map((facet) => {
           const chosen = selection[facet.key] ?? [];
