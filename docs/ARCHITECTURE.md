@@ -136,6 +136,7 @@ Local dev (`vite` :8443) proxies `/api` → `127.0.0.1:8790`; run the API with `
 
 | ID | Decision | Why | Revisit when |
 | --- | --- | --- | --- |
+| 2026-12-14 | Deleted the retired Cloudflare resources: Workers `bce-api` / `bce-api-staging`, D1 `bce-content`, KV `bce-sessions` / `bce-sessions-staging`, R2 `bce-media` and the unused “BCE Operations API” Access app. Media was verified identical on the VPS (19 files) and an off-box copy was kept before the bucket was removed; the zone has no Worker routes and `api.`/`admin.` stay on the tunnel CNAME | Cloudflare account, `docs/ARCHITECTURE.md` | API health ok, admin still 302 to Access, staging 200, `/api/media/...` 200 from local disk, production still behind maintenance |
 | 2026-12-14 | Retired the Request-a-Quote page into Contact: `/quote` and `/?quote` rewrite to `/contact` (keeping `?service=`), the header CTA is now “Contact us”, every quote button, footer link and closing band points at the form, and Contact gains a required **Business service** dropdown that is stored on the lead and included in alerts. Also fixed the admin content-type allowlist (`homepage`, `about`, `quality`, `partners` had been dropped in the Worker port) and applied the 12 Dec client copy updates + six-slide hero | `src/ContactPage.tsx`, `src/SiteHeader.tsx`, `src/routes.ts`, `src/main.tsx`, `src/company.ts`, `src/homepage.ts`, `src/quality.ts`, `src/seo.ts`, `scripts/export-content.mjs`, `server/src/types.ts`, `server/src/routes/media.ts`, `src/admin/*`, `docs/*` | site typecheck + build clean, server `tsc --noEmit` clean; staging and production bundles deployed; `/contact?service=piling` preselects Foundation Piling; `/quote?service=piling` lands on `/contact?service=piling`; live API stores `service` on the lead; admin content screens return 200 for homepage/about/quality/partners |
 | ADR-001 | ~~Two Pages projects for prod and staging~~ **Superseded by ADR-007** | Pages custom domains always served a project's production deployment | — |
 | ADR-002 | ~~Shared D1, staging read-only~~ **Superseded by ADR-008** | Pending edits needed a preview without a second database | — |
@@ -224,10 +225,9 @@ ssh root@159.195.95.119 'docker ps --format "{{.Names}} {{.Status}}"; ls -lh /op
 
 ## 9. Known gaps
 
-- The D1 database `bce-content`, KV namespaces, R2 bucket and Worker scripts still exist in the
-  Cloudflare account. Nothing reads them; delete them once the SQLite backup is confirmed.
-- The Access application “BCE Operations API” on `bce-construction.com/api/admin` is unused; remove
-  it so only `admin.bce-construction.com` is protected.
+- The retired Cloudflare resources (Workers `bce-api` / `bce-api-staging`, D1 `bce-content`, KV
+  `bce-sessions*`, R2 `bce-media`, the “BCE Operations API” Access app) were deleted on 2026-12-14.
+  Only the assets Workers, the admin Access app, `bce-maintenance` and unrelated projects remain.
 - Admin AI translation returns `503 ai_not_configured`; the button is visible but inert.
 - There is no separate staging backend: staged previews and production share one SQLite file.
 - The VPS is a single node (API + admin SPA); only the static site is edge-cached.
