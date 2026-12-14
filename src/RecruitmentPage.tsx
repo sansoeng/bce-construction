@@ -182,8 +182,12 @@ export default function RecruitmentPage() {
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
-  const openVacancies = useMemo(() => VACANCIES.filter(isOpen), []);
-  const currentJob = useMemo(() => openVacancies.find((v) => v.id === selectedJobId) ?? null, [selectedJobId, openVacancies]);
+  // Closed roles stay in the board, marked "Closed", so the archive still tells the whole story.
+  const vacancies = [...VACANCIES].sort(
+    (a, b) => Number(isOpen(b)) - Number(isOpen(a)) || Date.parse(a.deadline) - Date.parse(b.deadline),
+  );
+  const currentJob = vacancies.find((v) => v.id === selectedJobId) ?? null;
+  const currentOpen = currentJob ? isOpen(currentJob) : false;
 
   useEffect(() => {
     applyPageSeo(currentJob ? `${currentJob.title} | BCE Careers` : translate("Construction Jobs in Battambang | BCE Careers"));
@@ -228,7 +232,7 @@ export default function RecruitmentPage() {
     });
 
   const facets = useMemo<FilterFacet[]>(() => {
-    const departments = [...new Set(openVacancies.map((v) => v.department))];
+    const departments = [...new Set(vacancies.map((v) => v.department))];
     return [
       {
         key: "department",
@@ -236,7 +240,7 @@ export default function RecruitmentPage() {
         options: departments.map((department) => ({
           value: department,
           label: department,
-          count: openVacancies.filter((v) => v.department === department).length,
+          count: vacancies.filter((v) => v.department === department).length,
         })),
       },
       {
@@ -245,11 +249,11 @@ export default function RecruitmentPage() {
         options: LOCATION_OPTIONS.map((location) => ({
           value: location,
           label: location,
-          count: openVacancies.filter((v) => groupOf(v) === location).length,
+          count: vacancies.filter((v) => groupOf(v) === location).length,
         })),
       },
     ];
-  }, [openVacancies]);
+  }, [vacancies]);
 
   const toggleValue = (key: string, value: string) =>
     setSelection((current) => {
@@ -266,14 +270,14 @@ export default function RecruitmentPage() {
     const query = search.trim().toLowerCase();
     const departments = selection.department ?? [];
     const locations = selection.location ?? [];
-    return openVacancies.filter((v) => {
+    return vacancies.filter((v) => {
       const matchesSearch =
         !query || `${v.title} ${v.department} ${v.location} ${v.type}`.toLowerCase().includes(query);
       const matchesDepartment = departments.length === 0 || departments.includes(v.department);
       const matchesLocation = locations.length === 0 || locations.includes(groupOf(v));
       return matchesSearch && matchesDepartment && matchesLocation;
     });
-  }, [openVacancies, search, selection]);
+  }, [vacancies, search, selection]);
 
   return (
     <>
@@ -304,7 +308,13 @@ export default function RecruitmentPage() {
               </h1>
 
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-                <ArrowButton href={mailtoFor(currentJob.title)} label="Apply by Email" />
+                {currentOpen ? (
+                  <ArrowButton href={mailtoFor(currentJob.title)} label="Apply by Email" />
+                ) : (
+                  <span className="inline-flex h-11 items-center rounded-[4px] bg-[#E6E7E9] px-5 font-mono text-[12px] uppercase tracking-[0.06em] text-[#111]/55">
+                    {translate("Closed")}
+                  </span>
+                )}
                 <div className="flex items-center gap-2">
                   <span className="mr-1 font-mono text-[11px] uppercase tracking-[0.06em] text-[#111]/40">Share</span>
                   {(["facebook", "linkedin", "telegram"] as const).map((network) => (
@@ -423,7 +433,7 @@ export default function RecruitmentPage() {
                   </div>
                 </JobStep>
 
-                <JobStep n={6} title={translate("Apply for this role")}>
+                <JobStep n={6} title={translate(currentOpen ? "Apply for this role" : "This role is closed")}>
                   <div className="qf-panel">
                     <div className="space-y-1 text-[16px] text-black/70">
                       <p>
@@ -439,9 +449,15 @@ export default function RecruitmentPage() {
                         </a>
                       </p>
                     </div>
-                    <div className="mt-6 border-t border-[#111]/10 pt-6">
-                      <ApplyForm role={currentJob.title} />
-                    </div>
+                    {currentOpen ? (
+                      <div className="mt-6 border-t border-[#111]/10 pt-6">
+                        <ApplyForm role={currentJob.title} />
+                      </div>
+                    ) : (
+                      <p className="mt-6 border-t border-[#111]/10 pt-6 text-[15px] leading-[1.55] text-[#111]/60">
+                        {translate("Applications for this role are closed. You can still email a speculative application to the team.")}
+                      </p>
+                    )}
                   </div>
                 </JobStep>
               </div>
@@ -506,7 +522,7 @@ export default function RecruitmentPage() {
                 }
               />
 
-              {openVacancies.length === 0 ? (
+              {vacancies.length === 0 ? (
                 <div className="py-20">
                   <p className="text-[17px] font-medium">{translate("There are currently no open positions.")}</p>
                   <p className="mt-3 max-w-[34rem] text-[15px] leading-relaxed text-[#111]/55">
@@ -557,10 +573,18 @@ export default function RecruitmentPage() {
                           <span className="rounded-[4px] bg-[#F1F1EF] px-2.5 py-1 text-[13px] text-[#111]">{v.deadline}</span>
                         </span>
                         <span className="flex items-center justify-between gap-3 md:col-span-2 md:justify-self-end">
-                          <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#111] transition-colors duration-500 group-hover:text-[#F8F8F9]">
-                            How to Apply
-                          </span>
-                          <ArrowRight className="size-4 shrink-0 text-[#111] transition-colors duration-500 group-hover:text-[#F8F8F9]" />
+                          {isOpen(v) ? (
+                            <>
+                              <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#111] transition-colors duration-500 group-hover:text-[#F8F8F9]">
+                                How to Apply
+                              </span>
+                              <ArrowRight className="size-4 shrink-0 text-[#111] transition-colors duration-500 group-hover:text-[#F8F8F9]" />
+                            </>
+                          ) : (
+                            <span className="rounded-[4px] bg-[#E6E7E9] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-[#111]/50">
+                              {translate("Closed")}
+                            </span>
+                          )}
                         </span>
                         <span className="sr-only">{v.type}</span>
                       </a>

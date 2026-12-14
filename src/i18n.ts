@@ -1754,6 +1754,11 @@ const KM: Record<string, string> = {
 
   // Contact page
   "Contact us": "ទំនាក់ទំនងយើង",
+  "Closed": "ផុតកំណត់",
+  "This role is closed": "តួនាទីនេះផុតកំណត់ហើយ",
+  "Applications for this role are closed. You can still email a speculative application to the team.":
+    "ការដាក់ពាក្យសម្រាប់តួនាទីនេះត្រូវបានបិទ។ អ្នកនៅតែអាចផ្ញើពាក្យស្ម័គ្រចិត្តតាមអ៊ីមែលទៅក្រុមការងារបាន។",
+
   "Business service": "សេវាអាជីវកម្ម",
   "Select a service…": "ជ្រើសរើសសេវាកម្ម…",
   "General enquiry": "សំណួរទូទៅ",
