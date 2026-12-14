@@ -290,10 +290,12 @@ type PanelProps = {
   copy: string[];
   /** Anything after the copy: a button, a ruled list. */
   children?: ReactNode;
+  /** Replaces the photo slider (e.g. the fleet's circular machine grid). */
+  media?: ReactNode;
   className?: string;
 };
 
-export function TextMedia({ id, kicker, title, image, alt, images, reverse = false, copy, children, className = "" }: PanelProps) {
+export function TextMedia({ id, kicker, title, image, alt, images, reverse = false, copy, children, media, className = "" }: PanelProps) {
   const hid = id ? `${id}-title` : undefined;
   const slides = images?.length ? images : [{ src: image, alt }];
   return (
@@ -306,7 +308,7 @@ export function TextMedia({ id, kicker, title, image, alt, images, reverse = fal
           {children}
         </div>
         <div className="ol-tm-media">
-          <PhotoAutoSlider slides={slides} label={title} />
+          {media ?? <PhotoAutoSlider slides={slides} label={title} />}
         </div>
       </div>
     </section>

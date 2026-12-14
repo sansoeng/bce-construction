@@ -7,11 +7,11 @@ import QuoteCta from "./QuoteCta";
 import { usePageSetup, useMediaReveal } from "./usePageSetup";
 import { LabelCopy, OlButton, ParallaxHero, TextMedia, useScrollParallax } from "./ServiceBlocks";
 import { homepage } from "./homepage";
+import { quality } from "./quality";
 import { khmProvinces } from "./cambodiaMap";
 import { quoteHref } from "./company";
 import { translate } from "./i18n";
 import {
-  FLEET,
   HQ,
   coveredItems,
   fleetTotal,
@@ -89,15 +89,47 @@ function useInView<T extends Element>(threshold = 0.2) {
   return [ref, inView] as const;
 }
 
-function Rows({ rows }: { rows: [number, string][] }) {
+// The eight fleet categories as circular photos. Counts come from quality.fleet.rows, so this
+// block, the /fleet band and the homepage number can never disagree.
+type FleetPhoto = { src: string; position?: string; zoom?: number };
+// One entry per quality.fleet.rows item, in the same order (labels are translated in Khmer,
+// so the lookup is positional).
+const FLEET_PHOTOS: FleetPhoto[] = [
+  { src: "/Image/bce/site/biz-ready-mix.webp" },
+  { src: "/Image/bce/site/bd-rental-mixer.webp" },
+  { src: "/Image/bce/site/fleet-pump.webp" },
+  { src: "/Image/bce/site/fleet-piling.webp" },
+  { src: "/Image/bce/site/fleet-loader.webp" },
+  { src: "/Image/bce/site/fleet-crane-truck.webp" },
+  { src: "/Image/bce/site/fleet-tower-crane.webp" },
+  // The material hoist sits on the left of the frame, so zoom the crop onto its mast and cage.
+  { src: "/Image/bce/site/fleet-lift.webp", position: "37% 48%", zoom: 2.6 },
+];
+
+function FleetCircles() {
   return (
-    <ul className="ol-rows">
-      {rows.map(([count, label], i) => (
-        <li key={label} data-reveal className="ol-row" style={{ "--k": i } as CSSProperties}>
-          <span>{label}</span>
-          <span>{pad(count)}</span>
-        </li>
-      ))}
+    <ul className="cv-fleet-circles" aria-label="BCE fleet by machine type">
+      {quality.fleet.rows.map((row, index) => {
+        const photo = FLEET_PHOTOS[index] ?? { src: "/Image/bce/site/fleet-hero.webp" };
+        return (
+          <li key={row.label}>
+            <span className="cv-fleet-photo">
+              <img
+                src={photo.src}
+                alt={row.label}
+                loading="lazy"
+                style={{
+                  objectPosition: photo.position,
+                  transform: photo.zoom ? `scale(${photo.zoom})` : undefined,
+                  transformOrigin: photo.position,
+                }}
+              />
+            </span>
+            <span className="cv-fleet-name">{row.label}</span>
+            <span className="cv-fleet-count">{row.value.split("/")[0].trim()}</span>
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -297,14 +329,15 @@ export default function CoveragePage() {
         <div className="ol-panels">
           <TextMedia
             id="fleet"
-            kicker={copy.story[3].label}
-            title={copy.story[3].lead}
+            className="cv-fleet-block"
+            kicker="Equipment & fleet"
+            title={copy.story[3].label}
             image="/Image/bce/site/coverage-fleet.webp"
-            alt="BCE concrete boom pump truck and mixer mobilized on a provincial infrastructure site"
-            copy={[copy.fleetNote]}
+            alt="BCE equipment fleet"
+            copy={[copy.story[3].lead]}
             reverse
+            media={<FleetCircles />}
           >
-            <Rows rows={FLEET} />
             <OlButton label="Equipment & fleet" href="/fleet" className="ol-tm-button" />
           </TextMedia>
         </div>

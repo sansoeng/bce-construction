@@ -1598,14 +1598,14 @@
               "note": "Placing and boom pumps"
             },
             {
-              "label": "Wheel loaders",
-              "value": "07",
-              "note": "Loading and material handling"
-            },
-            {
               "label": "Piling rigs",
               "value": "07",
               "note": "Bore and hammer rigs"
+            },
+            {
+              "label": "Wheel loaders",
+              "value": "07",
+              "note": "Loading and material handling"
             },
             {
               "label": "Crane trucks",
@@ -1619,7 +1619,7 @@
             },
             {
               "label": "Lifts",
-              "value": "05",
+              "value": "07",
               "note": "Work at height"
             }
           ],
@@ -1664,7 +1664,7 @@
             },
             {
               "title": "Lifts",
-              "subtitle": "05 · Work at height",
+              "subtitle": "07 · Work at height",
               "image": "/Image/bce/fleet/09-lift.jpg"
             },
             {
@@ -2082,14 +2082,14 @@
               "note": "រថយន្តបូមសម្រាប់ចាក់ និងបូមដងវែង"
             },
             {
-              "label": "រថយន្តផ្ទុក",
-              "value": "07",
-              "note": "ការផ្ទុក និងការគ្រប់គ្រងវត្ថុធាតុ"
-            },
-            {
               "label": "ម៉ាស៊ីនបោះសសរស្ដម្ភ",
               "value": "07",
               "note": "ម៉ាស៊ីនខួង និងម៉ាស៊ីនញញួរ"
+            },
+            {
+              "label": "រថយន្តផ្ទុក",
+              "value": "07",
+              "note": "ការផ្ទុក និងការគ្រប់គ្រងវត្ថុធាតុ"
             },
             {
               "label": "រថយន្តស្ទូច",
@@ -2103,7 +2103,7 @@
             },
             {
               "label": "ជណ្តើរយន្ត",
-              "value": "05",
+              "value": "07",
               "note": "ការងារនៅកម្ពស់"
             }
           ],
