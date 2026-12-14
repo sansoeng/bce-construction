@@ -3,7 +3,7 @@
  *
  * The heritage, Chairwoman's message, vision, mission, core values, future
  * development strategy, the Careers band and the two Explore tiles on `/about`
- * live here. The bundled defaults render first; Cloudflare D1 then replaces
+ * live here. The bundled defaults render first; the API then replaces
  * them at runtime through `contentStore`, so the admin console edits the live
  * page without a deploy.
  *
@@ -88,7 +88,7 @@ export type AboutContent = {
 export const DEFAULT_ABOUT: AboutContent = {
   cover: {
     label: "Who we are",
-    title: "About BCE",
+    title: "About BCE., Ltd.",
     image: "/Image/bce/site/quote-plant-banner.webp",
     imageAlt: "BCE batching plant silos and graded aggregate yard in Battambang",
   },

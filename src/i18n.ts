@@ -58,7 +58,7 @@ const KM: Record<string, string> = {
     "អាសយដ្ឋានអាចចាស់ ឬវាយខុស។ សូមចាប់ផ្តើមពីទំព័រដើម ឬទូរសព្ទទៅ",
   "About": "អំពីយើង",
   "About Us": "អំពីយើង",
-  "About BCE": "អំពី BCE",
+  "About BCE": "អំពី BCE., Ltd.",
   "Fleet": "កងគ្រឿងចក្រ",
   "Clients & Partners": "អតិថិជន និងដៃគូ",
   "Vision & values": "ចក្ខុវិស័យ និងគុណតម្លៃ",
@@ -96,7 +96,7 @@ const KM: Record<string, string> = {
   "Details & Inquiries": "ព័ត៌មានលម្អិត & ទំនាក់ទំនង",
   "Head Office & Hotlines": "ការិយាល័យកណ្តាល & ទូរស័ព្ទបន្ទាន់",
   "Head office, batching dispatch & Telegram": "ការិយាល័យកណ្តាល ការបញ្ជូនបេតុង និងតេឡេក្រាម",
-  "Company profile, mix designs & technical certifications": "ប្រវត្តិរូបក្រុមហ៊ុន រូបមន្តលាយបេតុង និងវិញ្ញាបនបត្របច្ចេកទេស",
+  "Company profile, mix designs & technical certifications": "ឯកសារណែនាំក្រុមហ៊ុន រូបមន្តលាយបេតុង និងវិញ្ញាបនបត្របច្ចេកទេស",
 
   // Header panels (About · Business · Projects · Quality & Lab · More)
   "Business": "អាជីវកម្ម",
@@ -146,7 +146,7 @@ const KM: Record<string, string> = {
   "Social & Direct Contact": "បណ្ដាញសង្គម និងទំនាក់ទំនងផ្ទាល់",
   "Hotline (Battambang HQ):": "ទូរស័ព្ទបន្ទាន់ (ទីស្នាក់ការបាត់ដំបង)៖",
   "Site Pouring Dispatch:": "ផ្នែកបញ្ជូនការចាក់បេតុងការដ្ឋាន៖",
-  "Download Company Profile (PDF)": "ទាញយកប្រវត្តិរូបក្រុមហ៊ុន (PDF)",
+  "Download Company Profile (PDF)": "ទាញយកឯកសារណែនាំក្រុមហ៊ុន (PDF)",
   "View all resources": "មើលឯកសារ និងធនធានទាំងអស់",
   "Careers & Recruitment": "ឱកាសការងារ & ជ្រើសរើសបុគ្គលិក",
   "Milestones": "ចំណុចសំខាន់ៗ",
@@ -366,7 +366,7 @@ const KM: Record<string, string> = {
     "ចូលមើលរាល់ឯកសារបោះពុម្ពផ្លូវការរបស់ក្រុមហ៊ុន តារាងរូបមន្តលាយបេតុងដែលបានផ្ទៀងផ្ទាត់ លក្ខណៈបច្ចេកទេសគ្រឿងចក្រ និងវិញ្ញាបនបត្រគុណភាពផ្លូវការ។",
   "2026 overview": "ទិដ្ឋភាពទូទៅ ២០២៦",
   "Three decades of certified concrete production, automated batching plants, and expanding civil infrastructure across 14 Cambodian provinces.": "បីទសវត្សរ៍នៃផលិតកម្មបេតុងស្តង់ដារ ស្ថានីយស្វ័យប្រវត្តិកុំព្យូទ័រ និងការពង្រីកហេដ្ឋារចនាសម្ព័ន្ធស៊ីវិលក្នុង ១៤ ខេត្ត-រាជធានី។",
-  "Read the 2026 profile": "អានប្រវត្តិរូបក្រុមហ៊ុន ២០២៦",
+  "Read the 2026 profile": "អានឯកសារណែនាំក្រុមហ៊ុន ២០២៦",
   "All categories": "គ្រប់ប្រភេទឯកសារ",
   "1 document": "ឯកសារ ១",
   "Search documents": "ស្វែងរកឯកសារ...",
@@ -382,7 +382,7 @@ const KM: Record<string, string> = {
   "Documentation Archive": "បណ្ណសារឯកសារផ្លូវការ",
   "Download Official Documents": "ទាញយកឯកសារផ្លូវការ",
   "All Documents": "ឯកសារទាំងអស់",
-  "Company Profile": "ប្រវត្តិរូបក្រុមហ៊ុន",
+  "Company Profile": "ឯកសារណែនាំក្រុមហ៊ុន",
   "Brochures & Technical Documents": "កម្រងព័ត៌មាន & ឯកសារបច្ចេកទេស",
   "Licenses & Certifications": "អាជ្ញាប័ណ្ណ & វិញ្ញាបនបត្រ",
   "Concrete Mix Design Guide & Standard Formulations": "សៀវភៅណែនាំរូបមន្តលាយបេតុង & បទដ្ឋានស្តង់ដារ",
@@ -396,7 +396,7 @@ const KM: Record<string, string> = {
   "Need Project-Specific Submittals or Custom Mix Designs?": "ត្រូវការឯកសារដាក់ដេញថ្លៃគម្រោង ឬរូបមន្តលាយបេតុងពិសេស?",
   "Request Technical Submittal": "ស្នើសុំឯកសារបច្ចេកទេស",
   "Public Resources & Careers": "ធនធានសាធារណៈ & ឱកាសការងារ",
-  "Company profile, mix designs & licenses": "ប្រវត្តិរូបក្រុមហ៊ុន រូបមន្តលាយ & អាជ្ញាប័ណ្ណ",
+  "Company profile, mix designs & licenses": "ឯកសារណែនាំក្រុមហ៊ុន រូបមន្តលាយ & អាជ្ញាប័ណ្ណ",
   "Open vacancies & how to apply": "មុខតំណែងជ្រើសរើស & របៀបដាក់ពាក្យ",
   "Provincial Coverage & Fleet Mobilization": "ការគ្របដណ្តប់តាមបណ្តាខេត្ត និងការចល័តគ្រឿងចក្រ",
   "14 Provinces Served in 2025": "បម្រើការងារក្នុង ១៤ ខេត្ត-រាជធានីក្នុងឆ្នាំ ២០២៥",
@@ -586,7 +586,7 @@ const KM: Record<string, string> = {
   "Introduction": "សេចក្ដីផ្ដើម",
   "View all clients & partners": "មើលអតិថិជន និងដៃគូទាំងអស់",
   "organisations & individuals": "អង្គភាព និងបុគ្គល",
-  "Download the Corporate Profile": "ទាញយកប្រវត្តិរូបក្រុមហ៊ុន",
+  "Download the Corporate Profile": "ទាញយកឯកសារណែនាំក្រុមហ៊ុន",
   "Clients, Partners & Key Suppliers | BCE": "អតិថិជន ដៃគូ និងអ្នកផ្គត់ផ្គង់ | BCE",
   "The organisations BCE works with across Cambodia: government institutions, contractors, developers, corporate clients and key materials suppliers.":
     "អង្គភាពដែល BCE សហការជាមួយទូទាំងប្រទេសកម្ពុជា៖ ស្ថាប័នរដ្ឋាភិបាល ក្រុមហ៊ុនម៉ៅការ អ្នកអភិវឌ្ឍន៍ អតិថិជនសាជីវកម្ម និងអ្នកផ្គត់ផ្គង់វត្ថុធាតុដើមសំខាន់ៗ។",
@@ -1192,7 +1192,7 @@ const KM: Record<string, string> = {
     "តម្រូវការលើក ឬសមត្ថភាព និងការងារដែលគ្រឿងចក្រនឹងធ្វើ។",
 
   // Quality & HSE Page
-  "Tested at every stage, built safely": "ត្រួតពិនិត្យគ្រប់ដំណាក់កាល សាងសង់ប្រកបដោយសុវត្ថិភាព",
+  "Quality Controlled. Safety First.": "ត្រួតពិនិត្យគុណភាព។ សុវត្ថិភាពជាចម្បង។",
   "Our approach": "វិធីសាស្ត្ររបស់យើង",
   "Our operations are supported by strict quality control and a clear HSE commitment, from certified materials and calibrated equipment to documented mix designs and laboratory-verified results on every project.":
     "ប្រតិបត្តិការរបស់យើងត្រូវបានគាំទ្រដោយការត្រួតពិនិត្យគុណភាពយ៉ាងម៉ត់ចត់ និងការប្តេជ្ញាចិត្តច្បាស់លាស់លើសុវត្ថិភាព ចាប់ពីវត្ថុធាតុដើមមានវិញ្ញាបនបត្រ និងឧបករណ៍ដែលបានក្រិតត្រឹមត្រូវ រហូតដល់រូបមន្តលាយមានឯកសារច្បាស់លាស់ និងលទ្ធផលតេស្តមន្ទីរពិសោធន៍លើគ្រប់គម្រោង។",
@@ -1254,17 +1254,17 @@ const KM: Record<string, string> = {
   "Quality documents": "ឯកសារគុណភាព",
   "Mix designs & certification": "រូបមន្តលាយបេតុង និងវិញ្ញាបនបត្រ",
   "The mix designs behind every grade, and the licences, certificates and company profile that procurement and tender teams ask for.":
-    "រូបមន្តលាយបេតុងសម្រាប់គ្រប់កម្រិត ព្រមទាំងអាជ្ញាប័ណ្ណ វិញ្ញាបនបត្រ និងប្រវត្តិរូបក្រុមហ៊ុន ដែលក្រុមលទ្ធកម្ម និងគណៈកម្មការដេញថ្លៃត្រូវការ។",
+    "រូបមន្តលាយបេតុងសម្រាប់គ្រប់កម្រិត ព្រមទាំងអាជ្ញាប័ណ្ណ វិញ្ញាបនបត្រ និងឯកសារណែនាំក្រុមហ៊ុន ដែលក្រុមលទ្ធកម្ម និងគណៈកម្មការដេញថ្លៃត្រូវការ។",
   "Registration, licences and our company profile for procurement teams and tender reviewers, available on request.":
-    "ការចុះបញ្ជីពាណិជ្ជកម្ម អាជ្ញាប័ណ្ណ និងប្រវត្តិរូបក្រុមហ៊ុនសម្រាប់ក្រុមលទ្ធកម្ម និងគណៈកម្មការដេញថ្លៃ អាចផ្តល់ជូនតាមការស្នើសុំ។",
+    "ការចុះបញ្ជីពាណិជ្ជកម្ម អាជ្ញាប័ណ្ណ និងឯកសារណែនាំក្រុមហ៊ុនសម្រាប់ក្រុមលទ្ធកម្ម និងគណៈកម្មការដេញថ្លៃ អាចផ្តល់ជូនតាមការស្នើសុំ។",
   "Business licence & registration": "វិញ្ញាបនបត្រចុះបញ្ជីពាណិជ្ជកម្ម",
   "Ministry of Commerce": "ក្រសួងពាណិជ្ជកម្ម",
   "Construction licence": "អាជ្ញាប័ណ្ណសាងសង់",
   "Ministry of Land Management, Urban Planning and Construction": "ក្រសួងរៀបចំដែនដី នគរូបនីយកម្ម និងសំណង់",
   "Tax registration (VAT) certificate": "វិញ្ញាបនបត្រចុះបញ្ជីពន្ធដារ (អាករលើតម្លៃបន្ថែម)",
   "General Department of Taxation": "អគ្គនាយកដ្ឋានពន្ធដារ",
-  "Company profile": "ប្រវត្តិរូបក្រុមហ៊ុន (Company Profile)",
-  "BCE Corporate Profile 2026": "ប្រវត្តិរូបក្រុមហ៊ុន BCE ឆ្នាំ ២០២៦",
+  "Company profile": "ឯកសារណែនាំក្រុមហ៊ុន (Company Profile)",
+  "BCE Corporate Profile 2026": "ឯកសារណែនាំក្រុមហ៊ុន BCE ឆ្នាំ ២០២៦",
 
   // Quote Page
   "Tell us about your project. We’ll come back with a quotation.": "ប្រាប់យើងអំពីគម្រោងរបស់អ្នក។ យើងនឹងផ្ដល់ជូនសម្រង់តម្លៃយ៉ាងឆាប់រហ័ស។",

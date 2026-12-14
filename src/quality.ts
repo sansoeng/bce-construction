@@ -3,7 +3,7 @@
  *
  * Every headline, paragraph, certificate row, concrete grade, fleet figure and
  * photo on `/quality` lives here. The bundled defaults render first; Cloudflare
- * D1 then replaces them at runtime through `contentStore`, so the admin console
+ * the API then replaces them at runtime through `contentStore`, so the admin console
  * edits the live page without a deploy.
  *
  * The retired Technical Capabilities page merged into this one, so its quality
@@ -127,7 +127,7 @@ export type QualityContent = {
 export const DEFAULT_QUALITY: QualityContent = {
   cover: {
     label: "Quality, capability & HSE",
-    title: "Tested at every stage, built safely",
+    title: "Quality Controlled. Safety First.",
     image: "/Image/bce/photos/road-crew.webp",
     imageAlt: "BCE site crew in protective equipment placing and finishing concrete",
   },
@@ -394,7 +394,7 @@ export const DEFAULT_QUALITY: QualityContent = {
       { title: "Laboratory testing", subtitle: "Slump, compressive strength and material testing", image: "/Image/bce/fleet/08-lab.jpg" },
     ],
     ctaLabel: "Hire our equipment",
-    ctaHref: "/quote?service=equipment-rental",
+    ctaHref: "/contact?service=equipment-rental",
   },
   documents: {
     label: "Quality documents",

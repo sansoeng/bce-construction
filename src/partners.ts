@@ -71,8 +71,8 @@ export const DEFAULT_PARTNERS: PartnersContent = {
   groups: [
     {
       id: "government",
-      label: "Government & public sector",
-      shortLabel: "Government & public sector",
+      label: "Government Agencies & Public Institutions",
+      shortLabel: "Government",
       tag: "Government",
       note: "Public institutions · Authorities · Government projects",
       items: [
@@ -96,7 +96,7 @@ export const DEFAULT_PARTNERS: PartnersContent = {
     },
     {
       id: "clients",
-      label: "Contractors, partners & corporate clients",
+      label: "Contractors, Partners & Key Clients",
       shortLabel: "Clients",
       tag: "Clients",
       note: "Contractors · Development & strategic partners · Corporate clients",
@@ -167,7 +167,7 @@ export const DEFAULT_PARTNERS: PartnersContent = {
 };
 
 /**
- * Approved artwork by name. D1 stores the partner groups as a whole array, so a document saved before a logo existed
+ * Approved artwork by name. The API stores the partner groups as a whole array, so a document saved before a logo existed
  * (or an older row using the short names) would otherwise hide it. The Khmer names are included because the overlay
  * translates the government list before the applier runs.
  */

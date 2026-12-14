@@ -23,7 +23,7 @@
         "hero": {
           "slides": [
             {
-              "label": "BCE in brief",
+              "label": "BCE in Brief",
               "titleLines": [
                 "Building on strength.",
                 "Delivering with trust."
@@ -37,12 +37,12 @@
               "position": "50% 45%"
             },
             {
-              "label": "Ready-mix concrete",
+              "label": "Ready-Mix Concrete Supply",
               "titleLines": [
                 "Concrete batched",
                 "to specification."
               ],
-              "ctaLabel": "Ready-mix concrete",
+              "ctaLabel": "Ready-Mix Concrete",
               "ctaHref": "/business/ready-mix-concrete",
               "image": "/Image/bce/site/hero-slide-02.webp",
               "alt": "BCE computerized batching plant, aggregate hoppers and cement silos in Battambang",
@@ -51,12 +51,12 @@
               "position": "50% 50%"
             },
             {
-              "label": "Foundation piling",
+              "label": "Foundation Piling",
               "titleLines": [
                 "Foundations built",
-                "to hold."
+                "for strength."
               ],
-              "ctaLabel": "Foundation piling",
+              "ctaLabel": "Foundation Piling",
               "ctaHref": "/business/piling",
               "image": "/Image/bce/site/hero-slide-03.webp",
               "alt": "BCE hydraulic piling rigs and crew installing reinforced concrete piles on site",
@@ -65,15 +65,43 @@
               "position": "50% 55%"
             },
             {
-              "label": "Project delivery",
+              "label": "Civil Construction",
               "titleLines": [
-                "Delivered across",
-                "Cambodia."
+                "Civil works built",
+                "to last."
               ],
-              "ctaLabel": "See our projects",
-              "ctaHref": "/projects",
-              "image": "/Image/bce/site/hero-slide-04.webp",
-              "alt": "Aerial view of BCE boom pumps delivering concrete across a major Cambodian infrastructure site",
+              "ctaLabel": "Civil Construction",
+              "ctaHref": "/business/construction",
+              "image": "/Image/bce/site/bd-const-hero.webp",
+              "alt": "Aerial view of the completed NASLA academic complex constructed by BCE",
+              "video": "",
+              "poster": "",
+              "position": "50% 50%"
+            },
+            {
+              "label": "Concrete Slab Works",
+              "titleLines": [
+                "Slabs placed",
+                "to specification."
+              ],
+              "ctaLabel": "Concrete Slab Works",
+              "ctaHref": "/business/concrete-slab-works",
+              "image": "/Image/bce/site/bd-slab-hero.webp",
+              "alt": "BCE boom pump and crew placing and finishing a large industrial concrete slab",
+              "video": "",
+              "poster": "",
+              "position": "50% 50%"
+            },
+            {
+              "label": "Truck & Equipment Rental",
+              "titleLines": [
+                "Our own fleet,",
+                "ready to mobilise."
+              ],
+              "ctaLabel": "Truck & Equipment Rental",
+              "ctaHref": "/business/equipment-rental",
+              "image": "/Image/bce/site/bd-rental-hero.webp",
+              "alt": "BCE dual boom pumps and concrete mixer trucks mobilised on a project site",
               "video": "",
               "poster": "",
               "position": "50% 50%"
@@ -302,8 +330,8 @@
           "image": "/Image/bce/site/quote-plant-banner.webp",
           "title": "Planning a project? Request a quotation.",
           "text": "Tell us your site, scope and schedule for ready-mix concrete, piling, construction, slab works or equipment rental. Our engineers will send a clear quotation from our own plants and fleet.",
-          "ctaLabel": "Request a quotation",
-          "ctaHref": "/quote"
+          "ctaLabel": "Contact us",
+          "ctaHref": "/contact"
         },
         "footer": {
           "columns": [
@@ -315,7 +343,7 @@
                   "href": "#"
                 },
                 {
-                  "label": "About BCE",
+                  "label": "About BCE., Ltd.",
                   "href": "/about"
                 },
                 {
@@ -386,10 +414,6 @@
               "title": "Work with us",
               "links": [
                 {
-                  "label": "Request a quote",
-                  "href": "/quote"
-                },
-                {
                   "label": "Careers & Recruitment",
                   "href": "/careers"
                 },
@@ -399,15 +423,15 @@
                 },
                 {
                   "label": "Hire our equipment",
-                  "href": "/quote?service=equipment-rental"
+                  "href": "/contact?service=equipment-rental"
                 }
               ]
             }
           ],
           "enquiryTitle": "Talk to us about your project",
           "enquiryText": "Tell us your site, scope and schedule. Our engineers will review it and come back with a clear, detailed quotation, supplied from our own plants and fleet.",
-          "primaryLabel": "Request a quote",
-          "primaryHref": "/quote",
+          "primaryLabel": "Contact us",
+          "primaryHref": "/contact",
           "callLabel": "Call for a Quotation",
           "officeTitle": "Battambang · Head office",
           "hotlinesLabel": "Sales & Quotations Hotlines",
@@ -445,7 +469,7 @@
               "alt": "ទិដ្ឋភាពពីលើរោងចក្រលាយបេតុងរបស់ BCE នៅបាត់ដំបង"
             },
             {
-              "label": "បេតុងលាយស្រេច",
+              "label": "ការផ្គត់ផ្គង់បេតុងលាយស្រេច",
               "titleLines": [
                 "បេតុងលាយតាម",
                 "លក្ខណៈបច្ចេកទេស។"
@@ -454,28 +478,46 @@
               "alt": "ស៊ីឡូរោងចក្រលាយបេតុងរបស់ BCE មើលពីលើ"
             },
             {
-              "label": "ការបោះសសរស្ដម្ភគ្រឹះ",
+              "label": "ការងារបុកសសរគ្រឹះ និងខួងគ្រឹះ",
               "titleLines": [
                 "គ្រឹះសាងសង់ឡើង",
-                "ដើម្បីទ្រទ្រង់។"
+                "ដើម្បីភាពរឹងមាំ។"
               ],
               "ctaLabel": "ការបោះសសរស្ដម្ភគ្រឹះ",
               "alt": "ម៉ាស៊ីនបោះសសរស្ដម្ភធារាសាស្ត្រកំពុងដំណើរការក្បែររថយន្តលាយបេតុង"
             },
             {
-              "label": "ការប្រគល់គម្រោង",
+              "label": "សំណង់ស៊ីវិល",
               "titleLines": [
-                "ប្រគល់ជូនទូទាំង",
-                "ប្រទេសកម្ពុជា។"
+                "សំណង់ស៊ីវិលកសាង",
+                "ដើម្បីយូរអង្វែង។"
               ],
-              "ctaLabel": "មើលគម្រោងរបស់យើង",
-              "alt": "វិស្វកររបស់ BCE ឈរលើកម្រាលបេតុងអារម៉េ"
+              "ctaLabel": "សំណង់ស៊ីវិល",
+              "alt": "ទិដ្ឋភាពពីលើអគារសិក្សា NASLA ដែលសាងសង់ដោយ BCE"
+            },
+            {
+              "label": "ការងារចាក់សាប",
+              "titleLines": [
+                "កម្រាលបេតុងចាក់",
+                "តាមលក្ខណៈបច្ចេកទេស។"
+              ],
+              "ctaLabel": "ការងារចាក់សាប",
+              "alt": "រថយន្តបូមបេតុង និងក្រុមការងាររបស់ BCE កំពុងចាក់ និងរលោងកម្រាលបេតុងឧស្សាហកម្មធំ"
+            },
+            {
+              "label": "ការជួលរថយន្ត និងគ្រឿងចក្រ",
+              "titleLines": [
+                "កងរថយន្តផ្ទាល់ខ្លួន",
+                "ត្រៀមដាក់ពង្រាយ។"
+              ],
+              "ctaLabel": "ការជួលរថយន្ត និងគ្រឿងចក្រ",
+              "alt": "រថយន្តបូមបេតុង និងរថយន្តលាយបេតុងរបស់ BCE ឈរត្រៀមនៅការដ្ឋានសំណង់"
             }
           ],
           "imageAlt": "",
-          "newsKicker": "ប្រវត្តិរូបក្រុមហ៊ុន",
-          "newsTitle": "ទាញយកប្រវត្តិរូបក្រុមហ៊ុន BCE ឆ្នាំ ២០២៦",
-          "newsAlt": "ប្រវត្តិរូបក្រុមហ៊ុន BCE"
+          "newsKicker": "ឯកសារណែនាំក្រុមហ៊ុន",
+          "newsTitle": "ទាញយកឯកសារណែនាំក្រុមហ៊ុន BCE ឆ្នាំ ២០២៦",
+          "newsAlt": "ឯកសារណែនាំក្រុមហ៊ុន BCE"
         },
         "about": {
           "imageAlt": "ព័ត៌មានលម្អិតស្ថាបត្យកម្ម BCE",
@@ -786,9 +828,6 @@
               "title": "សហការជាមួយយើង",
               "links": [
                 {
-                  "label": "ស្នើសុំសម្រង់តម្លៃ"
-                },
-                {
                   "label": "ឱកាសការងារ & ជ្រើសរើសបុគ្គលិក"
                 },
                 {
@@ -829,8 +868,8 @@
         "groups": [
           {
             "id": "government",
-            "label": "Government & public sector",
-            "shortLabel": "Government & public sector",
+            "label": "Government Agencies & Public Institutions",
+            "shortLabel": "Government",
             "tag": "Government",
             "note": "Public institutions · Authorities · Government projects",
             "items": [
@@ -898,7 +937,7 @@
           },
           {
             "id": "clients",
-            "label": "Contractors, partners & corporate clients",
+            "label": "Contractors, Partners & Key Clients",
             "shortLabel": "Clients",
             "tag": "Clients",
             "note": "Contractors · Development & strategic partners · Corporate clients",
@@ -1092,15 +1131,15 @@
       "km": {
         "kicker": "អតិថិជន និងដៃគូ",
         "titleLines": [
-          "ទំនាក់ទំនងរឹងមាំ។",
-          "ជោគជ័យរួមគ្នា។"
+          "ទំនាក់ទំនងល្អ",
+          "នាំមកនូវភាពជោគជ័យរួមគ្នា។"
         ],
         "intro": "BCE បានកសាងទំនាក់ទំនងការងាររយៈពេលវែងជាមួយវិស័យសាធារណៈ និងឯកជនទូទាំងប្រទេសកម្ពុជា។ បណ្តាញរបស់យើងរួមមាន ស្ថាប័នរដ្ឋាភិបាល និងសាធារណៈ ក្រុមហ៊ុនម៉ៅការ ដៃគូអភិវឌ្ឍន៍ និងយុទ្ធសាស្ត្រ អតិថិជនសាជីវកម្ម និងអ្នកផ្គត់ផ្គង់សំខាន់ៗ ដែលរួមចំណែកដល់ការអនុវត្តគម្រោង និងសេវាកម្មរបស់យើងដោយជោគជ័យ។",
-        "registerNote": "បញ្ជីពេញលេញ ដូចដែលបានចេញផ្សាយក្នុងប្រវត្តិរូបក្រុមហ៊ុន BCE ២០២៦។",
-        "footnote": "អង្គភាព និងបុគ្គលដែលបានចុះក្នុងប្រវត្តិរូបក្រុមហ៊ុន BCE ២០២៦។ ឈ្មោះ និងសញ្ញាសម្គាល់ជាកម្មសិទ្ធិរបស់ម្ចាស់រៀងៗខ្លួន។",
+        "registerNote": "បញ្ជីលម្អិត ដូចមានបង្ហាញក្នុងឯកសារណែនាំក្រុមហ៊ុន BCE ឆ្នាំ២០២៦។",
+        "footnote": "អង្គភាព និងបុគ្គលដែលបានចុះក្នុងឯកសារណែនាំក្រុមហ៊ុន BCE ២០២៦។ ឈ្មោះ និងសញ្ញាសម្គាល់ជាកម្មសិទ្ធិរបស់ម្ចាស់រៀងៗខ្លួន។",
         "groups": [
           {
-            "label": "រដ្ឋាភិបាល និងវិស័យសាធារណៈ",
+            "label": "ស្ថាប័នរដ្ឋ និងគ្រឹះស្ថានសាធារណៈ",
             "shortLabel": "រដ្ឋាភិបាល",
             "tag": "រដ្ឋាភិបាល",
             "note": "ស្ថាប័នសាធារណៈ · អាជ្ញាធរ · គម្រោងរដ្ឋាភិបាល",
@@ -1156,13 +1195,13 @@
             ]
           },
           {
-            "label": "ក្រុមហ៊ុនម៉ៅការ ដៃគូ និងអតិថិជនសាជីវកម្ម",
+            "label": "អ្នកម៉ៅការ ដៃគូ និងអតិថិជនសំខាន់ៗ",
             "shortLabel": "អតិថិជន",
             "tag": "អតិថិជន",
             "note": "ក្រុមហ៊ុនម៉ៅការ · ដៃគូអភិវឌ្ឍន៍ និងយុទ្ធសាស្ត្រ · អតិថិជនសាជីវកម្ម"
           },
           {
-            "label": "អ្នកផ្គត់ផ្គង់សំខាន់",
+            "label": "អ្នកផ្គត់ផ្គង់សំខាន់ៗ",
             "shortLabel": "អ្នកផ្គត់ផ្គង់",
             "tag": "អ្នកផ្គត់ផ្គង់",
             "note": "វត្ថុធាតុដើម · ឧបករណ៍ · ការគាំទ្រប្រតិបត្តិការ"
@@ -1178,7 +1217,7 @@
       "data": {
         "cover": {
           "label": "Quality, capability & HSE",
-          "title": "Tested at every stage, built safely",
+          "title": "Quality Controlled. Safety First.",
           "image": "/Image/bce/photos/road-crew.webp",
           "imageAlt": "BCE site crew in protective equipment placing and finishing concrete"
         },
@@ -1635,7 +1674,7 @@
             }
           ],
           "ctaLabel": "Hire our equipment",
-          "ctaHref": "/quote?service=equipment-rental"
+          "ctaHref": "/contact?service=equipment-rental"
         },
         "documents": {
           "label": "Quality documents",
@@ -1726,7 +1765,7 @@
       "km": {
         "cover": {
           "label": "គុណភាព សមត្ថភាព និង HSE",
-          "title": "តេស្តគ្រប់ដំណាក់កាល សាងសង់ដោយសុវត្ថិភាព",
+          "title": "ត្រួតពិនិត្យគុណភាព។ សុវត្ថិភាពជាចម្បង។",
           "imageAlt": "ក្រុមការងារការដ្ឋាន BCE ក្នុងឧបករណ៍ការពារខ្លួន កំពុងចាក់ និងបញ្ចប់បេតុង"
         },
         "intro": {
@@ -2134,7 +2173,7 @@
       "data": {
         "cover": {
           "label": "Who we are",
-          "title": "About BCE",
+          "title": "About BCE., Ltd.",
           "image": "/Image/bce/site/quote-plant-banner.webp",
           "imageAlt": "BCE batching plant silos and graded aggregate yard in Battambang"
         },
@@ -2369,12 +2408,12 @@
       "km": {
         "cover": {
           "label": "យើងជានរណា",
-          "title": "អំពី BCE",
+          "title": "អំពី BCE., Ltd.",
           "imageAlt": "ទិដ្ឋភាពពីលើនៃរោងចក្រលាយបេតុង និងលានគរថ្ម និងខ្សាច់របស់ BCE"
         },
         "intro": {
           "text": "ក្រុមហ៊ុន បាត់ដំបង ខនស្ត្រាក់សិន អេន អេនជីនារីង ខូអិលធីឌី (BCE) ជាក្រុមហ៊ុនសំណង់ បេតុង ការបោះសសរស្ដម្ភ និងវិស្វកម្ម ដែលមានមូលដ្ឋាននៅខេត្តបាត់ដំបង ដោយផ្គត់ផ្គង់បេតុងលាយស្រេច ការបោះសសរស្ដម្ភបេតុងអារម៉េ និងសំណង់ស៊ីវិល ដល់គម្រោងនានាទូទាំងកម្ពុជា ជាមួយរោងចក្រ កងគ្រឿងចក្រ និងក្រុមការងារ ៧១ នាក់ផ្ទាល់ខ្លួន។",
-          "primaryLabel": "ទាញយកប្រវត្តិរូបក្រុមហ៊ុន (PDF)",
+          "primaryLabel": "ទាញយកឯកសារណែនាំក្រុមហ៊ុន (PDF)",
           "secondaryLabel": "មើលឯកសារ និងធនធានទាំងអស់"
         },
         "message": {
@@ -4383,9 +4422,9 @@
         "downloadUrl": "/assets/BCE_Corporate_Profile_2026_web.pdf"
       },
       "km": {
-        "title": "ប្រវត្តិរូបក្រុមហ៊ុន BCE ឆ្នាំ ២០២៦",
-        "categoryLabel": "ប្រវត្តិរូបក្រុមហ៊ុន",
-        "description": "ប្រវត្តិរូបក្រុមហ៊ុនផ្លូវការរបស់ BCE ចំនួន ៥៥ ទំព័រ៖ សាររបស់ប្រធានក្រុមហ៊ុន ស្ថិតិក្រុមហ៊ុន ចំណុចសំខាន់ៗ អាជីវកម្មស្នូល កងគ្រឿងចក្រ តំបន់ប្រតិបត្តិការ មន្ទីរពិសោធន៍ និងការត្រួតពិនិត្យគុណភាព សុខភាព សុវត្ថិភាព និងបរិស្ថាន (HSE) បទពិសោធន៍គម្រោង អតិថិជន និងដៃគូ ព្រមទាំងឧបសម្ព័ន្ធអាជ្ញាប័ណ្ណ និងវិញ្ញាបនបត្រ។",
+        "title": "ឯកសារណែនាំក្រុមហ៊ុន BCE ឆ្នាំ ២០២៦",
+        "categoryLabel": "ឯកសារណែនាំក្រុមហ៊ុន",
+        "description": "ឯកសារណែនាំក្រុមហ៊ុនផ្លូវការរបស់ BCE ចំនួន ៥៥ ទំព័រ៖ សាររបស់ប្រធានក្រុមហ៊ុន ស្ថិតិក្រុមហ៊ុន ចំណុចសំខាន់ៗ អាជីវកម្មស្នូល កងគ្រឿងចក្រ តំបន់ប្រតិបត្តិការ មន្ទីរពិសោធន៍ និងការត្រួតពិនិត្យគុណភាព សុខភាព សុវត្ថិភាព និងបរិស្ថាន (HSE) បទពិសោធន៍គម្រោង អតិថិជន និងដៃគូ ព្រមទាំងឧបសម្ព័ន្ធអាជ្ញាប័ណ្ណ និងវិញ្ញាបនបត្រ។",
         "id": "bce-corporate-profile"
       }
     },

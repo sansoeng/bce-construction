@@ -2,7 +2,7 @@
  * Homepage content.
  *
  * Every headline, paragraph, figure, button label and photo on the home page
- * lives here. The bundled defaults render first; Cloudflare D1 then replaces
+ * lives here. The bundled defaults render first; the API then replaces
  * them at runtime through `contentStore`, so the admin console edits the live
  * page without a deploy. Nested objects are replaced as a whole on each
  * bootstrap, and the page remounts (main.tsx keys on the content version).
@@ -150,7 +150,7 @@ export const DEFAULT_HOMEPAGE: HomepageContent = {
   hero: {
     slides: [
       {
-        label: "BCE in brief",
+        label: "BCE in Brief",
         titleLines: ["Building on strength.", "Delivering with trust."],
         ctaLabel: "Explore our business",
         ctaHref: "/businesses",
@@ -161,9 +161,9 @@ export const DEFAULT_HOMEPAGE: HomepageContent = {
         position: "50% 45%",
       },
       {
-        label: "Ready-mix concrete",
+        label: "Ready-Mix Concrete Supply",
         titleLines: ["Concrete batched", "to specification."],
-        ctaLabel: "Ready-mix concrete",
+        ctaLabel: "Ready-Mix Concrete",
         ctaHref: "/business/ready-mix-concrete",
         image: "/Image/bce/site/hero-slide-02.webp",
         alt: "BCE computerized batching plant, aggregate hoppers and cement silos in Battambang",
@@ -172,9 +172,9 @@ export const DEFAULT_HOMEPAGE: HomepageContent = {
         position: "50% 50%",
       },
       {
-        label: "Foundation piling",
-        titleLines: ["Foundations built", "to hold."],
-        ctaLabel: "Foundation piling",
+        label: "Foundation Piling",
+        titleLines: ["Foundations built", "for strength."],
+        ctaLabel: "Foundation Piling",
         ctaHref: "/business/piling",
         image: "/Image/bce/site/hero-slide-03.webp",
         alt: "BCE hydraulic piling rigs and crew installing reinforced concrete piles on site",
@@ -183,12 +183,34 @@ export const DEFAULT_HOMEPAGE: HomepageContent = {
         position: "50% 55%",
       },
       {
-        label: "Project delivery",
-        titleLines: ["Delivered across", "Cambodia."],
-        ctaLabel: "See our projects",
-        ctaHref: "/projects",
-        image: "/Image/bce/site/hero-slide-04.webp",
-        alt: "Aerial view of BCE boom pumps delivering concrete across a major Cambodian infrastructure site",
+        label: "Civil Construction",
+        titleLines: ["Civil works built", "to last."],
+        ctaLabel: "Civil Construction",
+        ctaHref: "/business/construction",
+        image: "/Image/bce/site/bd-const-hero.webp",
+        alt: "Aerial view of the completed NASLA academic complex constructed by BCE",
+        video: "",
+        poster: "",
+        position: "50% 50%",
+      },
+      {
+        label: "Concrete Slab Works",
+        titleLines: ["Slabs placed", "to specification."],
+        ctaLabel: "Concrete Slab Works",
+        ctaHref: "/business/concrete-slab-works",
+        image: "/Image/bce/site/bd-slab-hero.webp",
+        alt: "BCE boom pump and crew placing and finishing a large industrial concrete slab",
+        video: "",
+        poster: "",
+        position: "50% 50%",
+      },
+      {
+        label: "Truck & Equipment Rental",
+        titleLines: ["Our own fleet,", "ready to mobilise."],
+        ctaLabel: "Truck & Equipment Rental",
+        ctaHref: "/business/equipment-rental",
+        image: "/Image/bce/site/bd-rental-hero.webp",
+        alt: "BCE dual boom pumps and concrete mixer trucks mobilised on a project site",
         video: "",
         poster: "",
         position: "50% 50%",
@@ -301,8 +323,8 @@ export const DEFAULT_HOMEPAGE: HomepageContent = {
     image: "/Image/bce/site/quote-plant-banner.webp",
     title: "Planning a project? Request a quotation.",
     text: "Tell us your site, scope and schedule for ready-mix concrete, piling, construction, slab works or equipment rental. Our engineers will send a clear quotation from our own plants and fleet.",
-    ctaLabel: "Request a quotation",
-    ctaHref: "/quote",
+    ctaLabel: "Contact us",
+    ctaHref: "/contact",
   },
   footer: {
     columns: [
@@ -310,7 +332,7 @@ export const DEFAULT_HOMEPAGE: HomepageContent = {
         title: "Company",
         links: [
           { label: "Home", href: "#" },
-          { label: "About BCE", href: "/about" },
+          { label: "About BCE., Ltd.", href: "/about" },
           { label: "Projects", href: "/projects" },
           { label: "Blog & Insights", href: "/blog" },
           { label: "Coverage", href: "/coverage" },
@@ -333,18 +355,17 @@ export const DEFAULT_HOMEPAGE: HomepageContent = {
       {
         title: "Work with us",
         links: [
-          { label: "Request a quote", href: "/quote" },
           { label: "Careers & Recruitment", href: "/careers" },
           { label: "Contact us", href: "/contact" },
-          { label: "Hire our equipment", href: "/quote?service=equipment-rental" },
+          { label: "Hire our equipment", href: "/contact?service=equipment-rental" },
         ],
       },
     ],
     enquiryTitle: "Talk to us about your project",
     enquiryText:
       "Tell us your site, scope and schedule. Our engineers will review it and come back with a clear, detailed quotation, supplied from our own plants and fleet.",
-    primaryLabel: "Request a quote",
-    primaryHref: "/quote",
+    primaryLabel: "Contact us",
+    primaryHref: "/contact",
     callLabel: "Call for a Quotation",
     officeTitle: "Battambang · Head office",
     hotlinesLabel: "Sales & Quotations Hotlines",
@@ -365,7 +386,7 @@ registerContentType("homepage", (items) => {
   const first = items[0];
   if (!first || typeof first !== "object" || Array.isArray(first)) return;
   const merged = mergeDefaults(DEFAULT_HOMEPAGE, first);
-  // D1 still carries the original long quote paragraph; replace the exact legacy sentence with the shorter one.
+  // The API still carries the original long quote paragraph; replace the exact legacy sentence with the shorter one.
   if (merged.quote.text === LEGACY_QUOTE_TEXT) merged.quote.text = SUMMARY_QUOTE_TEXT;
   Object.assign(homepage, merged);
 }, DEFAULT_HOMEPAGE);
