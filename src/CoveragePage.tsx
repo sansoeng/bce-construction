@@ -89,17 +89,6 @@ function useInView<T extends Element>(threshold = 0.2) {
   return [ref, inView] as const;
 }
 
-// The eight fleet categories as an auto-advancing slider inside the usual split media frame.
-const FLEET_SLIDES = [
-  { src: "/Image/bce/site/biz-ready-mix.webp", alt: "BCE batching plant with silos and a mixer truck loading" },
-  { src: "/Image/bce/site/bd-rental-mixer.webp", alt: "BCE concrete mixer truck" },
-  { src: "/Image/bce/site/fleet-pump.webp", alt: "BCE concrete boom pump placing concrete" },
-  { src: "/Image/bce/site/fleet-piling.webp", alt: "BCE piling rig driving piles" },
-  { src: "/Image/bce/site/fleet-loader.webp", alt: "BCE wheel loader" },
-  { src: "/Image/bce/site/fleet-crane-truck.webp", alt: "BCE crane truck lifting on site" },
-  { src: "/Image/bce/site/fleet-tower-crane.webp", alt: "BCE tower crane" },
-  { src: "/Image/bce/site/fleet-lift.webp", alt: "BCE material hoist on a construction site" },
-];
 
 
 // The map, in the shared province coordinate space, padded so the country never touches the frame edge. It is drawn as
@@ -175,6 +164,10 @@ export default function CoveragePage() {
   const [active, setActive] = useState(0);
 
   const copy = homepage.coverage;
+  const fleetSlides = quality.fleet.rows.map((row) => ({
+    src: row.image || "/Image/bce/site/biz-ready-mix.webp",
+    alt: row.label,
+  }));
   const sel = items[active];
   const isHQ = sel.name === HQ;
 
@@ -299,9 +292,9 @@ export default function CoveragePage() {
             id="fleet"
             kicker="Equipment & fleet"
             title={copy.story[3].label}
-            image={FLEET_SLIDES[0].src}
-            alt={FLEET_SLIDES[0].alt}
-            images={FLEET_SLIDES}
+            image={fleetSlides[0]?.src}
+            alt={fleetSlides[0]?.alt}
+            images={fleetSlides}
             copy={[copy.story[3].lead]}
             reverse
           >

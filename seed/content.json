@@ -1585,42 +1585,50 @@
             {
               "label": "Batching plants",
               "value": "04  /  70 m³/hr each",
-              "note": "70 m³/hr each"
+              "note": "70 m³/hr each",
+              "image": "/Image/bce/site/biz-ready-mix.webp"
             },
             {
               "label": "Mixer trucks",
               "value": "41",
-              "note": "13 provinces + Phnom Penh"
+              "note": "13 provinces + Phnom Penh",
+              "image": "/Image/bce/site/bd-rental-mixer.webp"
             },
             {
               "label": "Pump trucks",
               "value": "08",
-              "note": "Placing and boom pumps"
+              "note": "Placing and boom pumps",
+              "image": "/Image/bce/site/fleet-pump.webp"
             },
             {
               "label": "Piling rigs",
               "value": "07",
-              "note": "Bore and hammer rigs"
+              "note": "Bore and hammer rigs",
+              "image": "/Image/bce/site/fleet-piling.webp"
             },
             {
               "label": "Wheel loaders",
               "value": "07",
-              "note": "Loading and material handling"
+              "note": "Loading and material handling",
+              "image": "/Image/bce/site/fleet-loader.webp"
             },
             {
               "label": "Crane trucks",
               "value": "06",
-              "note": "Lifting on site"
+              "note": "Lifting on site",
+              "image": "/Image/bce/site/fleet-crane-truck.webp"
             },
             {
               "label": "Tower cranes",
               "value": "08",
-              "note": "High-rise construction"
+              "note": "High-rise construction",
+              "image": "/Image/bce/site/fleet-tower-crane.webp"
             },
             {
               "label": "Lifts",
               "value": "07",
-              "note": "Work at height"
+              "note": "Work at height",
+              "image": "/Image/bce/site/fleet-lift.webp"
             }
           ],
           "galleryLabel": "Fleet gallery",
@@ -1643,14 +1651,14 @@
               "image": "/Image/bce/fleet/02-pump.jpg"
             },
             {
-              "title": "Wheel loaders",
-              "subtitle": "07 · Loading and material handling",
-              "image": "/Image/bce/fleet/04-loader.jpg"
-            },
-            {
               "title": "Piling rigs",
               "subtitle": "07 · Bore and hammer rigs",
               "image": "/Image/bce/fleet/05-piling.jpg"
+            },
+            {
+              "title": "Wheel loaders",
+              "subtitle": "07 · Loading and material handling",
+              "image": "/Image/bce/fleet/04-loader.jpg"
             },
             {
               "title": "Crane trucks",

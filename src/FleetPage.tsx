@@ -111,7 +111,7 @@ export default function FleetPage() {
           ...fleet.rows.map((row, index) => ({
             title: row.label,
             subtitle: `${row.value}${row.note && !row.value.includes(row.note) ? ` · ${row.note}` : ""}`,
-            image: FLEET_PHOTOS[index] || "/Image/bce/site/biz-ready-mix.webp",
+            image: row.image || FLEET_PHOTOS[index] || "/Image/bce/site/biz-ready-mix.webp",
           })),
           {
             title: translate("Laboratory testing"),

@@ -579,6 +579,7 @@ export const SCHEMAS: Record<string, ContentSchema> = {
         { key: "label", label: "Label", type: "text" },
         { key: "value", label: "Count / capacity", type: "text" },
         { key: "note", label: "Subtitle", type: "text" },
+        { key: "image", label: "Photo", type: "image" },
       ] },
       { key: "jobsLabel", label: "Jobs label", type: "text" },
       { key: "jobsTitle", label: "Jobs heading", type: "text", wide: true },

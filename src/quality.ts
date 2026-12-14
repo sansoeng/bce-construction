@@ -96,7 +96,7 @@ export type QualityContent = {
     maintenanceLabel: string;
     maintenanceTitle: string;
     maintenance: { icon: string; title: string; text: string }[];
-    rows: { label: string; value: string; note: string }[];
+    rows: { label: string; value: string; note: string; image?: string }[];
     galleryLabel?: string;
     galleryTitle?: string;
     galleryLead?: string;
@@ -370,14 +370,14 @@ export const DEFAULT_QUALITY: QualityContent = {
       },
     ],
     rows: [
-      { label: "Batching plants", value: "04  /  70 m³/hr each", note: "70 m³/hr each" },
-      { label: "Mixer trucks", value: "41", note: "13 provinces + Phnom Penh" },
-      { label: "Pump trucks", value: "08", note: "Placing and boom pumps" },
-      { label: "Piling rigs", value: "07", note: "Bore and hammer rigs" },
-      { label: "Wheel loaders", value: "07", note: "Loading and material handling" },
-      { label: "Crane trucks", value: "06", note: "Lifting on site" },
-      { label: "Tower cranes", value: "08", note: "High-rise construction" },
-      { label: "Lifts", value: "07", note: "Work at height" },
+      { label: "Batching plants", value: "04  /  70 m³/hr each", note: "70 m³/hr each", image: "/Image/bce/site/biz-ready-mix.webp" },
+      { label: "Mixer trucks", value: "41", note: "13 provinces + Phnom Penh", image: "/Image/bce/site/bd-rental-mixer.webp" },
+      { label: "Pump trucks", value: "08", note: "Placing and boom pumps", image: "/Image/bce/site/fleet-pump.webp" },
+      { label: "Piling rigs", value: "07", note: "Bore and hammer rigs", image: "/Image/bce/site/fleet-piling.webp" },
+      { label: "Wheel loaders", value: "07", note: "Loading and material handling", image: "/Image/bce/site/fleet-loader.webp" },
+      { label: "Crane trucks", value: "06", note: "Lifting on site", image: "/Image/bce/site/fleet-crane-truck.webp" },
+      { label: "Tower cranes", value: "08", note: "High-rise construction", image: "/Image/bce/site/fleet-tower-crane.webp" },
+      { label: "Lifts", value: "07", note: "Work at height", image: "/Image/bce/site/fleet-lift.webp" },
     ],
     galleryLabel: "Fleet gallery",
     galleryTitle: "Every machine in our fleet.",
@@ -386,8 +386,8 @@ export const DEFAULT_QUALITY: QualityContent = {
       { title: "Batching plants", subtitle: "04  /  70 m³/hr each", image: "/Image/bce/fleet/01-batching.jpg" },
       { title: "Mixer trucks", subtitle: "41 · 13 provinces + Phnom Penh", image: "/Image/bce/fleet/03-mixer.jpg" },
       { title: "Pump trucks", subtitle: "08 · Placing and boom pumps", image: "/Image/bce/fleet/02-pump.jpg" },
-      { title: "Wheel loaders", subtitle: "07 · Loading and material handling", image: "/Image/bce/fleet/04-loader.jpg" },
       { title: "Piling rigs", subtitle: "07 · Bore and hammer rigs", image: "/Image/bce/fleet/05-piling.jpg" },
+      { title: "Wheel loaders", subtitle: "07 · Loading and material handling", image: "/Image/bce/fleet/04-loader.jpg" },
       { title: "Crane trucks", subtitle: "06 · Lifting on site", image: "/Image/bce/fleet/06-crane-truck.jpg" },
       { title: "Tower cranes", subtitle: "08 · High-rise construction", image: "/Image/bce/fleet/07-tower-crane.jpg" },
       { title: "Lifts", subtitle: "07 · Work at height", image: "/Image/bce/fleet/09-lift.jpg" },
