@@ -551,8 +551,8 @@ export default function RecruitmentPage() {
                   </button>
                 </div>
               ) : (
-                <ul data-reveal className="reveal mt-4 border-t border-[#111]/10">
-                  {filtered.map((v) => (
+                <ul data-reveal className="reveal">
+                  {filtered.map((v, index) => (
                     <li key={v.id}>
                       <a
                         href={`/careers?job=${v.id}`}
@@ -560,8 +560,9 @@ export default function RecruitmentPage() {
                           event.preventDefault();
                           selectJob(v.id);
                         }}
-                        className="career-row site-bleed site-pad group relative isolate grid grid-cols-1 items-center gap-2 border-b border-[#111]/10 py-5 text-[#111] transition-colors hover:opacity-100 md:grid-cols-12 md:gap-5 md:py-[27px]"
+                        className="career-row site-bleed site-pad group relative isolate grid grid-cols-1 items-center gap-2 py-5 text-[#111] transition-colors hover:opacity-100 md:grid-cols-12 md:gap-5 md:py-[27px]"
                       >
+                        {index % 2 === 1 && <span aria-hidden className="absolute inset-0 -z-20 bg-[#F1F1EF]" />}
                         <span className="career-row-wipe" aria-hidden />
                         <h3 className="text-[16px] font-normal leading-snug tracking-[-0.005em] transition-colors duration-500 group-hover:text-[#F8F8F9] md:col-span-4">
                           {v.title}
@@ -569,8 +570,8 @@ export default function RecruitmentPage() {
                         <span className="text-[13px] leading-snug text-[#111]/55 transition-colors duration-500 group-hover:text-[#F8F8F9]/70 md:col-span-3">
                           {v.location}
                         </span>
-                        <span className="flex items-center md:col-span-3">
-                          <span className="rounded-[4px] bg-[#F1F1EF] px-2.5 py-1 text-[13px] text-[#111]">{v.deadline}</span>
+                        <span className="flex items-center text-[13px] leading-snug text-[#111]/70 transition-colors duration-500 group-hover:text-[#F8F8F9]/80 md:col-span-3">
+                          {v.deadline}
                         </span>
                         <span className="flex items-center justify-between gap-3 md:col-span-2 md:justify-self-end">
                           {isOpen(v) ? (

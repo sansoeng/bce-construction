@@ -328,3 +328,9 @@
   .fx-wipe::after { transition: none; }
   .fx-panel { transition: none; }
 }
+
+/* Careers board: the filter divider runs edge to edge, like the row stripes. */
+.career-page #open-positions > .fx-bar {
+  margin-inline: calc(-1 * var(--page-gutter));
+  padding-inline: var(--page-gutter);
+}
