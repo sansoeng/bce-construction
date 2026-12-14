@@ -143,15 +143,15 @@ export type PhotoSlide = { src: string; alt: string };
 const PHOTO_HOLD_MS = 5000;
 const PHOTO_LEAVE_MS = 900;
 
-/** Deduplicate slides by URL and cap at 4 images so the rail stays compact. */
-export function dedupeSlides(slides: PhotoSlide[]): PhotoSlide[] {
+/** Deduplicate slides by URL; caps at 4 by default so the rail stays compact. */
+export function dedupeSlides(slides: PhotoSlide[], max = 4): PhotoSlide[] {
   const seen = new Set<string>();
   const out: PhotoSlide[] = [];
   for (const slide of slides) {
     if (!slide.src || seen.has(slide.src)) continue;
     seen.add(slide.src);
     out.push(slide);
-    if (out.length >= 4) break;
+    if (out.length >= max) break;
   }
   return out;
 }
@@ -160,8 +160,8 @@ export function dedupeSlides(slides: PhotoSlide[]): PhotoSlide[] {
  * Auto-advancing photo deck for split portrait/media frames, matching the homepage HeroBanner's progress rail.
  * Only advances while the frame is visible in the viewport and the tab is active.
  */
-export function PhotoAutoSlider({ slides, label = "Section photos" }: { slides: PhotoSlide[]; label?: string }) {
-  const list = dedupeSlides(slides);
+export function PhotoAutoSlider({ slides, label = "Section photos", max = 4 }: { slides: PhotoSlide[]; label?: string; max?: number }) {
+  const list = dedupeSlides(slides, max);
   const [active, setActive] = useState(0);
   const [leaving, setLeaving] = useState<number | null>(null);
   const [inView, setInView] = useState(false);
@@ -290,12 +290,10 @@ type PanelProps = {
   copy: string[];
   /** Anything after the copy: a button, a ruled list. */
   children?: ReactNode;
-  /** Replaces the photo slider (e.g. the fleet's circular machine grid). */
-  media?: ReactNode;
   className?: string;
 };
 
-export function TextMedia({ id, kicker, title, image, alt, images, reverse = false, copy, children, media, className = "" }: PanelProps) {
+export function TextMedia({ id, kicker, title, image, alt, images, reverse = false, copy, children, className = "" }: PanelProps) {
   const hid = id ? `${id}-title` : undefined;
   const slides = images?.length ? images : [{ src: image, alt }];
   return (
@@ -308,7 +306,7 @@ export function TextMedia({ id, kicker, title, image, alt, images, reverse = fal
           {children}
         </div>
         <div className="ol-tm-media">
-          {media ?? <PhotoAutoSlider slides={slides} label={title} />}
+          <PhotoAutoSlider slides={slides} label={title} max={images?.length || 4} />
         </div>
       </div>
     </section>

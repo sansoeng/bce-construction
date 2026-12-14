@@ -89,50 +89,18 @@ function useInView<T extends Element>(threshold = 0.2) {
   return [ref, inView] as const;
 }
 
-// The eight fleet categories as circular photos. Counts come from quality.fleet.rows, so this
-// block, the /fleet band and the homepage number can never disagree.
-type FleetPhoto = { src: string; position?: string; zoom?: number };
-// One entry per quality.fleet.rows item, in the same order (labels are translated in Khmer,
-// so the lookup is positional).
-const FLEET_PHOTOS: FleetPhoto[] = [
-  { src: "/Image/bce/site/biz-ready-mix.webp" },
-  { src: "/Image/bce/site/bd-rental-mixer.webp" },
-  { src: "/Image/bce/site/fleet-pump.webp" },
-  { src: "/Image/bce/site/fleet-piling.webp" },
-  { src: "/Image/bce/site/fleet-loader.webp" },
-  { src: "/Image/bce/site/fleet-crane-truck.webp" },
-  { src: "/Image/bce/site/fleet-tower-crane.webp" },
-  // The material hoist sits on the left of the frame, so zoom the crop onto its mast and cage.
-  { src: "/Image/bce/site/fleet-lift.webp", position: "37% 48%", zoom: 2.6 },
+// The eight fleet categories as an auto-advancing slider inside the usual split media frame.
+const FLEET_SLIDES = [
+  { src: "/Image/bce/site/biz-ready-mix.webp", alt: "BCE batching plant with silos and a mixer truck loading" },
+  { src: "/Image/bce/site/bd-rental-mixer.webp", alt: "BCE concrete mixer truck" },
+  { src: "/Image/bce/site/fleet-pump.webp", alt: "BCE concrete boom pump placing concrete" },
+  { src: "/Image/bce/site/fleet-piling.webp", alt: "BCE piling rig driving piles" },
+  { src: "/Image/bce/site/fleet-loader.webp", alt: "BCE wheel loader" },
+  { src: "/Image/bce/site/fleet-crane-truck.webp", alt: "BCE crane truck lifting on site" },
+  { src: "/Image/bce/site/fleet-tower-crane.webp", alt: "BCE tower crane" },
+  { src: "/Image/bce/site/fleet-lift.webp", alt: "BCE material hoist on a construction site" },
 ];
 
-function FleetCircles() {
-  return (
-    <ul className="cv-fleet-circles" aria-label="BCE fleet by machine type">
-      {quality.fleet.rows.map((row, index) => {
-        const photo = FLEET_PHOTOS[index] ?? { src: "/Image/bce/site/fleet-hero.webp" };
-        return (
-          <li key={row.label}>
-            <span className="cv-fleet-photo">
-              <img
-                src={photo.src}
-                alt={row.label}
-                loading="lazy"
-                style={{
-                  objectPosition: photo.position,
-                  transform: photo.zoom ? `scale(${photo.zoom})` : undefined,
-                  transformOrigin: photo.position,
-                }}
-              />
-            </span>
-            <span className="cv-fleet-name">{row.label}</span>
-            <span className="cv-fleet-count">{row.value.split("/")[0].trim()}</span>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
 
 // The map, in the shared province coordinate space, padded so the country never touches the frame edge. It is drawn as
 // a paper map rather than a dark plate: every province keeps a light fill so the country reads as one landmass, the
@@ -329,15 +297,22 @@ export default function CoveragePage() {
         <div className="ol-panels">
           <TextMedia
             id="fleet"
-            className="cv-fleet-block"
             kicker="Equipment & fleet"
             title={copy.story[3].label}
-            image="/Image/bce/site/coverage-fleet.webp"
-            alt="BCE equipment fleet"
+            image={FLEET_SLIDES[0].src}
+            alt={FLEET_SLIDES[0].alt}
+            images={FLEET_SLIDES}
             copy={[copy.story[3].lead]}
             reverse
-            media={<FleetCircles />}
           >
+            <ul className="ol-rows">
+              {quality.fleet.rows.map((row, index) => (
+                <li key={row.label} data-reveal className="ol-row" style={{ "--k": index } as CSSProperties}>
+                  <span>{row.label}</span>
+                  <span>{row.value.split("/")[0].trim()}</span>
+                </li>
+              ))}
+            </ul>
             <OlButton label="Equipment & fleet" href="/fleet" className="ol-tm-button" />
           </TextMedia>
         </div>
