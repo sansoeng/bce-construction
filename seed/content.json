@@ -1218,8 +1218,8 @@
         "cover": {
           "label": "Quality, capability & HSE",
           "title": "Quality Controlled. Safety First.",
-          "image": "/Image/bce/photos/road-crew.webp",
-          "imageAlt": "BCE site crew in protective equipment placing and finishing concrete"
+          "image": "/Image/bce/site/lab-technician-2026.webp",
+          "imageAlt": "BCE laboratory technician recording concrete strength test results beside a compression testing machine"
         },
         "intro": {
           "label": "Our approach",
@@ -1316,8 +1316,8 @@
               "certificate": "Mill certificates"
             }
           ],
-          "image": "/Image/bce/project_page_14.webp",
-          "imageAlt": "Concrete specimens and raw materials",
+          "image": "/Image/bce/site/lab-cylinders-2026.webp",
+          "imageAlt": "Concrete cylinder specimens prepared for testing in the BCE laboratory",
           "photos": [
             {
               "image": "/Image/bce/about-zoom-batching.webp",
@@ -1328,8 +1328,8 @@
               "imageAlt": "Certified reinforcement steel prepared on site"
             },
             {
-              "image": "/Image/bce/cert_mix_design.webp",
-              "imageAlt": "Certified mix design specimens"
+              "image": "/Image/bce/site/lab-technician-desk-2026.webp",
+              "imageAlt": "BCE laboratory technician recording mix design test results at the laboratory desk"
             }
           ]
         },
@@ -1370,8 +1370,8 @@
                 "people"
               ],
               "text": "We protect our people, our partners and the communities around every project we undertake.",
-              "image": "/Image/bce/hse_safety.webp",
-              "imageAlt": "BCE safety standards and protective equipment on site"
+              "image": "/Image/bce/photos/road-crew.webp",
+              "imageAlt": "BCE site crew in high-visibility vests pouring concrete on a road project"
             },
             {
               "lines": [
@@ -1379,8 +1379,8 @@
                 "safely"
               ],
               "text": "Safe operations and a well-maintained fleet, run by a skilled and experienced team.",
-              "image": "/Image/bce/core_services.webp",
-              "imageAlt": "A site worker in an orange hard hat supervising pour"
+              "image": "/Image/bce/site/about-careers.webp",
+              "imageAlt": "BCE batching operator in hard hat and high-visibility vest at the plant control desk"
             },
             {
               "lines": [
@@ -1388,8 +1388,8 @@
                 "the environment"
               ],
               "text": "We build today while protecting resources for future generations, through environmental responsibility and resource efficiency.",
-              "image": "/Image/bce/project_page_16.webp",
-              "imageAlt": "Environmental protection and clean site practices"
+              "image": "/Image/bce/site/home-coverage.webp",
+              "imageAlt": "Aerial view of a BCE project surrounded by farmland and villages in Battambang"
             },
             {
               "lines": [
@@ -1397,8 +1397,8 @@
                 "quality"
               ],
               "text": "Built to last. From certified batching to precision placement, laboratory quality control ensures every structure remains strong, durable and enduring.",
-              "image": "/Image/bce/cert_mix_design.webp",
-              "imageAlt": "A calibrated pressure gauge and quality testing"
+              "image": "/Image/bce/site/lab-cylinders-2026.webp",
+              "imageAlt": "BCE laboratory technician checking concrete cylinder specimens"
             },
             {
               "lines": [
@@ -1406,8 +1406,8 @@
                 "trust"
               ],
               "text": "Stronger together. We grow alongside our clients, partners and suppliers through long-term relationships built on trust, respect and mutual success.",
-              "image": "/Image/bce/project_page_17.webp",
-              "imageAlt": "Construction engineering team collaborating on site"
+              "image": "/Image/bce/site/about-business-banner.webp",
+              "imageAlt": "BCE site team on the completed concrete slab of a commercial building"
             }
           ]
         },
@@ -1451,16 +1451,16 @@
         "engineering": {
           "kicker": "People behind every project",
           "title": "Engineering capability",
-          "image": "/Image/bce/stats_fleet.webp",
-          "imageAlt": "An engineer inspecting reinforcement on site",
+          "image": "/Image/bce/about-zoom-rebar-columns.webp",
+          "imageAlt": "BCE engineers and crews installing reinforcement columns on a multi-storey site",
           "photos": [
             {
               "image": "/Image/bce/about-business-banner.webp",
               "imageAlt": "BCE engineers inspecting a concrete slab on site"
             },
             {
-              "image": "/Image/bce/project_page_17.webp",
-              "imageAlt": "Construction engineering team collaborating on site"
+              "image": "/Image/bce/about-zoom-rebar-columns.webp",
+              "imageAlt": "Workers tying reinforcement cages for columns on a BCE construction site"
             },
             {
               "image": "/Image/bce/about-zoom-rebar-crew.webp",
@@ -1774,7 +1774,7 @@
         "cover": {
           "label": "គុណភាព សមត្ថភាព និង HSE",
           "title": "ត្រួតពិនិត្យគុណភាព។ សុវត្ថិភាពជាចម្បង។",
-          "imageAlt": "ក្រុមការងារការដ្ឋាន BCE ក្នុងឧបករណ៍ការពារខ្លួន កំពុងចាក់ និងបញ្ចប់បេតុង"
+          "imageAlt": "បច្ចេកទេសពិសោធន៍របស់ BCE កំពុងកត់ត្រាលទ្ធផលតេស្តកម្លាំងបេតុងនៅក្បែរម៉ាស៊ីនសង្កត់"
         },
         "intro": {
           "label": "វិធីសាស្ត្ររបស់យើង",
@@ -1899,7 +1899,7 @@
                 "មនុស្ស"
               ],
               "text": "យើងការពារមនុស្សរបស់យើង ដៃគូរបស់យើង និងសហគមន៍ជុំវិញគម្រោងនីមួយៗដែលយើងអនុវត្ត។",
-              "imageAlt": "ស្តង់ដារសុវត្ថិភាព និងឧបករណ៍ការពារខ្លួនរបស់ BCE នៅការដ្ឋាន"
+              "imageAlt": "ក្រុមការងារការដ្ឋានរបស់ BCE ពាក់អាវឆ្លុះពន្លឺកំពុងចាក់បេតុងលើគម្រោងផ្លូវ"
             },
             {
               "lines": [
@@ -1907,7 +1907,7 @@
                 "ដោយសុវត្ថិភាព"
               ],
               "text": "ប្រតិបត្តិការប្រកបដោយសុវត្ថិភាព និងកងរថយន្តដែលថែទាំបានល្អ ដំណើរការដោយក្រុមការងារដែលមានជំនាញ និងបទពិសោធន៍។",
-              "imageAlt": "កម្មករការដ្ឋានពាក់មួកសុវត្ថិភាពពណ៌ទឹកក្រូច កំពុងត្រួតពិនិត្យការចាក់បេតុង"
+              "imageAlt": "បុគ្គលិកប្រតិបត្តិការរោងចក្ររបស់ BCE ពាក់មួកសុវត្ថិភាព និងអាវឆ្លុះពន្លឺ នៅតុបញ្ជារោងចក្រ"
             },
             {
               "lines": [
@@ -1915,7 +1915,7 @@
                 "បរិស្ថាន"
               ],
               "text": "យើងសាងសង់នៅថ្ងៃនេះ ខណៈពេលការពារធនធានសម្រាប់មនុស្សជំនាន់ក្រោយ តាមរយៈការទទួលខុសត្រូវផ្នែកបរិស្ថាន និងការប្រើប្រាស់ធនធានប្រកបដោយប្រសិទ្ធភាព។",
-              "imageAlt": "ការការពារបរិស្ថាន និងការអនុវត្តស្អាតនៅការដ្ឋាន"
+              "imageAlt": "ទិដ្ឋភាពពីលើគម្រោងរបស់ BCE ហ៊ុំព័ទ្ធដោយចម្ការ និងភូមិនៅបាត់ដំបង"
             },
             {
               "lines": [
@@ -1923,7 +1923,7 @@
                 "គុណភាព"
               ],
               "text": "សាងសង់ឲ្យបានគង់វង្ស។ ចាប់ពីការលាយបេតុងដែលមានការបញ្ជាក់គុណភាព រហូតដល់ការចាក់ដោយភាពត្រឹមត្រូវ ការត្រួតពិនិត្យគុណភាពនៅមន្ទីរពិសោធន៍ធានាថារចនាសម្ព័ន្ធនីមួយៗរឹងមាំ គង់វង្ស និងប្រើប្រាស់បានយូរ។",
-              "imageAlt": "រង្វាស់សម្ពាធដែលបានក្រិតតម្រូវ និងការតេស្តគុណភាព"
+              "imageAlt": "បច្ចេកទេសពិសោធន៍របស់ BCE កំពុងពិនិត្យសំណាកស៊ីឡាំងបេតុង"
             },
             {
               "lines": [
@@ -1931,7 +1931,7 @@
                 "ទំនុកចិត្ត"
               ],
               "text": "រឹងមាំជាងមុន ពេលរួមគ្នា។ យើងរីកចម្រើនជាមួយអតិថិជន ដៃគូ និងអ្នកផ្គត់ផ្គង់ តាមរយៈទំនាក់ទំនងរយៈពេលវែងដែលកសាងលើទំនុកចិត្ត ការគោរព និងភាពជោគជ័យរួមគ្នា។",
-              "imageAlt": "ក្រុមវិស្វករសំណង់សហការគ្នានៅការដ្ឋាន"
+              "imageAlt": "ក្រុមការងារការដ្ឋានរបស់ BCE នៅលើកម្រាលបេតុងដែលបានបញ្ចប់នៃអគារពាណិជ្ជកម្ម"
             }
           ]
         },
@@ -1971,7 +1971,7 @@
         "engineering": {
           "kicker": "មនុស្សនៅពីក្រោយគម្រោងនីមួយៗ",
           "title": "សមត្ថភាពវិស្វកម្ម",
-          "imageAlt": "វិស្វករកំពុងត្រួតពិនិត្យដែកគោលនៅការដ្ឋាន",
+          "imageAlt": "វិស្វករ និងក្រុមការងាររបស់ BCE កំពុងដំឡើងដែកគោលសសរនៅការដ្ឋានអគារពហុជាន់",
           "copy": [
             "វិស្វកររបស់យើងរៀបចំផែនការ រចនា និងត្រួតពិនិត្យគម្រោងនីមួយៗ ចាប់ពីរូបមន្តលាយបេតុង និងកម្មវិធីបោះសសរស្ដម្ភ រហូតដល់ការត្រួតពិនិត្យការដ្ឋាន និងកំណត់ត្រាប្រគល់ការងារ។"
           ],
@@ -2232,8 +2232,8 @@
               "year": "2023",
               "title": "Laboratory and quality system",
               "text": "An in-house materials laboratory and formal mix-design records bring testing and quality control under one roof.",
-              "image": "/Image/bce/site/milestone-2023.webp",
-              "imageAlt": "Digital compression testing machines and concrete specimens in the BCE laboratory"
+              "image": "/Image/bce/site/lab-cylinders-2026.webp",
+              "imageAlt": "BCE laboratory technician checking concrete cylinder specimens in the in-house laboratory"
             },
             {
               "year": "2024",
@@ -2405,8 +2405,8 @@
               "label": "Tested at every stage",
               "title": "Quality & HSE",
               "href": "/quality",
-              "image": "/Image/bce/site/explore-quality.webp",
-              "imageAlt": "BCE laboratory technicians recording compressive strength tests on concrete cubes"
+              "image": "/Image/bce/site/lab-technician-desk-2026.webp",
+              "imageAlt": "BCE laboratory technician recording compressive strength test results in the in-house laboratory"
             }
           ]
         },
@@ -2455,7 +2455,7 @@
             {
               "title": "មន្ទីរពិសោធន៍ និងប្រព័ន្ធគុណភាព",
               "text": "មន្ទីរពិសោធន៍វត្ថុធាតុសំណង់ផ្ទាល់ខ្លួន និងកំណត់ត្រារូបមន្តលាយបេតុងជាផ្លូវការ បាននាំការធ្វើតេស្ត និងការត្រួតពិនិត្យគុណភាព មកនៅកន្លែងតែមួយ។",
-              "imageAlt": "គំរូបេតុងសម្រាប់ធ្វើតេស្ត នៅក្នុងមន្ទីរពិសោធន៍របស់ BCE"
+              "imageAlt": "បច្ចេកទេសពិសោធន៍របស់ BCE កំពុងពិនិត្យសំណាកស៊ីឡាំងបេតុងនៅក្នុងមន្ទីរពិសោធន៍"
             },
             {
               "title": "ភាពជាដៃគូ និងតំបន់គ្របដណ្តប់",
@@ -2602,7 +2602,7 @@
             {
               "label": "ធ្វើតេស្តគ្រប់ដំណាក់កាល",
               "title": "គុណភាព និងសុវត្ថិភាព (HSE)",
-              "imageAlt": "គំរូស៊ីឡាំងបេតុងកំពុងធ្វើតេស្តកម្លាំងសង្កត់ នៅក្នុងមន្ទីរពិសោធន៍របស់ BCE"
+              "imageAlt": "បច្ចេកទេសពិសោធន៍របស់ BCE កំពុងកត់ត្រាលទ្ធផលតេស្តកម្លាំងបេតុងនៅក្នុងមន្ទីរពិសោធន៍"
             }
           ]
         }
@@ -3489,8 +3489,8 @@
         "year": "2026",
         "date": "15 April 2026",
         "readTime": "5 min read",
-        "image": "/Image/bce/site/blog-mix-design.webp",
-        "alt": "BCE materials laboratory with cured concrete test cubes and compression equipment",
+        "image": "/Image/bce/site/lab-cylinders-2026.webp",
+        "alt": "BCE laboratory technician checking concrete cylinder specimens in the in-house laboratory",
         "excerpt": "A deep dive into how BCE engineers formulate compressive strengths from C20 to C40, balancing water-cement ratios and mineral admixtures for high-load industrial floors.",
         "content": {
           "intro": "Modern industrial facilities and heavy logistics warehouses demand concrete floors that resist extreme wheel point loads, chemical exposure, and thermal cracking. At Battambang Construction and Engineering (BCE), our mix formulation follows a documented proportioning method, customized for local sand, coarse aggregates, and ambient tropical curing conditions.",
@@ -3525,7 +3525,7 @@
       "km": {
         "title": "រូបមន្តលាយបេតុងកម្លាំងខ្ពស់សម្រាប់ការចាក់បេតុងឧស្សាហកម្មធ្ងន់នៅបាត់ដំបង",
         "kind": "Insight",
-        "alt": "អ្នកបច្ចេកទេសមន្ទីរពិសោធន៍ BCE កំពុងពិនិត្យគំរូបេតុង",
+        "alt": "បច្ចេកទេសពិសោធន៍របស់ BCE កំពុងពិនិត្យសំណាកស៊ីឡាំងបេតុងនៅក្នុងមន្ទីរពិសោធន៍",
         "excerpt": "ការវិភាគស៊ីជម្រៅអំពីរបៀបដែលវិស្វករ BCE បង្កើតរូបមន្តកម្លាំងសង្កត់ពី C20 ដល់ C40 ដោយធ្វើឱ្យមានតុល្យភាពរវាងសមាមាត្រទឹក-ស៊ីម៉ងត៍ និងសារធាតុបន្ថែមរ៉ែ សម្រាប់កម្រាលបេតុងឧស្សាហកម្មដែលផ្ទុកបន្ទុកខ្ពស់។",
         "content": {
           "intro": "រោងចក្រឧស្សាហកម្មទំនើប និងឃ្លាំងដឹកជញ្ជូនធ្ងន់ តម្រូវឱ្យមានកម្រាលបេតុងដែលអាចទប់ទល់នឹងបន្ទុកចំណុចពីកង់យានយន្តយ៉ាងធ្ងន់ ការប៉ះពាល់សារធាតុគីមី និងស្នាមប្រេះដោយសារកម្តៅ។ នៅក្រុមហ៊ុន បាត់ដំបង ខនស្ត្រាក់សិន អេន អេនជីនារីង (BCE) ការបង្កើតរូបមន្តលាយបេតុងរបស់យើង អនុវត្តតាមវិធីសាស្ត្រកំណត់សមាមាត្រដែលមានឯកសារច្បាស់លាស់ ដោយកែសម្រួលឱ្យសមនឹងខ្សាច់ក្នុងតំបន់ ថ្មសំណង់ និងលក្ខខណ្ឌថែរក្សាបេតុងក្នុងអាកាសធាតុក្តៅស្តុកស្តម្ភ។",
@@ -3653,8 +3653,8 @@
         "year": "2026",
         "date": "12 March 2026",
         "readTime": "4 min read",
-        "image": "/Image/bce/site/blog-compressive-testing.webp",
-        "alt": "BCE laboratory technician recording compressive strength test results",
+        "image": "/Image/bce/site/lab-technician-2026.webp",
+        "alt": "BCE laboratory technician recording concrete strength test results beside a compression testing machine",
         "excerpt": "Inside BCE’s in-house testing laboratory: our systematic protocol for casting standard test cylinders, water tank curing, and digital breaking to documented test procedures.",
         "content": {
           "intro": "Consistent concrete quality cannot rely on visual inspection alone. BCE maintains a dedicated in-house testing laboratory in Battambang equipped with a digital compression testing machine. This facility guarantees that every cubic meter poured on our clients' sites satisfies structural engineering specifications.",
@@ -3688,7 +3688,7 @@
       "km": {
         "title": "ការសាកល្បងកម្លាំងសង្កត់៖ របៀបដែល BCE ផ្ទៀងផ្ទាត់កម្លាំងរយៈពេល 28 ថ្ងៃ នៅរោងចក្រលាយបេតុងទាំង 4",
         "kind": "Insight",
-        "alt": "គំរូស៊ីឡាំងបេតុងកំពុងសាកល្បងកម្លាំងសង្កត់ក្នុងមន្ទីរពិសោធន៍ BCE",
+        "alt": "បច្ចេកទេសពិសោធន៍របស់ BCE កំពុងកត់ត្រាលទ្ធផលតេស្តកម្លាំងសង្កត់នៅក្នុងមន្ទីរពិសោធន៍",
         "excerpt": "ចូលទៅខាងក្នុងមន្ទីរពិសោធន៍ផ្ទៃក្នុងរបស់ BCE៖ នីតិវិធីជាប្រព័ន្ធរបស់យើងសម្រាប់ការចាក់គំរូស៊ីឡាំងសាកល្បងស្តង់ដារ ការថែរក្សាក្នុងធុងទឹក និងការបំបែកដោយឌីជីថល ស្របតាមនីតិវិធីសាកល្បងដែលមានឯកសារ។",
         "content": {
           "intro": "គុណភាពបេតុងដែលស្ថិតស្ថេរ មិនអាចពឹងផ្អែកតែលើការត្រួតពិនិត្យដោយភ្នែកនោះទេ។ BCE មានមន្ទីរពិសោធន៍ផ្ទៃក្នុងដោយឡែកនៅបាត់ដំបង ដែលបំពាក់ដោយម៉ាស៊ីនសាកល្បងកម្លាំងសង្កត់ឌីជីថល។ មន្ទីរនេះធានាថា គ្រប់ម៉ែត្រគូបដែលបានចាក់នៅការដ្ឋានរបស់អតិថិជន ស្របតាមលក្ខណៈបច្ចេកទេសវិស្វកម្មសំណង់។",

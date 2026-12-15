@@ -134,7 +134,7 @@ export default function QualityPage({ fromCapabilities = false }: { fromCapabili
     [
       { image: "/Image/bce/about-zoom-batching.webp", imageAlt: "BCE batching plant silos and material hoppers" },
       { image: "/Image/bce/photos/pile-reinforcement.webp", imageAlt: "Certified reinforcement steel prepared on site" },
-      { image: "/Image/bce/cert_mix_design.webp", imageAlt: "Certified mix design specimens" },
+      { image: "/Image/bce/site/lab-technician-desk-2026.webp", imageAlt: "BCE laboratory technician recording mix design test results at the laboratory desk" },
     ],
     1200,
   );
@@ -144,7 +144,7 @@ export default function QualityPage({ fromCapabilities = false }: { fromCapabili
     engineering.photos,
     [
       { image: "/Image/bce/about-business-banner.webp", imageAlt: "BCE engineers inspecting a concrete slab on site" },
-      { image: "/Image/bce/project_page_17.webp", imageAlt: "Construction engineering team collaborating on site" },
+      { image: "/Image/bce/about-zoom-rebar-columns.webp", imageAlt: "Workers tying reinforcement cages for columns on a BCE construction site" },
       { image: "/Image/bce/about-zoom-rebar-crew.webp", imageAlt: "Engineers supervising reinforcement installation" },
     ],
     1600,

@@ -43,8 +43,8 @@ export const BLOG_POSTS: BlogPost[] = [
     year: "2026",
     date: "15 April 2026",
     readTime: "5 min read",
-    image: "/Image/bce/site/blog-mix-design.webp",
-    alt: "BCE materials laboratory with cured concrete test cubes and compression equipment",
+    image: "/Image/bce/site/lab-cylinders-2026.webp",
+    alt: "BCE laboratory technician checking concrete cylinder specimens in the in-house laboratory",
     excerpt:
       "A deep dive into how BCE engineers formulate compressive strengths from C20 to C40, balancing water-cement ratios and mineral admixtures for high-load industrial floors.",
     content: {
@@ -132,8 +132,8 @@ export const BLOG_POSTS: BlogPost[] = [
     year: "2026",
     date: "12 March 2026",
     readTime: "4 min read",
-    image: "/Image/bce/site/blog-compressive-testing.webp",
-    alt: "BCE laboratory technician recording compressive strength test results",
+    image: "/Image/bce/site/lab-technician-2026.webp",
+    alt: "BCE laboratory technician recording concrete strength test results beside a compression testing machine",
     excerpt:
       "Inside BCE’s in-house testing laboratory: our systematic protocol for casting standard test cylinders, water tank curing, and digital breaking to documented test procedures.",
     content: {
