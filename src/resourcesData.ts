@@ -24,7 +24,7 @@ export interface ResourceDocument {
   comingSoon?: boolean;
 }
 
-const PROFILE_URL = "/assets/BCE_Corporate_Profile_2026_web.pdf";
+const PROFILE_URL = "/docs/BCE_Corporate_Profile_2026_web.pdf";
 
 export const DOCUMENTS: ResourceDocument[] = [
   // 1. Company Profile — the only document with a public file today.
@@ -152,7 +152,8 @@ registerContentType(
   // The API can still hold the original rows, where every card pointed at the company profile and carried invented
   // sizes/revisions. Upgrade those rows as they load so only the profile offers a file and the rest ask for a copy.
   const docs = (items as ResourceDocument[]).map((doc) => {
-    const legacy = doc.downloadUrl === LEGACY_PROFILE_URL;
+    const legacy =
+      doc.downloadUrl === LEGACY_PROFILE_URL || doc.downloadUrl === "/assets/BCE_Corporate_Profile_2026_web.pdf";
     if (doc.id === "bce-corporate-profile" && (legacy || !doc.downloadUrl)) {
       return {
         ...doc,

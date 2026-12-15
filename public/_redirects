@@ -1,5 +1,6 @@
 # Old company-profile link (bookmarks, search results, cached admin content) → the compressed web edition.
-/assets/BCE_Corporate_Profile_2026.pdf /assets/BCE_Corporate_Profile_2026_web.pdf 301
+/assets/BCE_Corporate_Profile_2026.pdf /docs/BCE_Corporate_Profile_2026_web.pdf 301
+/assets/BCE_Corporate_Profile_2026_web.pdf /docs/BCE_Corporate_Profile_2026_web.pdf 301
 
 # Clean URLs: every page has a real path (src/routes.ts). Pages answers those paths with the app shell, which renders
 # the matching page. The rewrite target is "/" because "/index.html" is itself 308-redirected by Pages.

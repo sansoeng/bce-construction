@@ -156,8 +156,8 @@ export const DEFAULT_HOMEPAGE: HomepageContent = {
         ctaHref: "/businesses",
         image: "/Image/bce/site/hero-slide-01.webp",
         alt: "BCE concrete mixer truck fleet lined up in front of the Battambang batching plant",
-        video: "/video/hero_highlight.mp4",
-        poster: "/video/hero_highlight_poster.webp",
+        video: "/video/hero_highlight-2026-12-15.mp4",
+        poster: "/video/hero_highlight-poster-2026-12-15.webp",
         position: "50% 45%",
       },
       {

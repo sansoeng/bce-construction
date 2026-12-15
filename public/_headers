@@ -6,10 +6,20 @@
   X-Frame-Options: SAMEORIGIN
 
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/Image/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
 
 /fonts/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
+
+# Images keep a long edge life but browsers revalidate daily, so a replaced
+# hero/business photo appears within a day without a cache purge.
+/Image/*
+  Cache-Control: public, max-age=86400, s-maxage=31536000, stale-while-revalidate=604800
+
+# The corporate profile can be replaced; treat it like an image.
+/docs/*
+  Cache-Control: public, max-age=86400, s-maxage=31536000
+
+# Versioned filenames only: a new cut is a new URL.
+/video/*
+  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
