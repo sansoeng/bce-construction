@@ -224,18 +224,29 @@ export const health = (db: DatabaseSync, config: ServerConfig) => {
   }
 }
 
+const PUBLIC_CACHE = 'public, max-age=30, s-maxage=120, stale-while-revalidate=600'
+
+/** If-None-Match uses weak comparison; Cloudflare weakens ETags when it compresses. */
+const ifNoneMatchMatches = (header: string | undefined, etag: string) => {
+  if (!header) return false
+  return header.split(',').some((tag) => {
+    const candidate = tag.trim()
+    return candidate === '*' || candidate.replace(/^W\//, '') === etag
+  })
+}
+
 export const bootstrap = (c: Context, db: DatabaseSync, config: ServerConfig) => {
   const mode = requestMode(c, config)
   const payload = getBootstrapPayload(db, config, mode)
-  if (c.req.header('if-none-match') === payload.etag) {
-    return c.body(null, 304, { etag: payload.etag })
+  if (ifNoneMatchMatches(c.req.header('if-none-match'), payload.etag)) {
+    return c.body(null, 304, { etag: payload.etag, 'cache-control': PUBLIC_CACHE })
   }
   return new Response(payload.body, {
     status: 200,
     headers: {
       'content-type': 'application/json; charset=utf-8',
       etag: payload.etag,
-      'cache-control': 'public, max-age=30, s-maxage=120, stale-while-revalidate=600',
+      'cache-control': PUBLIC_CACHE,
     },
   })
 }
@@ -273,7 +284,7 @@ export const listPublished = (c: Context, db: DatabaseSync, config: ServerConfig
       items: rows.map((row) => serializeDocument(row, mode)),
     },
     200,
-    { 'cache-control': 'public, max-age=30, s-maxage=120, stale-while-revalidate=600' },
+    { 'cache-control': PUBLIC_CACHE },
   )
 }
 
@@ -295,7 +306,7 @@ export const publicSettings = (c: Context, db: DatabaseSync, config: ServerConfi
     value: string
     stage_value: string | null
   }[]
-  return c.json({ ok: true, mode, settings: parseSettings(rows, mode) })
+  return c.json({ ok: true, mode, settings: parseSettings(rows, mode) }, 200, { 'cache-control': PUBLIC_CACHE })
 }
 
 export const adminMe = async (c: Context, config: ServerConfig) => {

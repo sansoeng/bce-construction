@@ -184,7 +184,8 @@ const renderContent = (lang: Lang) => {
  * requiring every content document to be re-saved in the admin console.
  */
 const LEGACY_ASSETS: Record<string, string> = {
-  "/assets/BCE_Corporate_Profile_2026.pdf": "/assets/BCE_Corporate_Profile_2026_web.pdf",
+  "/assets/BCE_Corporate_Profile_2026.pdf": "/docs/BCE_Corporate_Profile_2026_web.pdf",
+  "/assets/BCE_Corporate_Profile_2026_web.pdf": "/docs/BCE_Corporate_Profile_2026_web.pdf",
 };
 
 const upgradeAssetUrls = (value: unknown): unknown => {
@@ -248,12 +249,13 @@ export const bootstrapContent = async (): Promise<boolean> => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 2500);
   try {
-    const modeParam = isStagingHost() ? "mode=staging&" : "";
-    const response = await fetch(apiUrl(`/api/content/bootstrap?${modeParam}ts=${Date.now()}`), {
+    const modeParam = isStagingHost() ? "?mode=staging" : "";
+    const response = await fetch(apiUrl(`/api/content/bootstrap${modeParam}`), {
       signal: controller.signal,
       headers: { accept: "application/json" },
       credentials: "omit",
-      cache: "no-store",
+      // Revalidate with the ETag: 304 when content is unchanged, fresh JSON after a publish.
+      cache: "no-cache",
     });
     if (!response.ok) return false;
     const payload = (await response.json()) as {

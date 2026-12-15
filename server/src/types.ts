@@ -12,6 +12,9 @@ export interface ServerConfig {
   accessTeamDomain: string
   accessAud: string
   adminEmails: string
+  apiOrigin?: string
+  cfZoneId?: string
+  cfPurgeToken?: string
   devAdminEmail?: string
   turnstileSecret?: string
   telegramBotToken?: string

@@ -407,7 +407,7 @@ export const DEFAULT_QUALITY: QualityContent = {
         status: "",
         date: "2026",
         size: "8.4 MB",
-        file: "/assets/BCE_Corporate_Profile_2026_web.pdf",
+        file: "/docs/BCE_Corporate_Profile_2026_web.pdf",
       },
       {
         title: "Mix design documents",
@@ -467,8 +467,11 @@ registerContentType(
     if (!first || typeof first !== "object" || Array.isArray(first)) return;
     const merged = mergeDefaults(DEFAULT_QUALITY, first);
     for (const item of merged.documents.items) {
-      if (item.file === "/assets/BCE_Corporate_Profile_2026.pdf") {
-        item.file = "/assets/BCE_Corporate_Profile_2026_web.pdf";
+      if (
+        item.file === "/assets/BCE_Corporate_Profile_2026.pdf" ||
+        item.file === "/assets/BCE_Corporate_Profile_2026_web.pdf"
+      ) {
+        item.file = "/docs/BCE_Corporate_Profile_2026_web.pdf";
         item.size = "8.4 MB";
       }
     }

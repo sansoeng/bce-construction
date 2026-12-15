@@ -107,10 +107,21 @@ const documentColumns = `id, type, slug, status, sort, stage_sort, data, km, sta
   stage_updated_at, stage_updated_by, created_at, updated_at, updated_by`
 
 const bootstrapCache = new Map<string, { etag: string; body: string }>()
+let cachePurger: ((mode: ContentMode) => void) | null = null
+
+export const setCachePurger = (purger: (mode: ContentMode) => void) => {
+  cachePurger = purger
+}
 
 export const invalidateBootstrap = (mode?: ContentMode) => {
   if (mode) bootstrapCache.delete(mode)
   else bootstrapCache.clear()
+  if (!cachePurger) return
+  if (mode) cachePurger(mode)
+  else {
+    cachePurger('production')
+    cachePurger('staging')
+  }
 }
 
 export const getBootstrapPayload = (

@@ -32,8 +32,8 @@
               "ctaHref": "/businesses",
               "image": "/Image/bce/site/hero-slide-01.webp",
               "alt": "BCE concrete mixer truck fleet lined up in front of the Battambang batching plant",
-              "video": "/video/hero_highlight.mp4",
-              "poster": "/Image/bce/site/hero-slide-01.webp",
+              "video": "/video/hero_highlight-2026-12-15-v2.mp4",
+              "poster": "/video/hero_highlight-poster-2026-12-15-v2.webp",
               "position": "50% 45%"
             },
             {
@@ -111,7 +111,7 @@
           "imageAlt": "BCE batching plant and mixer truck ready for dispatch",
           "newsKicker": "Company profile",
           "newsTitle": "Download the BCE Corporate Profile 2026",
-          "newsHref": "/assets/BCE_Corporate_Profile_2026_web.pdf",
+          "newsHref": "/docs/BCE_Corporate_Profile_2026_web.pdf",
           "newsDownload": "BCE_Corporate_Profile_2026_web.pdf",
           "newsImage": "/Image/bce/site/news-profile-thumb.webp",
           "newsAlt": "Completed NASLA academic building complex delivered by BCE"
@@ -290,20 +290,20 @@
           "hint": "Click on a province to see more details",
           "story": [
             {
-              "label": "Operational coverage",
-              "lead": "Locations covered across Cambodia"
+              "label": "Locations Served",
+              "lead": "13 provinces and Phnom Penh, served since establishment"
             },
             {
-              "label": "Years of experience",
-              "lead": "Building from Battambang since 1995"
+              "label": "Years of Experience",
+              "lead": "Based in Battambang since 1995"
             },
             {
-              "label": "Completed projects",
-              "lead": "Projects completed in 2025 across Cambodia"
+              "label": "Projects Completed in 2025",
+              "lead": "Across Cambodia"
             },
             {
-              "label": "Equipment fleet",
-              "lead": "Machines in our own fleet"
+              "label": "Plants, Vehicles & Equipment.",
+              "lead": "Company-owned batching plants, vehicles and construction equipment"
             }
           ],
           "fleetNote": "Plus our own piling rigs.",
@@ -330,8 +330,8 @@
           "image": "/Image/bce/site/quote-plant-banner.webp",
           "title": "Planning a project? Request a quotation.",
           "text": "Tell us your site, scope and schedule for ready-mix concrete, piling, construction, slab works or equipment rental. Our engineers will send a clear quotation from our own plants and fleet.",
-          "ctaLabel": "Request a quotation",
-          "ctaHref": "/quote"
+          "ctaLabel": "Contact us",
+          "ctaHref": "/contact"
         },
         "footer": {
           "columns": [
@@ -414,10 +414,6 @@
               "title": "Work with us",
               "links": [
                 {
-                  "label": "Request a quote",
-                  "href": "/quote"
-                },
-                {
                   "label": "Careers & Recruitment",
                   "href": "/careers"
                 },
@@ -427,15 +423,15 @@
                 },
                 {
                   "label": "Hire our equipment",
-                  "href": "/quote?service=equipment-rental"
+                  "href": "/contact?service=equipment-rental"
                 }
               ]
             }
           ],
           "enquiryTitle": "Talk to us about your project",
           "enquiryText": "Tell us your site, scope and schedule. Our engineers will review it and come back with a clear, detailed quotation, supplied from our own plants and fleet.",
-          "primaryLabel": "Request a quote",
-          "primaryHref": "/quote",
+          "primaryLabel": "Contact us",
+          "primaryHref": "/contact",
           "callLabel": "Call for a Quotation",
           "officeTitle": "Battambang · Head office",
           "hotlinesLabel": "Sales & Quotations Hotlines",
@@ -725,20 +721,20 @@
           "hint": "ចុចលើខេត្តមួយ ដើម្បីមើលព័ត៌មានលម្អិត",
           "story": [
             {
-              "label": "តំបន់ប្រតិបត្តិការ",
-              "lead": "ទីតាំងដែលយើងគ្របដណ្តប់ទូទាំងកម្ពុជា"
+              "label": "ទីតាំងដែលយើងផ្តល់សេវា",
+              "lead": "ខេត្ត ១៣ និងរាជធានីភ្នំពេញ ផ្តល់សេវាតាំងពីបង្កើតក្រុមហ៊ុន"
             },
             {
               "label": "ឆ្នាំនៃបទពិសោធន៍",
-              "lead": "កសាងពីបាត់ដំបងតាំងពីឆ្នាំ ១៩៩៥"
+              "lead": "មានមូលដ្ឋាននៅបាត់ដំបងតាំងពីឆ្នាំ ១៩៩៥"
             },
             {
-              "label": "គម្រោងបានបញ្ចប់",
-              "lead": "គម្រោងបានបញ្ចប់ក្នុងឆ្នាំ ២០២៥ នៅទូទាំងប្រទេសកម្ពុជា"
+              "label": "គម្រោងបានបញ្ចប់ក្នុងឆ្នាំ ២០២៥",
+              "lead": "ទូទាំងប្រទេសកម្ពុជា"
             },
             {
-              "label": "កងយានយន្ត និងគ្រឿងចក្រ",
-              "lead": "គ្រឿងចក្ររបស់យើងផ្ទាល់"
+              "label": "រោងចក្រ យានយន្ត និងគ្រឿងចក្រ",
+              "lead": "រោងចក្រលាយបេតុង យានយន្ត និងគ្រឿងចក្រសំណង់របស់ក្រុមហ៊ុន"
             }
           ],
           "fleetNote": "បូករួមទាំងម៉ាស៊ីនបោះសសរស្ដម្ភផ្ទាល់ខ្លួន។",
@@ -831,9 +827,6 @@
             {
               "title": "សហការជាមួយយើង",
               "links": [
-                {
-                  "label": "ស្នើសុំសម្រង់តម្លៃ"
-                },
                 {
                   "label": "ឱកាសការងារ & ជ្រើសរើសបុគ្គលិក"
                 },
@@ -1592,42 +1585,50 @@
             {
               "label": "Batching plants",
               "value": "04  /  70 m³/hr each",
-              "note": "70 m³/hr each"
+              "note": "70 m³/hr each",
+              "image": "/Image/bce/site/biz-ready-mix.webp"
             },
             {
               "label": "Mixer trucks",
               "value": "41",
-              "note": "13 provinces + Phnom Penh"
+              "note": "13 provinces + Phnom Penh",
+              "image": "/Image/bce/site/bd-rental-mixer.webp"
             },
             {
               "label": "Pump trucks",
               "value": "08",
-              "note": "Placing and boom pumps"
-            },
-            {
-              "label": "Wheel loaders",
-              "value": "07",
-              "note": "Loading and material handling"
+              "note": "Placing and boom pumps",
+              "image": "/Image/bce/site/fleet-pump.webp"
             },
             {
               "label": "Piling rigs",
               "value": "07",
-              "note": "Bore and hammer rigs"
+              "note": "Bore and hammer rigs",
+              "image": "/Image/bce/site/fleet-piling.webp"
+            },
+            {
+              "label": "Wheel loaders",
+              "value": "07",
+              "note": "Loading and material handling",
+              "image": "/Image/bce/site/fleet-loader.webp"
             },
             {
               "label": "Crane trucks",
               "value": "06",
-              "note": "Lifting on site"
+              "note": "Lifting on site",
+              "image": "/Image/bce/site/fleet-crane-truck.webp"
             },
             {
               "label": "Tower cranes",
               "value": "08",
-              "note": "High-rise construction"
+              "note": "High-rise construction",
+              "image": "/Image/bce/site/fleet-tower-crane.webp"
             },
             {
               "label": "Lifts",
-              "value": "05",
-              "note": "Work at height"
+              "value": "07",
+              "note": "Work at height",
+              "image": "/Image/bce/site/fleet-lift-close.jpg"
             }
           ],
           "galleryLabel": "Fleet gallery",
@@ -1650,14 +1651,14 @@
               "image": "/Image/bce/fleet/02-pump.jpg"
             },
             {
-              "title": "Wheel loaders",
-              "subtitle": "07 · Loading and material handling",
-              "image": "/Image/bce/fleet/04-loader.jpg"
-            },
-            {
               "title": "Piling rigs",
               "subtitle": "07 · Bore and hammer rigs",
               "image": "/Image/bce/fleet/05-piling.jpg"
+            },
+            {
+              "title": "Wheel loaders",
+              "subtitle": "07 · Loading and material handling",
+              "image": "/Image/bce/fleet/04-loader.jpg"
             },
             {
               "title": "Crane trucks",
@@ -1671,8 +1672,8 @@
             },
             {
               "title": "Lifts",
-              "subtitle": "05 · Work at height",
-              "image": "/Image/bce/fleet/09-lift.jpg"
+              "subtitle": "07 · Work at height",
+              "image": "/Image/bce/site/fleet-lift-close.jpg"
             },
             {
               "title": "Laboratory testing",
@@ -1681,7 +1682,7 @@
             }
           ],
           "ctaLabel": "Hire our equipment",
-          "ctaHref": "/quote?service=equipment-rental"
+          "ctaHref": "/contact?service=equipment-rental"
         },
         "documents": {
           "label": "Quality documents",
@@ -1694,7 +1695,7 @@
               "status": "",
               "date": "2026",
               "size": "8.4 MB",
-              "file": "/assets/BCE_Corporate_Profile_2026_web.pdf"
+              "file": "/docs/BCE_Corporate_Profile_2026_web.pdf"
             },
             {
               "title": "Mix design documents",
@@ -2089,14 +2090,14 @@
               "note": "រថយន្តបូមសម្រាប់ចាក់ និងបូមដងវែង"
             },
             {
-              "label": "រថយន្តផ្ទុក",
-              "value": "07",
-              "note": "ការផ្ទុក និងការគ្រប់គ្រងវត្ថុធាតុ"
-            },
-            {
               "label": "ម៉ាស៊ីនបោះសសរស្ដម្ភ",
               "value": "07",
               "note": "ម៉ាស៊ីនខួង និងម៉ាស៊ីនញញួរ"
+            },
+            {
+              "label": "រថយន្តផ្ទុក",
+              "value": "07",
+              "note": "ការផ្ទុក និងការគ្រប់គ្រងវត្ថុធាតុ"
             },
             {
               "label": "រថយន្តស្ទូច",
@@ -2110,7 +2111,7 @@
             },
             {
               "label": "ជណ្តើរយន្ត",
-              "value": "05",
+              "value": "07",
               "note": "ការងារនៅកម្ពស់"
             }
           ],
@@ -2187,7 +2188,7 @@
         "intro": {
           "text": "Battambang Construction and Engineering, Co., Ltd. (BCE) is a Battambang-based construction, concrete, piling and engineering company, supplying ready-mix concrete, reinforced concrete piling and civil construction to projects across Cambodia with its own plants, fleet and a team of 71.",
           "primaryLabel": "Download Company Profile (PDF)",
-          "primaryHref": "/assets/BCE_Corporate_Profile_2026_web.pdf",
+          "primaryHref": "/docs/BCE_Corporate_Profile_2026_web.pdf",
           "secondaryLabel": "View all resources",
           "secondaryHref": "/resources"
         },
@@ -4423,10 +4424,10 @@
         "description": "BCE's official 55-page corporate profile: Chairwoman's message, company statistics, milestones, core business areas, fleet, operational coverage, laboratory and quality control, HSE, project experience, clients and partners, and the licence and certificate annex.",
         "fileFormat": "PDF",
         "fileSize": "8.4 MB",
-        "language": "English",
+        "language": "Bilingual (EN / KM)",
         "revisionDate": "2026 edition",
         "year": "2026",
-        "downloadUrl": "/assets/BCE_Corporate_Profile_2026_web.pdf"
+        "downloadUrl": "/docs/BCE_Corporate_Profile_2026_web.pdf"
       },
       "km": {
         "title": "ឯកសារណែនាំក្រុមហ៊ុន BCE ឆ្នាំ ២០២៦",
@@ -4448,10 +4449,11 @@
         "fileFormat": "PDF",
         "fileSize": "",
         "language": "English",
-        "revisionDate": "Available on request",
+        "revisionDate": "2026",
         "year": "2026",
         "downloadUrl": "",
-        "onRequest": true
+        "onRequest": true,
+        "comingSoon": true
       },
       "km": {
         "title": "រូបមន្តលាយបេតុងដែលបានអនុម័ត",
@@ -4474,10 +4476,11 @@
         "fileFormat": "PDF",
         "fileSize": "",
         "language": "English",
-        "revisionDate": "Available on request",
+        "revisionDate": "2026",
         "year": "2026",
         "downloadUrl": "",
-        "onRequest": true
+        "onRequest": true,
+        "comingSoon": true
       },
       "km": {
         "title": "ឯកសារសមត្ថភាពម៉ាស៊ីនបោះសសរស្ដម្ភ",
@@ -4500,10 +4503,11 @@
         "fileFormat": "PDF",
         "fileSize": "",
         "language": "English",
-        "revisionDate": "Available on request",
+        "revisionDate": "2026",
         "year": "2026",
         "downloadUrl": "",
-        "onRequest": true
+        "onRequest": true,
+        "comingSoon": true
       },
       "km": {
         "title": "ព័ត៌មានការដាក់ពង្រាយរថយន្តបូមបេតុង",
@@ -4526,10 +4530,11 @@
         "fileFormat": "PDF",
         "fileSize": "",
         "language": "English",
-        "revisionDate": "Available on request",
+        "revisionDate": "2026",
         "year": "2026",
         "downloadUrl": "",
-        "onRequest": true
+        "onRequest": true,
+        "comingSoon": true
       },
       "km": {
         "title": "របាយការណ៍តេស្តថ្ម ខ្សាច់ និងវត្ថុធាតុដើម",
@@ -4555,7 +4560,8 @@
         "revisionDate": "2020 incorporation",
         "year": "2020",
         "downloadUrl": "",
-        "onRequest": true
+        "onRequest": true,
+        "comingSoon": true
       },
       "km": {
         "title": "ការចុះបញ្ជីអាជីវកម្ម & ការចាត់ថ្នាក់អ្នកម៉ៅការ",
@@ -4578,10 +4584,11 @@
         "fileFormat": "PDF",
         "fileSize": "",
         "language": "English / Khmer",
-        "revisionDate": "Available on request",
+        "revisionDate": "2026",
         "year": "2026",
         "downloadUrl": "",
-        "onRequest": true
+        "onRequest": true,
+        "comingSoon": true
       },
       "km": {
         "title": "វិញ្ញាបនបត្រក្រិតខ្នាតមន្ទីរពិសោធន៍ & ឧបករណ៍",
@@ -4589,32 +4596,6 @@
         "description": "វិញ្ញាបនបត្រក្រិតខ្នាតសម្រាប់ជញ្ជីងថ្លឹងវត្ថុធាតុ ម៉ាស៊ីនតេស្តកម្លាំងសង្កត់ និងឧបករណ៍មន្ទីរពិសោធន៍ដែលប្រើក្នុងផលិតកម្ម និងការត្រួតពិនិត្យគុណភាព។ ច្បាប់ចម្លងមានជូនតាមការស្នើសុំ។",
         "onRequest": true,
         "id": "laboratory-calibration"
-      }
-    },
-    {
-      "type": "resources",
-      "slug": "hse-policy",
-      "sort": 7,
-      "data": {
-        "id": "hse-policy",
-        "title": "Health, Safety & Environment (HSE) policy",
-        "category": "licenses",
-        "categoryLabel": "Licenses & Certifications",
-        "description": "BCE's health, safety and environment policy, covering PPE, site inspections, safe pumping procedures and environmental responsibilities. Copies are available on request.",
-        "fileFormat": "PDF",
-        "fileSize": "",
-        "language": "English / Khmer",
-        "revisionDate": "Available on request",
-        "year": "2026",
-        "downloadUrl": "",
-        "onRequest": true
-      },
-      "km": {
-        "title": "គោលការណ៍សុខភាព សុវត្ថិភាព និងបរិស្ថាន (HSE)",
-        "categoryLabel": "អាជ្ញាប័ណ្ណ & វិញ្ញាបនបត្រ",
-        "description": "គោលការណ៍សុខភាព សុវត្ថិភាព និងបរិស្ថានរបស់ BCE ដែលគ្របដណ្តប់លើឧបករណ៍ការពារខ្លួន (PPE) ការត្រួតពិនិត្យការដ្ឋាន នីតិវិធីបូមបេតុងប្រកបដោយសុវត្ថិភាព និងការទទួលខុសត្រូវផ្នែកបរិស្ថាន។ ច្បាប់ចម្លងមានជូនតាមការស្នើសុំ។",
-        "onRequest": true,
-        "id": "hse-policy"
       }
     },
     {

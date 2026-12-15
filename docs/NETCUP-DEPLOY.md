@@ -120,6 +120,9 @@ systemctl reload caddy
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | optional lead alerts |
 | `RESEND_API_KEY`, `LEADS_EMAIL_TO`, `LEADS_EMAIL_FROM` | optional lead email |
 | `HR_EMAIL` | careers auto-reply target |
+| `API_ORIGIN` | public API origin used when building purge URLs (`https://api.bce-construction.com`) |
+| `CF_ZONE_ID` | Cloudflare zone id for the BCE zone (content cache purge) |
+| `CF_PURGE_TOKEN` | scoped Cloudflare API token with **Zone → Cache Purge** only; used by `server/src/cache.ts` on every content invalidation |
 
 Apply changes with `docker-compose up -d --force-recreate` from `server/`.
 

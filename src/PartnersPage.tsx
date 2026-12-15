@@ -165,7 +165,7 @@ export default function PartnersPage() {
           <div className="mt-20 flex flex-wrap items-center justify-between gap-6 border-t border-[#111]/10 pt-8">
             <p className="max-w-[52ch] text-[15px] leading-relaxed text-[#111]/55">{translate(partners.registerNote)}</p>
             <ArrowButton
-              href="/assets/BCE_Corporate_Profile_2026_web.pdf"
+              href="/docs/BCE_Corporate_Profile_2026_web.pdf"
               label={translate("Download the Corporate Profile")}
               theme="outline"
             />

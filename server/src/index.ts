@@ -4,6 +4,8 @@ import { cors } from 'hono/cors'
 import { serve } from '@hono/node-server'
 import { setAuthDb } from './auth.ts'
 import { initDatabase, loadEnvFile } from './db.ts'
+import { createCachePurger } from './cache.ts'
+import { setCachePurger } from './content.ts'
 import {
   adminOverview,
   aiTranslate,
@@ -50,6 +52,9 @@ const config: ServerConfig = {
   accessTeamDomain: process.env.ACCESS_TEAM_DOMAIN || '',
   accessAud: process.env.ACCESS_AUD || '',
   adminEmails: process.env.ADMIN_EMAILS || '',
+  apiOrigin: process.env.API_ORIGIN || 'https://api.bce-construction.com',
+  cfZoneId: process.env.CF_ZONE_ID,
+  cfPurgeToken: process.env.CF_PURGE_TOKEN,
   devAdminEmail: process.env.DEV_ADMIN_EMAIL || 'dev@bce-construction.com',
   turnstileSecret: process.env.TURNSTILE_SECRET,
   telegramBotToken: process.env.TELEGRAM_BOT_TOKEN,
@@ -64,6 +69,8 @@ const config: ServerConfig = {
 
 const db = initDatabase(config)
 setAuthDb(db)
+const cachePurger = createCachePurger(config)
+if (cachePurger) setCachePurger(cachePurger)
 const app = new Hono()
 
 const allowedOrigins = new Set([
@@ -73,33 +80,49 @@ const allowedOrigins = new Set([
   config.adminOrigin,
 ])
 
-app.use(
-  '/api/*',
-  cors({
-    origin: (origin) => {
-      if (!origin) return origin
-      if (allowedOrigins.has(origin)) return origin
-      try {
-        const u = new URL(origin)
-        if (
-          u.hostname === 'localhost' ||
-          u.hostname === '127.0.0.1' ||
-          u.hostname.endsWith('.pages.dev') ||
-          u.hostname.endsWith('.workers.dev') ||
-          u.hostname.endsWith('.bce-construction.com')
-        ) {
-          return origin
-        }
-      } catch {
-        /* ignore */
+// Public, unauthenticated content is served with a wildcard CORS header and
+// no Vary: Origin, so one edge-cached response is valid for every site origin
+// (production, www, staging).
+const publicCors = cors({
+  origin: '*',
+  allowHeaders: ['Content-Type', 'Accept', 'If-None-Match'],
+  exposeHeaders: ['ETag'],
+  allowMethods: ['GET', 'HEAD', 'OPTIONS'],
+})
+
+// Admin and lead intake use credentials and an explicit origin allowlist.
+const privateCors = cors({
+  origin: (origin) => {
+    if (!origin) return origin
+    if (allowedOrigins.has(origin)) return origin
+    try {
+      const u = new URL(origin)
+      if (
+        u.hostname === 'localhost' ||
+        u.hostname === '127.0.0.1' ||
+        u.hostname.endsWith('.pages.dev') ||
+        u.hostname.endsWith('.workers.dev') ||
+        u.hostname.endsWith('.bce-construction.com')
+      ) {
+        return origin
       }
-      return null
-    },
-    credentials: true,
-    allowHeaders: ['Content-Type', 'Accept', 'Cf-Access-Jwt-Assertion'],
-    allowMethods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
-  }),
-)
+    } catch {
+      /* ignore */
+    }
+    return null
+  },
+  credentials: true,
+  allowHeaders: ['Content-Type', 'Accept', 'Cf-Access-Jwt-Assertion', 'If-None-Match'],
+  exposeHeaders: ['ETag'],
+  allowMethods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
+})
+
+app.use('/api/content/*', publicCors)
+app.use('/api/settings', publicCors)
+app.use('/api/media/*', publicCors)
+app.use('/api/admin/*', privateCors)
+app.use('/api/leads', privateCors)
+app.use('/api/leads/*', privateCors)
 
 app.use('/api/admin/*', async (c, next) => {
   const host = (c.req.header('x-forwarded-host') || c.req.header('host') || '').split(':')[0].toLowerCase()

@@ -32,8 +32,8 @@
               "ctaHref": "/businesses",
               "image": "/Image/bce/site/hero-slide-01.webp",
               "alt": "BCE concrete mixer truck fleet lined up in front of the Battambang batching plant",
-              "video": "/video/hero_highlight-2026-12-15.mp4",
-              "poster": "/video/hero_highlight-poster-2026-12-15.webp",
+              "video": "/video/hero_highlight-2026-12-15-v2.mp4",
+              "poster": "/video/hero_highlight-poster-2026-12-15-v2.webp",
               "position": "50% 45%"
             },
             {
@@ -111,7 +111,7 @@
           "imageAlt": "BCE batching plant and mixer truck ready for dispatch",
           "newsKicker": "Company profile",
           "newsTitle": "Download the BCE Corporate Profile 2026",
-          "newsHref": "/assets/BCE_Corporate_Profile_2026_web.pdf",
+          "newsHref": "/docs/BCE_Corporate_Profile_2026_web.pdf",
           "newsDownload": "BCE_Corporate_Profile_2026_web.pdf",
           "newsImage": "/Image/bce/site/news-profile-thumb.webp",
           "newsAlt": "Completed NASLA academic building complex delivered by BCE"
@@ -1695,7 +1695,7 @@
               "status": "",
               "date": "2026",
               "size": "8.4 MB",
-              "file": "/assets/BCE_Corporate_Profile_2026_web.pdf"
+              "file": "/docs/BCE_Corporate_Profile_2026_web.pdf"
             },
             {
               "title": "Mix design documents",
@@ -2188,7 +2188,7 @@
         "intro": {
           "text": "Battambang Construction and Engineering, Co., Ltd. (BCE) is a Battambang-based construction, concrete, piling and engineering company, supplying ready-mix concrete, reinforced concrete piling and civil construction to projects across Cambodia with its own plants, fleet and a team of 71.",
           "primaryLabel": "Download Company Profile (PDF)",
-          "primaryHref": "/assets/BCE_Corporate_Profile_2026_web.pdf",
+          "primaryHref": "/docs/BCE_Corporate_Profile_2026_web.pdf",
           "secondaryLabel": "View all resources",
           "secondaryHref": "/resources"
         },
