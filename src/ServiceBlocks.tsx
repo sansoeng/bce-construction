@@ -70,7 +70,10 @@ export function ParallaxHero({ label, title, image, alt = "", headerTitle, child
     <header data-px="hero" data-nav-dark data-header-title={headerTitle ?? label ?? lines[0]} className="ol-hero">
       <div className="ol-hero-c">
         <div className="ol-hero-bg">
-          <div className="ol-hero-media"><img src={image} alt={alt} fetchPriority="high" /></div>
+          <div className="ol-hero-media">
+            <img className="fit-bg" src={image} alt="" aria-hidden="true" draggable="false" data-no-parallax />
+            <img className="fit-fg" src={image} alt={alt} fetchPriority="high" data-no-parallax />
+          </div>
           <span className="ol-hero-scrim" aria-hidden />
         </div>
         <div className="ol-hero-wrap">
@@ -231,8 +234,13 @@ export function PhotoAutoSlider({ slides, label = "Section photos", max = 4 }: {
 
   if (list.length <= 1) {
     return (
-      <div className="ol-px-media">
-        <img src={list[0]?.src ?? ""} alt={list[0]?.alt ?? ""} loading="lazy" />
+      <div className="ol-photo-slider" data-no-parallax>
+        <div className="ol-px-media">
+          <div className="ol-photo-single">
+            <img className="fit-bg" src={list[0]?.src ?? ""} alt="" aria-hidden="true" loading="lazy" data-no-parallax />
+            <img className="fit-fg" src={list[0]?.src ?? ""} alt={list[0]?.alt ?? ""} loading="lazy" data-no-parallax />
+          </div>
+        </div>
       </div>
     );
   }
@@ -241,14 +249,26 @@ export function PhotoAutoSlider({ slides, label = "Section photos", max = 4 }: {
     <div ref={hostRef} className="ol-photo-slider" data-no-parallax>
       <div className="ol-px-media ol-photo-deck">
         {list.map((slide, index) => (
-          <img
+          <div
             key={slide.src}
-            src={slide.src}
-            alt={slide.alt}
-            loading={index === 0 ? "eager" : "lazy"}
-            data-no-parallax
             className={`ol-photo-slide${index === active ? " is-active" : ""}${index === leaving ? " is-leaving" : ""}`}
-          />
+          >
+            <img
+              className="fit-bg"
+              src={slide.src}
+              alt=""
+              aria-hidden="true"
+              loading={index === 0 ? "eager" : "lazy"}
+              data-no-parallax
+            />
+            <img
+              className="fit-fg"
+              src={slide.src}
+              alt={slide.alt}
+              loading={index === 0 ? "eager" : "lazy"}
+              data-no-parallax
+            />
+          </div>
         ))}
       </div>
       <div className="ol-photo-rail-wrap">
@@ -325,7 +345,10 @@ export function DarkMedia({ id, kicker, title, image, alt, reverse = true, copy,
           {children}
         </div>
         <div className="ol-dk-media">
-          <div className="ol-px-media"><img src={image} alt={alt} loading="lazy" /></div>
+          <div className="ol-px-media">
+            <img className="fit-bg" src={image} alt="" aria-hidden="true" loading="lazy" data-no-parallax />
+            <img className="fit-fg" src={image} alt={alt} loading="lazy" data-no-parallax />
+          </div>
         </div>
       </div>
     </section>

@@ -169,7 +169,8 @@ export default function ProjectsPage() {
       <section className="pl-banner" data-px="hero" data-nav-dark data-header-title="Projects">
         <div className="pl-banner__frame">
           <div className="pl-banner__media">
-            <img src="/Image/bce/site/hero-slide-04.webp" alt="Aerial view of BCE boom pumps delivering concrete across a major project in Cambodia" fetchPriority="high" decoding="async" />
+            <img className="fit-bg" src="/Image/bce/site/hero-slide-04.webp" alt="" aria-hidden="true" fetchPriority="high" decoding="async" data-no-parallax />
+            <img className="fit-fg" src="/Image/bce/site/hero-slide-04.webp" alt="Aerial view of BCE boom pumps delivering concrete across a major project in Cambodia" fetchPriority="high" decoding="async" data-no-parallax />
           </div>
 
           <div className="pl-banner__body">
@@ -223,7 +224,8 @@ export default function ProjectsPage() {
                     data-cursor-icon="arrow"
                   >
                     <div className="pl-tile__media">
-                      <img src={project.gallery[0].image} alt={`${project.name}, ${project.location}`} loading="lazy" />
+                      <img className="fit-bg" src={project.gallery[0].image} alt="" aria-hidden="true" loading="lazy" data-no-parallax />
+                      <img className="fit-fg" src={project.gallery[0].image} alt={`${project.name}, ${project.location}`} loading="lazy" data-no-parallax />
                       <span className="pl-tile__cat">{project.category}</span>
                     </div>
 

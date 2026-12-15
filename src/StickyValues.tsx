@@ -239,12 +239,8 @@ export default function StickyValues({
                     ) : null}
                   </div>
                   <figure className="abv-card-photo">
-                    <img
-                      src={v.image}
-                      alt={v.alt}
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <img className="fit-bg" src={v.image} alt="" aria-hidden="true" loading="lazy" decoding="async" data-no-parallax />
+                    <img className="fit-fg" src={v.image} alt={v.alt} loading="lazy" decoding="async" data-no-parallax />
                   </figure>
                 </li>
               ))}
@@ -252,20 +248,20 @@ export default function StickyValues({
           </div>
           <div className="abv-vision-images" aria-hidden>
             <div className="abv-base">
-              <img
-                data-no-parallax
-                src={items[0].image}
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
+              <div className="abv-imgfit">
+                <img className="fit-bg" data-no-parallax src={items[0].image} alt="" loading="lazy" decoding="async" />
+                <img className="fit-fg" data-no-parallax src={items[0].image} alt="" loading="lazy" decoding="async" />
+              </div>
             </div>
             {items.slice(1).map((v) => (
               <div key={v.image} className="abv-group">
                 <div className="abv-overlay" />
                 <div className="abv-image">
                   <div className="abv-mask">
-                    <img data-no-parallax src={v.image} alt="" loading="lazy" decoding="async" />
+                    <div className="abv-imgfit">
+                      <img className="fit-bg" data-no-parallax src={v.image} alt="" loading="lazy" decoding="async" />
+                      <img className="fit-fg" data-no-parallax src={v.image} alt="" loading="lazy" decoding="async" />
+                    </div>
                   </div>
                 </div>
               </div>

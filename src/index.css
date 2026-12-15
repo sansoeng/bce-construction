@@ -4265,7 +4265,7 @@ html[lang="km"] .ol-hl-title, html[lang="km"] .ol-lead-copy { line-height: 1.4; 
 .ol-hero-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 .ol-hero-media { position: absolute; left: 0; top: 40vh; width: 100%; height: 100vh; transform: translate3d(0, calc(-40vh * (1 - var(--p, 0))), 0); will-change: transform; }
 .ol-hero-media img { width: 100%; height: 100%; object-fit: cover; animation: ol-hero-in 2s cubic-bezier(.17, .84, .44, 1) .1s backwards; }
-@keyframes ol-hero-in { from { opacity: 0; transform: scale(1.08); } }
+@keyframes ol-hero-in { from { opacity: 0; } }
 /* The scrim never moves with the parallax: it belongs to the frame, not the photo. */
 .ol-hero-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(180deg, rgb(15 17 19 / .55) 0%, rgb(15 17 19 / .10) 40%, rgb(15 17 19 / .62) 78%, rgb(15 17 19 / .86) 100%); }
@@ -6454,4 +6454,220 @@ html[lang="km"] .fg-btn.is-outline-white {
   .hb-char, .hb-word-i, .hb-cta-wrap { opacity: 1; transform: none; animation: none !important; }
   .hb-word { clip-path: none; }
   .hb-rail-item.is-active .hb-rail-fill { transform: scaleX(1) !important; }
+}
+
+
+/* ================================================================================================== */
+/* Full-photo framing: show the whole photo (no equipment cut) with a blurred cover backdrop filling  */
+/* any letterbox space. Every fit uses two layers: .fit-bg (cover, blurred) + .fit-fg (contain).       */
+/* ================================================================================================== */
+.ol-hero-media > .fit-bg,
+.ol-photo-slide > .fit-bg,
+.ol-photo-single > .fit-bg,
+.ol-solution-media > .fit-bg,
+.abv-card-photo > .fit-bg,
+.abv-imgfit > .fit-bg,
+.ab-miles-media > .fit-bg,
+.fit-frame > .fit-bg,
+.offer-fit > .fit-bg,
+.post-tile__bg {
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  filter: blur(28px) saturate(1.04) brightness(.76);
+  transform: scale(1.08);
+  pointer-events: none;
+  user-select: none;
+  border-radius: 0 !important;
+}
+
+.ol-hero-media > .fit-fg,
+.ol-photo-slide > .fit-fg,
+.ol-photo-single > .fit-fg,
+.ol-solution-media > .fit-fg,
+.abv-card-photo > .fit-fg,
+.abv-imgfit > .fit-fg,
+.ab-miles-media > .fit-fg,
+.fit-frame > .fit-fg,
+.offer-fit > .fit-fg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+  border-radius: 0 !important;
+}
+
+/* --- Home hero banner photo slides: full photo + blurred backdrop ---------------------------------- */
+.hb-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: .45;
+  transform: translate3d(0, -9%, 0);
+  transition: transform 1.4s var(--hb-ease), opacity 1s linear;
+}
+.hb-slide.is-active .hb-photo { opacity: 1; transform: none; transition: transform 1.4s var(--hb-ease), opacity 0s; }
+.hb-slide.is-leaving .hb-photo { opacity: .3; transform: translate3d(0, 12%, 0); transition: transform 1.4s var(--hb-ease), opacity 1.2s linear; }
+.hb-slide.is-parked .hb-photo { transition: none; opacity: .5; transform: translate3d(0, -9%, 0); }
+.hb-photo-bg {
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  filter: blur(32px) saturate(1.04) brightness(.78);
+  transform: scale(1.08);
+  pointer-events: none;
+  user-select: none;
+}
+.hb-photo-fg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb-photo { transition: none; transform: none; opacity: 1; }
+}
+
+/* --- Inner page heroes (ParallaxHero) -------------------------------------------------------------- */
+.ol-hero-media > .fit-bg { animation: none !important; }
+.ol-hero-media > .fit-fg { animation: ol-hero-in 1.6s cubic-bezier(.17, .84, .44, 1) .1s backwards; }
+
+/* --- PhotoAutoSlider (business cards, lab/materials/engineering, coverage fleet) ------------------- */
+.ol-photo-slide { overflow: hidden; object-fit: fill; }
+.ol-photo-single { position: absolute; inset: 0; overflow: hidden; }
+
+/* --- Business solution cards + Fleet gallery ------------------------------------------------------- */
+@media (hover: hover) {
+  .ol-solution:hover .ol-solution-media > .fit-fg { transform: none; }
+  .ol-solution:hover .ol-solution-media > .fit-bg { transform: scale(1.1); }
+}
+
+/* --- StickyValues / AboutValues images (HSE, fleet jobs, values, careers) -------------------------- */
+.abv-card-photo { position: relative; }
+.abv-imgfit { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.abv-base .abv-imgfit { position: absolute; inset: 0; }
+.abv-mask .abv-imgfit { position: absolute; inset: 0; }
+
+/* --- About milestones ------------------------------------------------------------------------------ */
+.ab-miles-media { position: relative; }
+.ab-miles-media > .fit-bg { filter: blur(26px) grayscale(1) brightness(.7); }
+.ab-miles-media > .fit-fg { filter: grayscale(1); }
+
+/* --- Blog tiles + article figure ------------------------------------------------------------------- */
+.post-tile__bg { transition: none; }
+.post-tile__image { position: relative; z-index: 1; }
+.fit-frame { position: relative; }
+
+/* --- Home core business band ---------------------------------------------------------------------- */
+.offer-fit { position: absolute; inset: 0; overflow: hidden; }
+.offer-fit > .fit-bg { filter: blur(30px) saturate(1.04) brightness(.78); }
+
+
+/* --- Extended fit coverage: project pages, other-business tiles, DarkMedia, About zoom ---------------- */
+.ol-photo-slider .ol-px-media { height: 100%; transform: none; }
+.ol-dk-media .ol-px-media { height: 100%; transform: none; }
+.ol-dk-media > .ol-px-media > .fit-bg,
+.ol-other-tile > .fit-bg,
+.ol-work-media > .fit-bg,
+.pl-banner__media > .fit-bg,
+.pl-tile__media > .fit-bg,
+.pd-hero > .fit-bg,
+.kp-media > .fit-bg,
+.pd-next-media > .fit-bg,
+.abz-tile > .fit-bg {
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  filter: blur(28px) saturate(1.04) brightness(.76);
+  transform: scale(1.08);
+  pointer-events: none;
+  user-select: none;
+  border-radius: 0 !important;
+}
+.ol-dk-media > .ol-px-media > .fit-fg,
+.ol-other-tile > .fit-fg,
+.ol-work-media > .fit-fg,
+.pl-banner__media > .fit-fg,
+.pl-tile__media > .fit-fg,
+.pd-hero > .fit-fg,
+.kp-media > .fit-fg,
+.pd-next-media > .fit-fg,
+.abz-tile > .fit-fg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+  border-radius: 0 !important;
+}
+.ol-dk-media > .ol-px-media { position: relative; }
+.pl-banner__media > .fit-fg { object-position: center; }
+.pd-hero, .pd-next-media, .kp-media, .pl-tile__media, .abz-tile { position: relative; }
+@media (hover: hover) {
+  .ol-other-tile:hover > .fit-fg,
+  .ol-work-card:hover .ol-work-media > .fit-fg,
+  .pl-tile:hover .pl-tile__media > .fit-fg,
+  .pl-tile:focus-visible .pl-tile__media > .fit-fg,
+  a.kp-item:hover .kp-media > .fit-fg,
+  a.kp-item:focus-visible .kp-media > .fit-fg { transform: none; }
+  .ol-other-tile:hover > .fit-bg,
+  .ol-work-card:hover .ol-work-media > .fit-bg,
+  .pl-tile:hover .pl-tile__media > .fit-bg,
+  .pl-tile:focus-visible .pl-tile__media > .fit-bg,
+  a.kp-item:hover .kp-media > .fit-bg,
+  a.kp-item:focus-visible .kp-media > .fit-bg { transform: scale(1.1); }
+}
+.pl-list[data-reveal-ready] .pl-tile__media:not(.is-revealed) > img { opacity: 0; }
+.pl-tile__media.is-revealed > img { animation: pl-reveal 1.2s cubic-bezier(.41, .35, .2, 1) calc(var(--i, 0) * .16s) backwards; }
+.kp[data-reveal-ready] .kp-media:not(.is-revealed) > img { opacity: 0 !important; }
+.ol-other-tile > img, .ol-work-media > img, .pl-banner__media > img, .pl-tile__media > img, .pd-hero > img, .kp-media > img, .pd-next-media > img, .abz-tile > img { animation: none; }
+
+
+/* Home commitments pinned background: keep the full panorama visible */
+.vision-img-scroll > .fit-bg {
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  filter: blur(30px) saturate(1.04) brightness(.72);
+  transform: scale(1.08);
+  pointer-events: none;
+  user-select: none;
+}
+.vision-img-scroll > .fit-fg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
 }

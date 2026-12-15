@@ -244,7 +244,8 @@ function Milestones() {
             <div className="ab-miles-card">
               <p className="ab-miles-text">{milestone.text}</p>
               <div className="ab-miles-media">
-                <img src={milestone.image} alt={milestone.imageAlt} loading="lazy" decoding="async" draggable={false} />
+                <img className="fit-bg" src={milestone.image} alt="" aria-hidden="true" loading="lazy" decoding="async" draggable={false} data-no-parallax />
+                <img className="fit-fg" src={milestone.image} alt={milestone.imageAlt} loading="lazy" decoding="async" draggable={false} data-no-parallax />
               </div>
               <h3 id={`ab-miles-${index}`} className="ab-miles-title">
                 {milestone.title}

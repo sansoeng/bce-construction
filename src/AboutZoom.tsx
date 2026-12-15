@@ -119,7 +119,8 @@ export default function AboutZoom() {
             <div key={row} className={`abz-row abz-row-${row}`}>
               {tiles.map((t) => (
                 <div key={t.id} className={`abz-tile abz-${t.pos}`}>
-                  <img className="no-radius" src={photo(t.id)} alt="" loading={t.pos === "center" ? "eager" : "lazy"} decoding="async" style={t.focus ? { objectPosition: t.focus } : undefined} />
+                  <img className="fit-bg no-radius" src={photo(t.id)} alt="" aria-hidden="true" loading={t.pos === "center" ? "eager" : "lazy"} decoding="async" data-no-parallax />
+                  <img className="fit-fg no-radius" src={photo(t.id)} alt="" loading={t.pos === "center" ? "eager" : "lazy"} decoding="async" data-no-parallax style={t.focus ? { objectPosition: t.focus } : undefined} />
                 </div>
               ))}
             </div>

@@ -219,7 +219,8 @@ export default function FleetPage() {
                   aria-label={`${item.title} — ${item.subtitle}`}
                 >
                   <div className="ol-solution-media">
-                    <img src={item.image} alt={item.title} loading="lazy" />
+                    <img className="fit-bg" src={item.image} alt="" aria-hidden="true" loading="lazy" data-no-parallax />
+                    <img className="fit-fg" src={item.image} alt={item.title} loading="lazy" data-no-parallax />
                   </div>
                 </button>
                 <h3 className="ol-solution-title">{item.title}</h3>

@@ -172,15 +172,27 @@ export function HeroBanner({ slides, aside }: { slides: HeroSlide[]; aside?: Rea
                     }}
                   />
                 ) : (
-                  <img
-                    className="hb-img no-radius"
-                    src={slide.image}
-                    alt={slide.alt}
-                    style={{ objectPosition: slide.position }}
-                    loading={index === 0 ? "eager" : "lazy"}
-                    decoding="async"
-                    data-no-parallax
-                  />
+                  <div className="hb-photo">
+                    <img
+                      className="hb-photo-bg no-radius"
+                      src={slide.image}
+                      alt=""
+                      aria-hidden="true"
+                      style={{ objectPosition: slide.position }}
+                      loading={index === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                      data-no-parallax
+                    />
+                    <img
+                      className="hb-photo-fg no-radius"
+                      src={slide.image}
+                      alt={slide.alt}
+                      style={{ objectPosition: slide.position }}
+                      loading={index === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                      data-no-parallax
+                    />
+                  </div>
                 )}
               </div>
             );
