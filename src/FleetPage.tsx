@@ -32,15 +32,15 @@ const TOPICS = [
 ] as const
 
 const LEGACY_FLEET_MAP: Record<string, string> = {
-  "/Image/bce/fleet/01-batching.jpg": "/Image/bce/site/biz-ready-mix.webp",
+  "/Image/bce/fleet/01-batching.jpg": "/Image/bce/site/hero-slide-02-rmc-2026.webp",
   "/Image/bce/fleet/03-mixer.jpg": "/Image/bce/site/bd-rental-mixer.webp",
-  "/Image/bce/fleet/02-pump.jpg": "/Image/bce/site/fleet-pump.webp",
+  "/Image/bce/fleet/02-pump.jpg": "/Image/bce/site/fleet-pump-2026.webp",
   "/Image/bce/fleet/04-loader.jpg": "/Image/bce/site/fleet-loader.webp",
-  "/Image/bce/fleet/05-piling.jpg": "/Image/bce/site/fleet-piling.webp",
+  "/Image/bce/fleet/05-piling.jpg": "/Image/bce/site/fleet-piling-2026.webp",
   "/Image/bce/fleet/06-crane-truck.jpg": "/Image/bce/site/fleet-crane-truck.webp",
   "/Image/bce/fleet/07-tower-crane.jpg": "/Image/bce/site/fleet-tower-crane.webp",
   "/Image/bce/fleet/09-lift.jpg": "/Image/bce/site/fleet-lift.webp",
-  "/Image/bce/fleet/08-lab.jpg": "/Image/bce/site/milestone-2023.webp",
+  "/Image/bce/fleet/08-lab.jpg": "/Image/bce/site/lab-cylinders-2026.webp",
 }
 
 const EXTRA_FLEET_GALLERY = [
@@ -85,12 +85,12 @@ export default function FleetPage() {
           ...fleet.rows.map((row) => ({
             title: row.label,
             subtitle: `${row.value}${row.note && !row.value.includes(row.note) ? ` · ${row.note}` : ""}`,
-            image: row.image || "/Image/bce/site/biz-ready-mix.webp",
+            image: row.image || "/Image/bce/site/biz-ready-mix-2026.webp",
           })),
           {
             title: translate("Laboratory testing"),
             subtitle: translate("Slump, compressive strength and material testing"),
-            image: "/Image/bce/site/milestone-2023.webp",
+            image: "/Image/bce/site/lab-cylinders-2026.webp",
           },
         ]
   ).map((item) => ({

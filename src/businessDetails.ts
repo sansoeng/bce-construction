@@ -112,8 +112,8 @@ export const businessDetails: BusinessDetail[] = [
     slug: "piling",
     name: "Piling",
     tagline: "Foundations",
-    heroImage: "/Image/bce/site/bd-piling-hero.webp",
-    heroAlt: "BCE hydraulic static piling rig and mobile crane on a foundation site",
+    heroImage: "/Image/bce/site/hero-piling-2026.webp",
+    heroAlt: "BCE piling rigs installing reinforced concrete piles on a foundation site",
     intro: "Reinforced concrete piles for bridges, roads and buildings, installed with our own rigs and crews and backed by concrete and laboratory quality control from the same team.",
     valuesKicker: "Why BCE for piling",
     valuesTitle: "Foundations built on control",
@@ -152,8 +152,8 @@ export const businessDetails: BusinessDetail[] = [
       {
         title: "Pressed and driven RC piles",
         text: "Hydraulic static pressing and driven reinforced concrete piles for foundations where vibration and spoil must stay controlled.",
-        image: "/Image/bce/site/bd-piling-pressed.webp",
-        alt: "Hydraulic static pressing machine with concrete counterweights driving RC piles",
+        image: "/Image/bce/site/bd-piling-pressed-2026.webp",
+        alt: "BCE hydraulic piling rig driving reinforced concrete piles on a foundation site",
       },
       {
         title: "Bridge and infrastructure foundations",
@@ -371,8 +371,8 @@ export const businessDetails: BusinessDetail[] = [
       {
         title: "Piling rig hire",
         text: "Piling rigs and crews available for foundation works, backed by our own maintenance team.",
-        image: "/Image/bce/site/bd-rental-piling.webp",
-        alt: "BCE crane truck and piling crew mobilising precast reinforced concrete piles",
+        image: "/Image/bce/site/bd-rental-piling-2026.webp",
+        alt: "BCE piling rig with concrete mixer and pump trucks on a foundation site",
       },
     ],
     capacityKicker: "Fleet and coverage",

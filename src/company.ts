@@ -24,10 +24,10 @@ export type Business = {
 
 // BCE's five business areas (Corporate Profile 2026, p. 07). Details reuse figures stated elsewhere on the site.
 export const offerings: Business[] = [
-  { slug: "ready-mix-concrete", name: "Ready-Mix Concrete", tagline: "Supply and logistics", image: "/Image/bce/site/biz-ready-mix.webp", bg: "#293e8a", fg: "#fff",
+  { slug: "ready-mix-concrete", name: "Ready-Mix Concrete", tagline: "Supply and logistics", image: "/Image/bce/site/biz-ready-mix-2026.webp", bg: "#293e8a", fg: "#fff",
     intro: "Quality-controlled concrete from our four batching plants, each producing 70 m³ an hour, delivered to site by our own fleet of 41 mixer trucks.",
     details: ["4 batching plants", "70 m³/hr per plant", "41 mixer trucks", "Slump and strength testing"] },
-  { slug: "piling", name: "Piling", tagline: "Foundations", image: "/Image/bce/site/biz-piling.webp", bg: "#2a2927", fg: "#fff",
+  { slug: "piling", name: "Piling", tagline: "Foundations", image: "/Image/bce/site/biz-piling-2026.webp", bg: "#2a2927", fg: "#fff",
     intro: "Reinforced concrete piles for infrastructure and buildings, installed with our own piling rigs and backed by laboratory quality control.",
     details: ["Reinforced concrete piles", "Our own piling rigs", "Infrastructure and buildings", "Laboratory quality control"] },
   { slug: "construction", name: "Construction", tagline: "Civil construction", image: "/Image/bce/site/biz-construction.webp", bg: "#6b635b", fg: "#fff",

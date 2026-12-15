@@ -24,7 +24,7 @@ const ROWS: { row: string; tiles: Tile[] }[] = [
     { pos: "right", id: "/Image/bce/site/bd-rmc-mass.webp", alt: "Boom pump placing concrete across a wide reinforced foundation slab" },
   ] },
   { row: "bottom", tiles: [
-    { pos: "midleft", id: "/Image/bce/site/hero-slide-03.webp", alt: "BCE hydraulic piling rigs installing reinforced concrete piles on site" },
+    { pos: "midleft", id: "/Image/bce/site/hero-piling-2026.webp", alt: "BCE piling rigs installing reinforced concrete piles on a foundation site" },
     { pos: "midright", id: "/Image/bce/site/milestone-2020.webp", alt: "BCE site engineers and supervisors coordinating structural works" },
   ] },
 ];

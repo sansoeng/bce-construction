@@ -122,8 +122,8 @@ export default function QualityPage({ fromCapabilities = false }: { fromCapabili
     quality.laboratory.imageAlt,
     quality.laboratory.photos,
     [
-      { image: "/Image/bce/laboratory_qa.webp", imageAlt: "BCE laboratory compression testing machine" },
-      { image: "/Image/bce/project_page_14.webp", imageAlt: "Aggregate and concrete cube specimens" },
+      { image: "/Image/bce/site/lab-technician-desk-2026.webp", imageAlt: "BCE laboratory technician recording test results at the laboratory desk" },
+      { image: "/Image/bce/site/lab-technician-2026.webp", imageAlt: "BCE laboratory technician reviewing test data at the computer" },
     ],
     1400,
   );

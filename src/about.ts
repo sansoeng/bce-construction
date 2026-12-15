@@ -119,7 +119,7 @@ export const DEFAULT_ABOUT: AboutContent = {
         year: "2015",
         title: "Restructured for growth",
         text: "The company is restructured into its current organisation, bringing batching, piling and civil works under one management team.",
-        image: "/Image/bce/site/biz-ready-mix.webp",
+        image: "/Image/bce/site/biz-ready-mix-2026.webp",
         imageAlt: "BCE concrete batching plant and mixer truck loading under silos",
       },
       {

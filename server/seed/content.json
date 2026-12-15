@@ -32,8 +32,8 @@
               "ctaHref": "/businesses",
               "image": "/Image/bce/site/hero-slide-01.webp",
               "alt": "BCE concrete mixer truck fleet lined up in front of the Battambang batching plant",
-              "video": "/video/hero_highlight-2026-12-15-v2.mp4",
-              "poster": "/video/hero_highlight-poster-2026-12-15-v2.webp",
+              "video": "/video/hero_highlight-2026-12-15-v3.mp4",
+              "poster": "/video/hero_highlight-poster-2026-12-15-v3.webp",
               "position": "50% 45%"
             },
             {
@@ -44,8 +44,8 @@
               ],
               "ctaLabel": "Ready-Mix Concrete",
               "ctaHref": "/business/ready-mix-concrete",
-              "image": "/Image/bce/site/hero-slide-02.webp",
-              "alt": "BCE computerized batching plant, aggregate hoppers and cement silos in Battambang",
+              "image": "/Image/bce/site/hero-slide-02-rmc-2026.webp",
+              "alt": "BCE batching plant loading ready-mix concrete mixer trucks in Battambang",
               "video": "",
               "poster": "",
               "position": "50% 50%"
@@ -58,8 +58,8 @@
               ],
               "ctaLabel": "Foundation Piling",
               "ctaHref": "/business/piling",
-              "image": "/Image/bce/site/hero-slide-03.webp",
-              "alt": "BCE hydraulic piling rigs and crew installing reinforced concrete piles on site",
+              "image": "/Image/bce/site/hero-piling-2026.webp",
+              "alt": "BCE piling rigs installing reinforced concrete piles on a foundation site",
               "video": "",
               "poster": "",
               "position": "50% 55%"
@@ -475,7 +475,7 @@
                 "លក្ខណៈបច្ចេកទេស។"
               ],
               "ctaLabel": "បេតុងលាយស្រេច",
-              "alt": "ស៊ីឡូរោងចក្រលាយបេតុងរបស់ BCE មើលពីលើ"
+              "alt": "រោងចក្រលាយបេតុងរបស់ BCE កំពុងផ្ទុកបេតុងលាយស្រេចចូលរថយន្តលាយបេតុងនៅបាត់ដំបង"
             },
             {
               "label": "ការងារបុកសសរគ្រឹះ និងខួងគ្រឹះ",
@@ -484,7 +484,7 @@
                 "ដើម្បីភាពរឹងមាំ។"
               ],
               "ctaLabel": "ការបោះសសរស្ដម្ភគ្រឹះ",
-              "alt": "ម៉ាស៊ីនបោះសសរស្ដម្ភធារាសាស្ត្រកំពុងដំណើរការក្បែររថយន្តលាយបេតុង"
+              "alt": "ម៉ាស៊ីនបោះសសរស្ដម្ភរបស់ BCE កំពុងដំឡើងសសរស្ដម្ភបេតុងពង្រឹងដែកនៅការដ្ឋានគ្រឹះ"
             },
             {
               "label": "សំណង់ស៊ីវិល",
@@ -1273,16 +1273,16 @@
               "value": "For every new design"
             }
           ],
-          "image": "/Image/bce/cert_mix_design.webp",
-          "imageAlt": "Concrete test specimens side by side",
+          "image": "/Image/bce/site/lab-cylinders-2026.webp",
+          "imageAlt": "BCE laboratory technician checking concrete cylinder specimens",
           "photos": [
             {
-              "image": "/Image/bce/laboratory_qa.webp",
-              "imageAlt": "BCE laboratory compression testing machine"
+              "image": "/Image/bce/site/lab-technician-desk-2026.webp",
+              "imageAlt": "BCE laboratory technician recording test results at the laboratory desk"
             },
             {
-              "image": "/Image/bce/project_page_14.webp",
-              "imageAlt": "Aggregate and concrete cube specimens"
+              "image": "/Image/bce/site/lab-technician-2026.webp",
+              "imageAlt": "BCE laboratory technician reviewing test data at the computer"
             }
           ]
         },
@@ -1586,7 +1586,7 @@
               "label": "Batching plants",
               "value": "04  /  70 m³/hr each",
               "note": "70 m³/hr each",
-              "image": "/Image/bce/site/biz-ready-mix.webp"
+              "image": "/Image/bce/site/hero-slide-02-rmc-2026.webp"
             },
             {
               "label": "Mixer trucks",
@@ -1598,13 +1598,13 @@
               "label": "Pump trucks",
               "value": "08",
               "note": "Placing and boom pumps",
-              "image": "/Image/bce/site/fleet-pump.webp"
+              "image": "/Image/bce/site/fleet-pump-2026.webp"
             },
             {
               "label": "Piling rigs",
               "value": "07",
               "note": "Bore and hammer rigs",
-              "image": "/Image/bce/site/fleet-piling.webp"
+              "image": "/Image/bce/site/fleet-piling-2026.webp"
             },
             {
               "label": "Wheel loaders",
@@ -1638,22 +1638,22 @@
             {
               "title": "Batching plants",
               "subtitle": "04  /  70 m³/hr each",
-              "image": "/Image/bce/fleet/01-batching.jpg"
+              "image": "/Image/bce/site/hero-slide-02-rmc-2026.webp"
             },
             {
               "title": "Mixer trucks",
               "subtitle": "41 · 13 provinces + Phnom Penh",
-              "image": "/Image/bce/fleet/03-mixer.jpg"
+              "image": "/Image/bce/site/bd-rental-mixer.webp"
             },
             {
               "title": "Pump trucks",
               "subtitle": "08 · Placing and boom pumps",
-              "image": "/Image/bce/fleet/02-pump.jpg"
+              "image": "/Image/bce/site/fleet-pump-2026.webp"
             },
             {
               "title": "Piling rigs",
               "subtitle": "07 · Bore and hammer rigs",
-              "image": "/Image/bce/fleet/05-piling.jpg"
+              "image": "/Image/bce/site/fleet-piling-2026.webp"
             },
             {
               "title": "Wheel loaders",
@@ -1678,7 +1678,7 @@
             {
               "title": "Laboratory testing",
               "subtitle": "Slump, compressive strength and material testing",
-              "image": "/Image/bce/fleet/08-lab.jpg"
+              "image": "/Image/bce/site/lab-cylinders-2026.webp"
             }
           ],
           "ctaLabel": "Hire our equipment",
@@ -1828,7 +1828,7 @@
               "value": "សម្រាប់រូបមន្តថ្មីនីមួយៗ"
             }
           ],
-          "imageAlt": "គំរូតេស្តបេតុងតម្រៀងគ្នា"
+          "imageAlt": "បច្ចេកទេសពិសោធន៍របស់ BCE កំពុងពិនិត្យសំណាកស៊ីឡាំងបេតុង"
         },
         "materials": {
           "title": "វិញ្ញាបនបត្រវត្ថុធាតុដើម",
@@ -2211,7 +2211,7 @@
               "year": "2015",
               "title": "Restructured for growth",
               "text": "The company is restructured into its current organisation, bringing batching, piling and civil works under one management team.",
-              "image": "/Image/bce/site/biz-ready-mix.webp",
+              "image": "/Image/bce/site/biz-ready-mix-2026.webp",
               "imageAlt": "BCE concrete batching plant and mixer truck loading under silos"
             },
             {
@@ -2440,7 +2440,7 @@
             {
               "title": "រៀបចំរចនាសម្ព័ន្ធឡើងវិញដើម្បីកំណើន",
               "text": "ក្រុមហ៊ុនត្រូវបានរៀបចំរចនាសម្ព័ន្ធឡើងវិញ ជាទម្រង់ស្ថាប័នបច្ចុប្បន្ន ដោយបញ្ចូលការងារលាយបេតុង ការបោះសសរស្ដម្ភ និងសំណង់ស៊ីវិល ក្រោមក្រុមគ្រប់គ្រងតែមួយ។",
-              "imageAlt": "រោងចក្រលាយបេតុង និងគំនរថ្ម និងខ្សាច់"
+              "imageAlt": "រោងចក្រលាយបេតុង និងរថយន្តលាយបេតុងកំពុងផ្ទុកបេតុង"
             },
             {
               "title": "រោងចក្រ និងកងគ្រឿងចក្រទំនើប",
@@ -4770,8 +4770,8 @@
         "slug": "piling",
         "name": "Piling",
         "tagline": "Foundations",
-        "heroImage": "/Image/bce/site/bd-piling-hero.webp",
-        "heroAlt": "BCE hydraulic static piling rig and mobile crane on a foundation site",
+        "heroImage": "/Image/bce/site/hero-piling-2026.webp",
+        "heroAlt": "BCE piling rigs installing reinforced concrete piles on a foundation site",
         "intro": "Reinforced concrete piles for bridges, roads and buildings, installed with our own rigs and crews and backed by concrete and laboratory quality control from the same team.",
         "valuesKicker": "Why BCE for piling",
         "valuesTitle": "Foundations built on control",
@@ -4810,8 +4810,8 @@
           {
             "title": "Pressed and driven RC piles",
             "text": "Hydraulic static pressing and driven reinforced concrete piles for foundations where vibration and spoil must stay controlled.",
-            "image": "/Image/bce/site/bd-piling-pressed.webp",
-            "alt": "Hydraulic static pressing machine with concrete counterweights driving RC piles"
+            "image": "/Image/bce/site/bd-piling-pressed-2026.webp",
+            "alt": "BCE hydraulic piling rig driving reinforced concrete piles on a foundation site"
           },
           {
             "title": "Bridge and infrastructure foundations",
@@ -4855,7 +4855,7 @@
       "km": {
         "name": "ការបោះសសរស្ដម្ភ",
         "tagline": "គ្រឹះ",
-        "heroAlt": "ការដាក់ដែកគោល និងចាក់បេតុងសម្រាប់គ្រឹះរបស់ BCE",
+        "heroAlt": "ម៉ាស៊ីនបោះសសរស្ដម្ភរបស់ BCE កំពុងដំឡើងសសរស្ដម្ភបេតុងពង្រឹងដែកនៅការដ្ឋានគ្រឹះ",
         "intro": "សសរស្ដម្ភបេតុងពង្រឹងដែកសម្រាប់ស្ពាន ផ្លូវ និងអគារ ដំឡើងដោយម៉ាស៊ីន និងក្រុមកម្មកររបស់យើងផ្ទាល់ ព្រមទាំងមានការត្រួតពិនិត្យគុណភាពបេតុង និងមន្ទីរពិសោធន៍ពីក្រុមតែមួយ។",
         "valuesKicker": "ហេតុអ្វីជ្រើសរើស BCE សម្រាប់ការបោះសសរស្ដម្ភ",
         "valuesTitle": "គ្រឹះដែលកសាងលើការគ្រប់គ្រង",
@@ -4889,7 +4889,7 @@
           {
             "title": "សសរស្ដម្ភ RC ចុចដោយធារាសាស្ត្រ និងវាយចុះ",
             "text": "ការចុចដោយធារាសាស្ត្រស្តាទិច និងការវាយសសរស្ដម្ភបេតុងពង្រឹងដែក សម្រាប់គ្រឹះដែលត្រូវគ្រប់គ្រងការញ័រ និងការបាត់បង់ដី។",
-            "alt": "ទ្រុងដែកគោល និងការចាក់បេតុងសម្រាប់សសរស្ដម្ភ RC"
+            "alt": "ម៉ាស៊ីនបោះសសរស្ដម្ភធារាសាស្ត្ររបស់ BCE កំពុងបោះសសរស្ដម្ភបេតុងពង្រឹងដែកនៅការដ្ឋានគ្រឹះ"
           },
           {
             "title": "គ្រឹះស្ពាន និងហេដ្ឋារចនាសម្ព័ន្ធ",
@@ -5309,8 +5309,8 @@
           {
             "title": "Piling rig hire",
             "text": "Piling rigs and crews available for foundation works, backed by our own maintenance team.",
-            "image": "/Image/bce/site/bd-rental-piling.webp",
-            "alt": "BCE crane truck and piling crew mobilising precast reinforced concrete piles"
+            "image": "/Image/bce/site/bd-rental-piling-2026.webp",
+            "alt": "BCE piling rig with concrete mixer and pump trucks on a foundation site"
           }
         ],
         "capacityKicker": "Fleet and coverage",
@@ -5386,7 +5386,7 @@
           {
             "title": "ការជួលម៉ាស៊ីនបោះសសរស្ដម្ភ",
             "text": "ម៉ាស៊ីនបោះសសរស្ដម្ភ និងក្រុមកម្មករ អាចជួលបានសម្រាប់ការងារគ្រឹះ ដោយមានការគាំទ្រពីក្រុមថែទាំរបស់យើងផ្ទាល់។",
-            "alt": "ម៉ាស៊ីនបោះសសរស្ដម្ភ និងក្រុមកម្មកររបស់ BCE នៅការដ្ឋានគ្រឹះ"
+            "alt": "ម៉ាស៊ីនបោះសសរស្ដម្ភរបស់ BCE ជាមួយរថយន្តលាយបេតុង និងរថយន្តបូមបេតុងនៅការដ្ឋានគ្រឹះ"
           }
         ],
         "capacityKicker": "ក្រុមយានយន្ត និងតំបន់គ្របដណ្តប់",
@@ -5427,7 +5427,7 @@
         "slug": "ready-mix-concrete",
         "name": "Ready-Mix Concrete",
         "tagline": "Supply and logistics",
-        "image": "/Image/bce/site/biz-ready-mix.webp",
+        "image": "/Image/bce/site/biz-ready-mix-2026.webp",
         "bg": "#293e8a",
         "fg": "#fff",
         "intro": "Quality-controlled concrete from our four batching plants, each producing 70 m³ an hour, delivered to site by our own fleet of 41 mixer trucks.",
@@ -5459,7 +5459,7 @@
         "slug": "piling",
         "name": "Piling",
         "tagline": "Foundations",
-        "image": "/Image/bce/site/biz-piling.webp",
+        "image": "/Image/bce/site/biz-piling-2026.webp",
         "bg": "#2a2927",
         "fg": "#fff",
         "intro": "Reinforced concrete piles for infrastructure and buildings, installed with our own piling rigs and backed by laboratory quality control.",

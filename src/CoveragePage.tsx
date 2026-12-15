@@ -165,7 +165,7 @@ export default function CoveragePage() {
 
   const copy = homepage.coverage;
   const fleetSlides = quality.fleet.rows.map((row) => ({
-    src: row.image || "/Image/bce/site/biz-ready-mix.webp",
+    src: row.image || "/Image/bce/site/biz-ready-mix-2026.webp",
     alt: row.label,
   }));
   const sel = items[active];

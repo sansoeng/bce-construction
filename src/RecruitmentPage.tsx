@@ -44,8 +44,8 @@ const cultureItems: StickyItem[] = [
   {
     title: "30+ years of operational stability and growth",
     text: "Established in 1995, BCE offers dependable long-term employment, engineering mentorship, clear career advancement pathways, and skills certification.",
-    image: unsplash("/Image/bce/site/hero-slide-03.webp", 1800),
-    alt: "BCE hydraulic piling rigs and crew installing foundations on site",
+    image: unsplash("/Image/bce/site/hero-piling-2026.webp", 1800),
+    alt: "BCE piling rigs installing reinforced concrete piles on a foundation site",
   },
   {
     title: "Inclusive teamwork and competitive compensation",
