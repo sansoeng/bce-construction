@@ -151,7 +151,10 @@ function PartnerLogo({ partner }: { partner: { name: string; logo?: string } }) 
     <span className="glance-logo-mask">
       <span className="glance-logo-inner">
         {partner.logo ? (
-          <img src={partner.logo} alt={`${partner.name} logo`} decoding="async" />
+          <>
+            <img src={partner.logo} alt={`${partner.name} logo`} decoding="async" />
+            <span className="glance-logo-name">{partner.name}</span>
+          </>
         ) : (
           <span className="glance-wordmark">{partner.name}</span>
         )}

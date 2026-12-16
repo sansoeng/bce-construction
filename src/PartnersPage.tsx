@@ -149,7 +149,10 @@ export default function PartnersPage() {
                       <span className="glance-logo-mask">
                         <span className="glance-logo-inner">
                           {item.logo ? (
-                            <img src={item.logo} alt={`${item.name} logo`} loading="lazy" decoding="async" />
+                            <>
+                              <img src={item.logo} alt={`${item.name} logo`} loading="lazy" decoding="async" />
+                              <span className="glance-logo-name">{item.name}</span>
+                            </>
                           ) : (
                             <span className="glance-wordmark">{item.name}</span>
                           )}

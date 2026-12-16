@@ -1278,20 +1278,27 @@ html[lang="km"] .glance-num > span {
    it responds at once instead of inheriting the reveal delays. */
 .glance-logo-mask { display: flex; align-items: center; justify-content: center; width: 100%; padding: .35rem 0; }
 .glance-logo-inner {
-  display: flex; align-items: center; justify-content: center; width: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7rem; width: 100%;
   opacity: 0; transform: translate3d(0, 18px, 0);
   --ld: calc(.3s + var(--r, 0) * .12s + var(--c, 0) * .06s);
   transition: transform 1.1s cubic-bezier(.16, 1, .3, 1) var(--ld), opacity .8s cubic-bezier(.33, 1, .68, 1) var(--ld);
 }
 .glance.is-in .glance-logo-inner { opacity: 1; transform: none; }
 .glance-wordmark { font-size: clamp(1.05rem, 1.6vw, 1.5rem); font-weight: 500; line-height: 1.2; letter-spacing: -.015em; color: rgb(17 17 17 / .42); transition: color .5s ease; }
+.glance-logo-name {
+  display: block; max-width: 32ch;
+  font-size: clamp(.65rem, .8vw, .75rem); font-weight: 500; line-height: 1.35; letter-spacing: .005em;
+  color: rgb(17 17 17 / .48); text-wrap: balance; transition: color .5s ease;
+}
+html[lang="km"] .glance-logo-name { font-size: clamp(.7rem, .85vw, .8rem); line-height: 1.5; letter-spacing: 0; }
 .glance-logo img {
   width: auto; height: clamp(3.25rem, 4.6vw, 4.5rem); max-width: 88%; object-fit: contain;
   filter: grayscale(1); opacity: .5;
   transition: opacity .6s ease, filter .6s ease, transform .9s cubic-bezier(.16, 1, .3, 1);
 }
 @media (hover: hover) {
-  .glance-logo:hover .glance-wordmark { color: var(--ink); }
+  .glance-logo:hover .glance-wordmark,
+  .glance-logo:hover .glance-logo-name { color: var(--ink); }
   .glance-logo:hover img { filter: none; opacity: 1; transform: scale(1.04); }
 }
 @media (prefers-reduced-motion: reduce) { .glance-logo-inner { opacity: 1; transform: none; transition: none; } }
