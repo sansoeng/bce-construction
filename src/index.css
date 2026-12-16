@@ -1276,7 +1276,10 @@ html[lang="km"] .glance-num > span {
 /* Logos fade and rise into place row by row (the pair in each row a beat apart). No mask or blur: a clipped, blurred
    logo looked sliced mid-reveal, and the logos load up front so none pops in late. Hover is on the logo itself, so
    it responds at once instead of inheriting the reveal delays. */
-.glance-logo-mask { display: flex; align-items: center; justify-content: center; width: 100%; padding: .35rem 0; }
+/* The mask fills the cell's inner height and the inner stack stretches with it, so every caption can sit on the
+   cell's bottom edge. The logo's auto block margins centre it in the space left above the caption; wordmark-only
+   entries have a single child and stay centred vertically. */
+.glance-logo-mask { display: flex; flex: 1 1 auto; align-items: stretch; justify-content: center; width: 100%; padding: .35rem 0; }
 .glance-logo-inner {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7rem; width: 100%;
   opacity: 0; transform: translate3d(0, 18px, 0);
@@ -1293,6 +1296,7 @@ html[lang="km"] .glance-num > span {
 html[lang="km"] .glance-logo-name { font-size: clamp(.7rem, .85vw, .8rem); line-height: 1.5; letter-spacing: 0; }
 .glance-logo img {
   width: auto; height: clamp(3.25rem, 4.6vw, 4.5rem); max-width: 88%; object-fit: contain;
+  margin-block: auto;
   filter: grayscale(1); opacity: .5;
   transition: opacity .6s ease, filter .6s ease, transform .9s cubic-bezier(.16, 1, .3, 1);
 }
