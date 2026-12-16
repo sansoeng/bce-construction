@@ -1,4 +1,5 @@
 import { flushSync } from "react-dom";
+import { ROUTES } from "./routes";
 
 // Page transitions after telhaclarke.com.au (their Taxi.js GlobalTransition), as in-app navigation: links between our
 // pages swap the React page without a reload, so nothing has to download or boot up between the two halves.
@@ -207,12 +208,25 @@ export function navigateInstant(href: string, mode: string | null = null) {
   swap(href, true);
 }
 
+// The public paths the in-app router answers (src/main.tsx). A link to anything else — the PDF under /docs/, photos,
+// videos, the API — must be a normal browser navigation: swapping the React shell to a file URL would just render the
+// 404 page with the file's address in the bar instead of opening the file.
+const PAGE_SECTIONS = new Set([
+  "",
+  ...Object.values(ROUTES).map((path) => path.split("/")[1] ?? ""),
+  "capabilities",
+  "recruitment",
+  "news",
+  "quote",
+]);
+
 function onClick(e: MouseEvent) {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
   if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download") || "noTransition" in a.dataset) return;
   const url = new URL(a.href, location.href);
   if (url.origin !== location.origin) return; // tel:, mailto:, other sites
+  if (!PAGE_SECTIONS.has(url.pathname.split("/")[1] ?? "")) return; // files and non-page paths
   if (url.pathname + url.search === current) return; // same page: in-page anchors
   e.preventDefault();
   navigate(url.href, true);
