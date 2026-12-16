@@ -1296,6 +1296,11 @@ html[lang="km"] .glance-logo-name { font-size: clamp(.7rem, .85vw, .8rem); line-
   filter: grayscale(1); opacity: .5;
   transition: opacity .6s ease, filter .6s ease, transform .9s cubic-bezier(.16, 1, .3, 1);
 }
+/* The stacked BBU lockup (crest above the Khmer and English names) is taller than the side-by-side logos, so give it
+   a little more height to keep the name readable at grid size. */
+.glance-logo img[src*="build-bright-university-stacked"] {
+  height: clamp(4.5rem, 6.4vw, 6.5rem);
+}
 @media (hover: hover) {
   .glance-logo:hover .glance-wordmark,
   .glance-logo:hover .glance-logo-name { color: var(--ink); }

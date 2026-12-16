@@ -45,7 +45,7 @@ const LOGO = {
   hanshin: "/assets/partners/hanshin.jpg",
   sumec: "/assets/partners/sumec.webp",
   schneitec: "/assets/partners/schneitec.png",
-  bbu: "/assets/partners/build-bright-university.png",
+  bbu: "/assets/partners/build-bright-university-stacked.png",
   mpwt: "/assets/partners/mpwt.png",
   mme: "/assets/partners/mme.webp",
   mlvt: "/assets/partners/mlvt.webp",
@@ -238,6 +238,7 @@ const PARTNER_LOGOS: Record<string, string> = {
 /** Saved rows pointing at replaced artwork get the new (immutable-cache-safe) file path. */
 const LEGACY_LOGO_PATHS: Record<string, string> = {
   "/assets/partners/obayashi.svg": LOGO.obayashi,
+  "/assets/partners/build-bright-university.png": LOGO.bbu,
 };
 
 const applyPartnerLogos = (groups: PartnerGroup[]) => {
