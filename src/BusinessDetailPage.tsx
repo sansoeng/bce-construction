@@ -156,8 +156,7 @@ function OtherBusinessesRail({ items }: { items: BusinessDetail[] }) {
         {items.map((b) => (
           <li key={b.slug}>
             <a href={businessDetailHref(b.slug)} className="ol-other-tile">
-              <img className="fit-bg no-radius" src={offerings.find((o) => o.slug === b.slug)?.image ?? b.heroImage} alt="" aria-hidden="true" loading="lazy" data-no-parallax />
-              <img className="fit-fg no-radius" src={offerings.find((o) => o.slug === b.slug)?.image ?? b.heroImage} alt="" loading="lazy" data-no-parallax />
+              <img className="no-radius" src={offerings.find((o) => o.slug === b.slug)?.image ?? b.heroImage} alt="" loading="lazy" />
               <div className="ol-other-content">
                 <p className="ol-other-label">{b.tagline}</p>
                 <h3 className="ol-other-name">{b.name}</h3>
@@ -233,10 +232,7 @@ export default function BusinessDetailPage({ slug }: { slug: string }) {
           <ul className="ol-solutions-grid">
             {business.solutions.map((s) => (
               <li key={s.title} data-reveal className="ol-solution">
-                <div className="ol-solution-media">
-                  <img className="fit-bg" src={s.image} alt="" aria-hidden="true" loading="lazy" data-no-parallax />
-                  <img className="fit-fg" src={s.image} alt={s.alt} loading="lazy" data-no-parallax />
-                </div>
+                <div className="ol-solution-media"><img src={s.image} alt={s.alt} loading="lazy" /></div>
                 <h3 className="ol-solution-title">{s.title}</h3>
                 <p className="ol-solution-text">{s.text}</p>
               </li>
@@ -323,10 +319,7 @@ export default function BusinessDetailPage({ slug }: { slug: string }) {
           <div className="ol-work-grid">
             {related.map((p) => (
               <a key={p.slug} href={projectHref(p.slug)} className="ol-work-card">
-                <div className="ol-work-media">
-                  <img className="fit-bg" src={projectPhoto[p.slug] ?? p.gallery[0].image} alt="" aria-hidden="true" loading="lazy" data-no-parallax />
-                  <img className="fit-fg" src={projectPhoto[p.slug] ?? p.gallery[0].image} alt={`${p.name}, ${p.location}`} loading="lazy" data-no-parallax />
-                </div>
+                <div className="ol-work-media"><img src={projectPhoto[p.slug] ?? p.gallery[0].image} alt={`${p.name}, ${p.location}`} loading="lazy" /></div>
                 <div className="ol-work-info">
                   <span className="ol-work-name">{p.name}</span>
                   <span className="ol-work-location">{p.location}</span>

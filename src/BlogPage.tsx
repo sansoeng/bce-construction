@@ -45,18 +45,9 @@ function PostTile({ post, onSelect }: { post: BlogPost; onSelect: (slug: string)
       <div className="post-tile__thumbnail relative aspect-square overflow-hidden bg-[#EDEDED]">
         <img
           src={post.image}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          className="post-tile__bg no-radius"
-          data-no-parallax
-        />
-        <img
-          src={post.image}
           alt={post.alt}
           loading="lazy"
-          data-no-parallax
-          className="post-tile__image no-radius size-full object-contain"
+          className="post-tile__image no-radius size-full object-cover"
           style={
             {
               WebkitCornerSmoothing: "60%",
@@ -254,13 +245,11 @@ export default function BlogPage() {
                 </div>
               </div>
 
-              <figure className="fit-frame mx-auto mt-14 aspect-[4/3] w-full max-w-[1400px] overflow-hidden bg-[#EDEDED] md:mt-16 md:aspect-[1400/1013]">
-                <img className="fit-bg" src={currentPost.image} alt="" aria-hidden="true" data-no-parallax />
+              <figure className="mx-auto mt-14 aspect-[4/3] w-full max-w-[1400px] overflow-hidden bg-[#EDEDED] md:mt-16 md:aspect-[1400/1013]">
                 <img
-                  className="fit-fg"
                   src={currentPost.image}
                   alt={currentPost.alt}
-                  data-no-parallax
+                  className="size-full object-cover"
                   style={
                     {
                       WebkitCornerSmoothing: "60%",

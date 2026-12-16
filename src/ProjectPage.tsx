@@ -220,8 +220,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
 
         <figure className="mt-10 md:mt-16">
           <button type="button" className="pd-hero pd-zoom" data-cursor="View" aria-label={`View photo: ${hero.caption}`} onClick={() => setViewing(0)}>
-            <img className="fit-bg" src={hero.image} alt="" aria-hidden="true" fetchPriority="high" data-no-parallax />
-            <img className="fit-fg" src={hero.image} alt={hero.caption} fetchPriority="high" data-no-parallax />
+            <img src={hero.image} alt={hero.caption} fetchPriority="high" />
           </button>
           <figcaption className="pd-caption"><span data-split="content">{hero.caption}</span><span data-split="content">{project.location}</span></figcaption>
         </figure>
@@ -255,8 +254,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
               {rest.map((g, i) => (
                 <figure className="kp-item" key={g.image}>
                   <button type="button" className="kp-media pd-zoom" data-cursor="View" aria-label={`View photo: ${g.caption}`} onClick={() => setViewing(i + 1)}>
-                    <img className="fit-bg no-radius" src={g.image} alt="" aria-hidden="true" loading="lazy" data-no-parallax />
-                    <img className="fit-fg no-radius" src={g.image} alt={g.caption} loading="lazy" data-no-parallax />
+                    <img className="no-radius" src={g.image} alt={g.caption} loading="lazy" />
                   </button>
                   <figcaption className="kp-info"><span data-split="content">{g.caption}</span><span data-split="content" className="kp-detail">{pad(i + 2)}</span></figcaption>
                 </figure>
@@ -313,10 +311,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
             </span>
             <span className="pd-next-body !flex-row md:!items-center">
               <span data-split className="pd-next-name md:!w-[860px] md:!max-w-full md:!text-[44px]">{next.name}</span>
-              <span className="pd-next-media">
-                <img className="fit-bg" src={next.gallery[0].image} alt="" aria-hidden="true" loading="lazy" data-no-parallax />
-                <img className="fit-fg" src={next.gallery[0].image} alt="" loading="lazy" data-no-parallax />
-              </span>
+              <span className="pd-next-media"><img src={next.gallery[0].image} alt="" loading="lazy" /></span>
             </span>
           </a>
         </section>

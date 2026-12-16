@@ -360,8 +360,12 @@ export default function AboutValues() {
                     {v.text}
                   </p>
                   <figure className="abv-card-photo">
-                    <img className="fit-bg" src={photo(v.id, 1400)} alt="" aria-hidden="true" loading="lazy" decoding="async" data-no-parallax />
-                    <img className="fit-fg" src={photo(v.id, 1400)} alt={v.alt} loading="lazy" decoding="async" data-no-parallax />
+                    <img
+                      src={photo(v.id, 1400)}
+                      alt={v.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </figure>
                 </li>
               ))}
@@ -375,10 +379,14 @@ export default function AboutValues() {
                 <div className="abv-overlay" />
                 <div className="abv-image">
                   <div className="abv-mask">
-                    <div className="abv-imgfit">
-                      <img className="fit-bg no-radius" data-no-parallax src={photo(v.id, 1600)} alt="" loading="lazy" decoding="async" />
-                      <img className="fit-fg no-radius" data-no-parallax src={photo(v.id, 1600)} alt="" loading="lazy" decoding="async" />
-                    </div>
+                    <img
+                      data-no-parallax
+                      className="no-radius"
+                      src={photo(v.id, 1600)}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
                 </div>
               </div>
