@@ -41,14 +41,14 @@ export type PartnersContent = {
 };
 
 const LOGO = {
-  obayashi: "/assets/partners/obayashi-logo.svg",
-  hanshin: "/assets/partners/hanshin.jpg",
-  sumec: "/assets/partners/sumec.webp",
+  obayashi: "/assets/partners/obayashi-mark.svg",
+  hanshin: "/assets/partners/hanshin-icon.png",
+  sumec: "/assets/partners/sumec-icon.png",
   schneitec: "/assets/partners/schneitec.png",
-  bbu: "/assets/partners/build-bright-university-stacked.png",
+  bbu: "/assets/partners/build-bright-university-crest.png",
   mpwt: "/assets/partners/mpwt.png",
-  mme: "/assets/partners/mme.webp",
-  mlvt: "/assets/partners/mlvt.webp",
+  mme: "/assets/partners/mme-icon.png",
+  mlvt: "/assets/partners/mlvt-icon.png",
   mef: "/assets/partners/mef.webp",
   moi: "/assets/partners/moi.webp",
   tax: "/assets/partners/tax.webp",
@@ -60,9 +60,9 @@ const LOGO = {
   mowram: "/assets/partners/mowram.png",
   mrd: "/assets/partners/mrd.png",
   misti: "/assets/partners/misti.jpg",
-  moc: "/assets/partners/moc.png",
-  chipMong: "/assets/partners/chip-mong-group.png",
-  scg: "/assets/partners/scg.png",
+  moc: "/assets/partners/moc-icon.png",
+  chipMong: "/assets/partners/chip-mong-group-icon.png",
+  scg: "/assets/partners/scg-icon.png",
   sika: "/assets/partners/sika.png",
   conch: "/assets/partners/conch.jpg",
 } as const;
@@ -238,7 +238,16 @@ const PARTNER_LOGOS: Record<string, string> = {
 /** Saved rows pointing at replaced artwork get the new (immutable-cache-safe) file path. */
 const LEGACY_LOGO_PATHS: Record<string, string> = {
   "/assets/partners/obayashi.svg": LOGO.obayashi,
+  "/assets/partners/obayashi-logo.svg": LOGO.obayashi,
   "/assets/partners/build-bright-university.png": LOGO.bbu,
+  "/assets/partners/build-bright-university-stacked.png": LOGO.bbu,
+  "/assets/partners/hanshin.jpg": LOGO.hanshin,
+  "/assets/partners/sumec.webp": LOGO.sumec,
+  "/assets/partners/moc.png": LOGO.moc,
+  "/assets/partners/mme.webp": LOGO.mme,
+  "/assets/partners/mlvt.webp": LOGO.mlvt,
+  "/assets/partners/chip-mong-group.png": LOGO.chipMong,
+  "/assets/partners/scg.png": LOGO.scg,
 };
 
 const applyPartnerLogos = (groups: PartnerGroup[]) => {

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="91" height="90" viewBox="-2 -2 91 90">
+  <defs>
+    <style>
+      .b { fill: #3a81c4; }
+      .c { fill: #009e41; }
+    </style>
+  </defs>
+  <g>
+    <path class="b" d="M61.27,17.86,43.42,0,25.58,17.86a117.76,117.76,0,0,1,35.69,0Z"/>
+    <path class="c" d="M1,42.47l-.06.06L43.42,85.05,86,42.53l-.07-.06A100.38,100.38,0,0,0,1,42.47Z"/>
+  </g>
+</svg>
