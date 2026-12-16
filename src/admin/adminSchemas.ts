@@ -12,7 +12,6 @@ export type FieldType =
   | "list"
   | "objectList"
   | "group"
-  | "json"
   | "image";
 
 export type Field = {
@@ -32,6 +31,8 @@ export type Field = {
   locale?: boolean;
   /** Frame the image preview at the public site's ratio, e.g. "16 / 9". The whole image is always shown. */
   aspect?: string;
+  /** Render each list item as a multiline paragraph instead of a single-line field. */
+  multiline?: boolean;
 };
 
 /** A titled group of fields, rendered as its own card in the editor. */
@@ -208,7 +209,15 @@ export const SCHEMAS: Record<string, ContentSchema> = {
         { key: "name", label: "Name", type: "text" },
         { key: "role", label: "Role", type: "text" },
       ] },
-      { key: "content", label: "Article body", type: "json", rows: 18, wide: true, hint: "intro, sections[{heading, body[], callout?}], takeaways[]" },
+      { key: "content", label: "Article body", type: "group", fields: [
+        { key: "intro", label: "Introduction", type: "textarea", rows: 4, wide: true },
+        { key: "sections", label: "Sections", type: "objectList", itemLabel: "Section", itemFields: [
+          { key: "heading", label: "Heading", type: "text", wide: true },
+          { key: "body", label: "Paragraphs", type: "list", multiline: true, hint: "Each item appears as its own paragraph." },
+          { key: "callout", label: "Callout (optional)", type: "textarea", rows: 2, wide: true },
+        ] },
+        { key: "takeaways", label: "Key takeaways (optional)", type: "list", hint: "Each item appears as a bullet point." },
+      ] },
       { key: "sample", label: "Sample content", type: "boolean", hint: "Shows the illustrative-draft notice on the public page." },
     ],
   },

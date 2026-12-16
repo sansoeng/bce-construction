@@ -5,7 +5,7 @@ import type { ContentSchema, Field } from "./adminSchemas";
 // value when the site merges the two. The admin sanitises every save with this helper, and
 // scripts/prune-km-entry.ts uses it to keep the bundled JSON overlays clean.
 
-const textTypes = new Set(["text", "textarea", "list", "json"]);
+const textTypes = new Set(["text", "textarea", "list"]);
 
 const pruneValue = (value: unknown, fields: Field[], skip: string[]): unknown => {
   if (Array.isArray(value)) return value.map((item) => pruneValue(item, fields, skip));

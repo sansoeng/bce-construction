@@ -1,18 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { api } from "./adminApi";
 import { uploadOptimisedImage } from "./mediaUtils";
 import type { Field } from "./adminSchemas";
-import { Banner, Button, FieldShell, Select, TextArea, TextInput, Toggle, cx } from "./ui";
+import { Banner, Button, FieldShell, Select, TextArea, TextInput, Toggle } from "./ui";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-
-const pretty = (value: unknown) => {
-  try {
-    return JSON.stringify(value ?? {}, null, 2);
-  } catch {
-    return "{}";
-  }
-};
 
 const blankFor = (fields: Field[] = []): Record<string, unknown> => {
   const item: Record<string, unknown> = {};
@@ -21,55 +13,10 @@ const blankFor = (fields: Field[] = []): Record<string, unknown> => {
     else if (field.type === "boolean") item[field.key] = false;
     else if (field.type === "list" || field.type === "objectList") item[field.key] = [];
     else if (field.type === "group") item[field.key] = blankFor(field.fields);
-    else if (field.type === "json") item[field.key] = {};
     else item[field.key] = "";
   }
   return item;
 };
-
-function JsonEditor({ value, onChange, rows }: { value: unknown; onChange: (value: unknown) => void; rows?: number }) {
-  const [text, setText] = useState(() => pretty(value));
-  const [error, setError] = useState("");
-  const lastEmitted = useRef<string>("");
-
-  useEffect(() => {
-    const next = pretty(value);
-    if (lastEmitted.current && lastEmitted.current === next) return;
-    setText((current) => {
-      try {
-        return JSON.stringify(JSON.parse(current)) === JSON.stringify(value) ? current : next;
-      } catch {
-        return next;
-      }
-    });
-  }, [value]);
-
-  return (
-    <div className="flex flex-col gap-1.5">
-      <TextArea
-        value={text}
-        rows={rows ?? 12}
-        spellCheck={false}
-        className="font-mono text-xs leading-relaxed"
-        onChange={(event) => {
-          const next = event.target.value;
-          setText(next);
-          try {
-            const parsed = JSON.parse(next);
-            lastEmitted.current = pretty(parsed);
-            setError("");
-            onChange(parsed);
-          } catch (err) {
-            setError(err instanceof Error ? err.message : "Invalid JSON");
-          }
-        }}
-      />
-      <span className={cx("text-xs", error ? "text-[var(--base-negative)]" : "text-[var(--base-positive)]")}>
-        {error ? `Invalid JSON — ${error}` : "Valid JSON"}
-      </span>
-    </div>
-  );
-}
 
 function ImageInput({ value, onChange, aspect }: { value: unknown; onChange: (value: unknown) => void; aspect?: string }) {
   const [uploading, setUploading] = useState(false);
@@ -205,33 +152,39 @@ export function FieldEditor({ field, value, onChange }: { field: Field; value: u
     return (
       <div className="flex flex-col gap-2 adm-span-2">
         <span className="adm-label">{field.label}</span>
+        {field.hint && <p className="adm-hint">{field.hint}</p>}
         <div className="flex flex-col gap-2">
           {items.map((item, index) => (
-            <div key={index} className="flex items-center gap-2">
-              <TextInput
-                value={item}
-                onChange={(event) => {
-                  const copy = [...items];
-                  copy[index] = event.target.value;
-                  onChange(copy);
-                }}
-              />
+            <div key={index} className={field.multiline ? "flex items-start gap-2" : "flex items-center gap-2"}>
+              {field.multiline ? (
+                <TextArea
+                  rows={3}
+                  value={item}
+                  placeholder={field.placeholder}
+                  onChange={(event) => {
+                    const copy = [...items];
+                    copy[index] = event.target.value;
+                    onChange(copy);
+                  }}
+                />
+              ) : (
+                <TextInput
+                  value={item}
+                  placeholder={field.placeholder}
+                  onChange={(event) => {
+                    const copy = [...items];
+                    copy[index] = event.target.value;
+                    onChange(copy);
+                  }}
+                />
+              )}
               <Button type="button" size="sm" variant="ghost" onClick={() => onChange(items.filter((_, i) => i !== index))}>✕</Button>
             </div>
           ))}
         </div>
         <div>
-          <Button type="button" size="sm" onClick={() => onChange([...items, ""])}>+ Add line</Button>
+          <Button type="button" size="sm" onClick={() => onChange([...items, ""])}>+ Add {field.multiline ? "paragraph" : "line"}</Button>
         </div>
-      </div>
-    );
-  }
-
-  if (field.type === "json") {
-    return (
-      <div className="flex flex-col gap-1.5 adm-span-2">
-        <span className="adm-label">{field.label}</span>
-        <JsonEditor value={value} onChange={onChange} rows={field.rows} />
       </div>
     );
   }
