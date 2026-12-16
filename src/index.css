@@ -1295,7 +1295,7 @@ html[lang="km"] .glance-num > span {
 }
 html[lang="km"] .glance-logo-name { font-size: clamp(.7rem, .85vw, .8rem); line-height: 1.5; letter-spacing: 0; }
 .glance-logo img {
-  width: auto; height: clamp(3.25rem, 4.6vw, 4.5rem); max-width: 88%; object-fit: contain;
+  width: auto; height: clamp(4rem, 5.6vw, 5.5rem); max-width: 88%; object-fit: contain;
   margin-block: auto;
   filter: grayscale(1); opacity: .5;
   transition: opacity .6s ease, filter .6s ease, transform .9s cubic-bezier(.16, 1, .3, 1);
