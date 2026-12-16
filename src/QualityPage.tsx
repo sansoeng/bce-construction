@@ -28,18 +28,6 @@ const phones = siteSettings.contact.phones;
 const tel = (n: string) => `tel:+855${n.replace(/\s/g, "").slice(1)}`;
 const pad = (n: number) => String(n).padStart(2, "0");
 
-// Anchor ids, in the order the sections appear. The list doubles as the on-page index under the introduction.
-const TOPICS = [
-  ["laboratory", "laboratory"],
-  ["grades", "grades"],
-  ["raw-materials", "materials"],
-  ["calibration", "calibration"],
-  ["hse", "hse"],
-  ["hse-practice", "hse-practice"],
-  ["engineering", "engineering"],
-  ["documents", "documents"],
-] as const;
-
 // Anchors the retired Technical Capabilities page used, and where that content now lives.
 const LEGACY_ANCHORS: Record<string, string> = {
   "quality-assurance": "laboratory",
@@ -150,18 +138,6 @@ export default function QualityPage({ fromCapabilities = false }: { fromCapabili
     1600,
   );
 
-  // Topic labels for the on-page index, read from the content the sections render.
-  const topicLabel: Record<(typeof TOPICS)[number][1], string> = {
-    laboratory: quality.laboratory.title,
-    grades: "Concrete grades",
-    materials: quality.materials.title,
-    calibration: quality.calibration.title,
-    engineering: engineering.title,
-    hse: quality.hse.label,
-    "hse-practice": quality.hsePractice.label,
-    documents: quality.documents.title,
-  };
-
   return (
     <main ref={rootRef} className="ol-page relative z-[1] overflow-x-clip bg-white text-[#111]">
       <SiteHeader phones={phones} tel={tel} base="/" />
@@ -171,18 +147,8 @@ export default function QualityPage({ fromCapabilities = false }: { fromCapabili
       <ParallaxHero label={quality.cover.label} title={quality.cover.title} image={unsplash(quality.cover.image, 2400)} alt={quality.cover.imageAlt} />
 
       <div className="ol-page-body">
-        {/* Introduction, with the index that replaces the retired capabilities page's topic list. */}
-        <LabelCopy
-          label={quality.intro.label}
-          className="ol-head qx-intro"
-          after={
-            <ul className="ol-topics" aria-label="On this page">
-              {TOPICS.map(([id, key], i) => (
-                <li key={id}><a href={`#${id}`}><span>{pad(i + 1)}</span>{topicLabel[key]}</a></li>
-              ))}
-            </ul>
-          }
-        >
+        {/* Introduction. */}
+        <LabelCopy label={quality.intro.label} className="ol-head qx-intro">
           {quality.intro.text}
         </LabelCopy>
 

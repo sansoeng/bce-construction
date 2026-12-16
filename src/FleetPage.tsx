@@ -22,14 +22,6 @@ import StickyValues from "./StickyValues"
 
 const phones = siteSettings.contact.phones
 const tel = (n: string) => `tel:+855${n.replace(/\s/g, "").slice(1)}`
-const pad = (n: number) => String(n).padStart(2, "0")
-
-const TOPICS = [
-  ["fleet-inventory", "What we own"],
-  ["fleet-jobs", "Fleet by job"],
-  ["fleet-maintenance", "Maintenance & operators"],
-  ["fleet-gallery", "Fleet gallery"],
-] as const
 
 const LEGACY_FLEET_MAP: Record<string, string> = {
   "/Image/bce/fleet/01-batching.jpg": "/Image/bce/site/hero-slide-02-rmc-2026.webp",
@@ -128,21 +120,7 @@ export default function FleetPage() {
           <LabelCopy
             label="Fleet overview"
             className="ol-head qx-intro fl-intro"
-            after={
-              <>
-                <p className="fl-intro-note">{fleet.note}</p>
-                <ul className="ol-topics" aria-label="On this page">
-                  {TOPICS.map(([id, label], i) => (
-                    <li key={id}>
-                      <a href={`#${id}`}>
-                        <span>{pad(i + 1)}</span>
-                        {label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            }
+            after={<p className="fl-intro-note">{fleet.note}</p>}
           >
             {fleet.copy[0]}
           </LabelCopy>

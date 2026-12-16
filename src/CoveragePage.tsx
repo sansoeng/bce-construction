@@ -35,7 +35,6 @@ import {
 
 const phones = siteSettings.contact.phones;
 const tel = (n: string) => `tel:+855${n.replace(/\s/g, "").slice(1)}`;
-const pad = (n: number) => String(n).padStart(2, "0");
 
 // Province names → their slot in the shared Coverage data (covered first, head office at the top).
 const itemIndex = Object.fromEntries(items.map((it, i) => [it.name, i]));
@@ -62,13 +61,6 @@ const provinceZone: Record<string, string> = {
   ...Object.fromEntries(regions.flatMap((r) => r.places.map((p) => [p, r.name]))),
   ...READY_ZONE,
 };
-
-// The page's own index, under the introduction: the map and the zones are one section now, so the page has three bands.
-const TOPICS = [
-  ["figures", "Key figures"],
-  ["coverage", "Coverage by zone"],
-  ["fleet", "Equipment fleet"],
-] as const;
 
 // The key figures use the project-highlights "at a glance" grid: the title holds on the left while the bordered cells
 // animate in on the right. Same trigger as the project and fleet pages.
@@ -179,18 +171,8 @@ export default function CoveragePage() {
 
       <div className="ol-page-body">
         <div className="cv-dark">
-          {/* Introduction: the cover headline in one sentence, then the page index on the ink ground. */}
-          <LabelCopy
-            label={copy.story[0].label}
-            className="ol-head qx-intro cv-intro"
-            after={
-              <ul className="ol-topics" aria-label="On this page">
-                {TOPICS.map(([id, label], i) => (
-                  <li key={id}><a href={`#${id}`}><span>{pad(i + 1)}</span>{label}</a></li>
-                ))}
-              </ul>
-            }
-          >
+          {/* Introduction: the cover headline in one sentence on the ink ground. */}
+          <LabelCopy label={copy.story[0].label} className="ol-head qx-intro cv-intro">
             {copy.intro}
           </LabelCopy>
 
