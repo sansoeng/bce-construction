@@ -41,7 +41,7 @@ export type PartnersContent = {
 };
 
 const LOGO = {
-  obayashi: "/assets/partners/obayashi.svg",
+  obayashi: "/assets/partners/obayashi-logo.svg",
   hanshin: "/assets/partners/hanshin.jpg",
   sumec: "/assets/partners/sumec.webp",
   schneitec: "/assets/partners/schneitec.png",
@@ -235,10 +235,16 @@ const PARTNER_LOGOS: Record<string, string> = {
   "Sika Cambodia": LOGO.sika,
 };
 
+/** Saved rows pointing at replaced artwork get the new (immutable-cache-safe) file path. */
+const LEGACY_LOGO_PATHS: Record<string, string> = {
+  "/assets/partners/obayashi.svg": LOGO.obayashi,
+};
+
 const applyPartnerLogos = (groups: PartnerGroup[]) => {
   for (const group of groups) {
     for (const item of group.items) {
       if (item.logo?.includes("/assets/partners/placeholder-")) delete item.logo;
+      if (item.logo && LEGACY_LOGO_PATHS[item.logo]) item.logo = LEGACY_LOGO_PATHS[item.logo];
       const approved = PARTNER_LOGOS[item.name];
       if (approved && !item.logo) item.logo = approved;
     }
