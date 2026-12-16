@@ -4276,7 +4276,7 @@ html[lang="km"] .ol-hl-title, html[lang="km"] .ol-lead-copy { line-height: 1.4; 
 .ol-hero-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 .ol-hero-media { position: absolute; left: 0; top: 40vh; width: 100%; height: 100vh; transform: translate3d(0, calc(-40vh * (1 - var(--p, 0))), 0); will-change: transform; }
 .ol-hero-media img { width: 100%; height: 100%; object-fit: cover; animation: ol-hero-in 2s cubic-bezier(.17, .84, .44, 1) .1s backwards; }
-@keyframes ol-hero-in { from { opacity: 0; transform: scale(1.08); } }
+@keyframes ol-hero-in { from { opacity: 0; } }
 /* The scrim never moves with the parallax: it belongs to the frame, not the photo. */
 .ol-hero-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(180deg, rgb(15 17 19 / .55) 0%, rgb(15 17 19 / .10) 40%, rgb(15 17 19 / .62) 78%, rgb(15 17 19 / .86) 100%); }

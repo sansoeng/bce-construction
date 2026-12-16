@@ -51,15 +51,26 @@ export function initImageParallax(): () => void {
   let items: Item[] = [];
   let pending = 0;
 
+  // While a new page enters, #root is translated down from 110vh: every rect read then carries that offset, which
+  // would park freshly mounted banner photos at -5% drift and snap them into place when the page lands.
+  const enterShift = () => {
+    if (!document.documentElement.classList.contains("pt-enter")) return 0;
+    const root = document.getElementById("root");
+    return root ? root.getBoundingClientRect().top + window.scrollY : 0;
+  };
+
   const update = () => {
     const viewport = window.innerHeight || 1;
+    const shift = enterShift();
     for (const item of items) {
       const rect = item.el.getBoundingClientRect();
       if (rect.height === 0) continue;
+      const top = rect.top - shift;
+      const bottom = rect.bottom - shift;
       // Only the photos on screen (with a screen's worth of slack) are worth the maths.
-      if (rect.bottom < -viewport * 0.5 || rect.top > viewport * 1.5) continue;
+      if (bottom < -viewport * 0.5 || top > viewport * 1.5) continue;
       // 0 when the frame starts entering at the bottom, 1 once it has left at the top.
-      const progress = Math.min(1, Math.max(0, (viewport - rect.top) / (viewport + rect.height)));
+      const progress = Math.min(1, Math.max(0, (viewport - top) / (viewport + rect.height)));
       const drift = Math.round((progress - 0.5) * 2 * DRIFT * 100) / 100;
       if (drift === item.drift) continue;
       item.drift = drift;
