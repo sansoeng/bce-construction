@@ -4,7 +4,15 @@ import path from 'node:path'
 import type { DatabaseSync } from 'node:sqlite'
 import type { Context } from 'hono'
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie'
-import { base64UrlDecode, HttpError, nowIso, type AdminIdentity, type ServerConfig } from './types.ts'
+import {
+  base64UrlDecode,
+  HttpError,
+  nowIso,
+  type AdminIdentity,
+  type AdminRole,
+  type AdminUserRow,
+  type ServerConfig,
+} from './types.ts'
 
 const TELEGRAM_ISSUER = 'https://oauth.telegram.org'
 const TELEGRAM_AUTH_URL = 'https://oauth.telegram.org/auth'
@@ -57,14 +65,19 @@ let whitelistCache: { path: string; mtimeMs: number; data: WhitelistFile } | nul
 const normalizeUsername = (raw: string) => raw.trim().replace(/^@+/, '').toLowerCase()
 const normalizeId = (raw: string | number) => String(raw).trim()
 /**
- * Normalize phone numbers to international digits (no "+"):
+ * Normalize a Cambodian phone number to international digits (no "+"):
  * - "+855 70 733 994" / "85570733994" → "85570733994"
  * - local Cambodia format "070 733 994" → "85570733994"
+ * Returns null for anything that is not a valid Cambodian number.
  */
-const normalizePhone = (raw: string | number) => {
+export const normalizeCambodianPhone = (raw: unknown): string | null => {
+  if (typeof raw !== 'string' && typeof raw !== 'number') return null
   let digits = String(raw).replace(/\D+/g, '')
+  if (!digits) return null
   if (digits.startsWith('00')) digits = digits.slice(2)
   if (digits.startsWith('0')) digits = `855${digits.slice(1)}`
+  if (!digits.startsWith('855')) return null
+  if (!/^855[1-9]\d{7,8}$/.test(digits)) return null
   return digits
 }
 
@@ -111,7 +124,7 @@ export const getAllowedTelegramAdmins = (
       if (normalized) usernames.add(normalized)
     }
     for (const phone of section.phones ?? []) {
-      const normalized = normalizePhone(phone)
+      const normalized = normalizeCambodianPhone(phone)
       if (normalized) phones.add(normalized)
     }
   }
@@ -132,31 +145,65 @@ export const getAllowedTelegramAdmins = (
     if (normalized) usernames.add(normalized)
   }
   for (const phone of (config.adminTelegramPhones || '').split(',')) {
-    const normalized = normalizePhone(phone)
+    const normalized = normalizeCambodianPhone(phone)
     if (normalized) phones.add(normalized)
   }
 
   return { ids, usernames, phones }
 }
 
-const isTelegramUserAllowed = (
+const ADMIN_USER_COLUMNS = `id, name, phone_number, role, active, telegram_id, username, created_at, created_by, updated_at, updated_by`
+
+export const findAdminUserByPhone = (phoneNumber: string): AdminUserRow | undefined => {
+  if (!authDb) return undefined
+  return authDb
+    .prepare(`SELECT ${ADMIN_USER_COLUMNS} FROM admin_users WHERE phone_number = ?`)
+    .get(phoneNumber) as AdminUserRow | undefined
+}
+
+const hasActiveAdminUsers = (): boolean => {
+  if (!authDb) return false
+  return Boolean(authDb.prepare('SELECT 1 FROM admin_users WHERE active = 1 LIMIT 1').get())
+}
+
+const findActiveAdminUserByPhone = (phoneNumber: string): AdminUserRow | undefined => {
+  const row = findAdminUserByPhone(phoneNumber)
+  return row && row.active ? row : undefined
+}
+
+type ResolvedTelegramAdmin = { role: AdminRole; name?: string; rowId?: string }
+
+const resolveTelegramAdmin = (
   config: ServerConfig,
   telegramId: string,
-  username?: string,
-  phoneNumber?: string,
-): boolean => {
+  username: string | undefined,
+  phoneNumber: string | undefined,
+): ResolvedTelegramAdmin | null => {
   const { ids, usernames, phones } = getAllowedTelegramAdmins(config)
-  if (!ids.size && !usernames.size && !phones.size) {
+  const normalizedPhone = phoneNumber ? normalizeCambodianPhone(phoneNumber) : null
+  const activeDbUser = normalizedPhone ? findActiveAdminUserByPhone(normalizedPhone) : undefined
+
+  if (!ids.size && !usernames.size && !phones.size && !hasActiveAdminUsers()) {
     throw new HttpError(
       503,
-      'Telegram admin whitelist is not configured (mount /etc/telegram-admins.json or set ADMIN_TELEGRAM_IDS / ADMIN_TELEGRAM_USERNAMES / ADMIN_TELEGRAM_PHONES)',
+      'Telegram admin whitelist is not configured (mount /etc/telegram-admins.json or set ADMIN_TELEGRAM_IDS / ADMIN_TELEGRAM_USERNAMES / ADMIN_TELEGRAM_PHONES / add admin users)',
       'auth_not_configured',
     )
   }
-  if (telegramId && ids.has(normalizeId(telegramId))) return true
-  if (username && usernames.has(normalizeUsername(username))) return true
-  if (phoneNumber && phones.has(normalizePhone(phoneNumber))) return true
-  return false
+
+  const staticAllowed =
+    (telegramId && ids.has(normalizeId(telegramId))) ||
+    (username && usernames.has(normalizeUsername(username))) ||
+    (normalizedPhone && phones.has(normalizedPhone))
+  if (staticAllowed) return { role: 'owner' }
+  if (activeDbUser) return { role: activeDbUser.role, name: activeDbUser.name, rowId: activeDbUser.id }
+  return null
+}
+
+const isPhoneRegisteredForStart = (config: ServerConfig, phoneNumber: string): boolean => {
+  const { phones } = getAllowedTelegramAdmins(config)
+  if (phones.has(phoneNumber)) return true
+  return Boolean(findActiveAdminUserByPhone(phoneNumber))
 }
 
 export const isTelegramAuthConfigured = (config: ServerConfig): boolean =>
@@ -331,6 +378,14 @@ export const startTelegramLogin = (c: Context, config: ServerConfig) => {
     return redirectWithError(c, 'not_configured')
   }
 
+  const loginPhone = normalizeCambodianPhone(c.req.query('phone'))
+  if (!loginPhone) {
+    return redirectWithError(c, 'invalid_phone')
+  }
+  if (!isPhoneRegisteredForStart(config, loginPhone)) {
+    return redirectWithError(c, 'not_registered')
+  }
+
   const state = crypto.randomBytes(32).toString('base64url')
   const nonce = crypto.randomBytes(32).toString('base64url')
   const codeVerifier = crypto.randomBytes(32).toString('base64url')
@@ -340,8 +395,10 @@ export const startTelegramLogin = (c: Context, config: ServerConfig) => {
 
   authDb.prepare('DELETE FROM oauth_states WHERE expires_at < ?').run(Date.now())
   authDb
-    .prepare('INSERT INTO oauth_states (state, code_verifier, nonce, redirect_to, expires_at) VALUES (?, ?, ?, ?, ?)')
-    .run(state, codeVerifier, nonce, redirectTo, expiresAt)
+    .prepare(
+      'INSERT INTO oauth_states (state, code_verifier, nonce, redirect_to, expires_at, login_phone) VALUES (?, ?, ?, ?, ?, ?)',
+    )
+    .run(state, codeVerifier, nonce, redirectTo, expiresAt, loginPhone)
 
   const authUrl = new URL(TELEGRAM_AUTH_URL)
   authUrl.searchParams.set('client_id', config.telegramOidcClientId)
@@ -374,9 +431,16 @@ export const handleTelegramCallback = async (c: Context, config: ServerConfig) =
   }
 
   const stored = authDb
-    .prepare('SELECT state, code_verifier, nonce, redirect_to, expires_at FROM oauth_states WHERE state = ?')
+    .prepare('SELECT state, code_verifier, nonce, redirect_to, expires_at, login_phone FROM oauth_states WHERE state = ?')
     .get(state) as
-    | { state: string; code_verifier: string; nonce: string; redirect_to: string; expires_at: number }
+    | {
+        state: string
+        code_verifier: string
+        nonce: string
+        redirect_to: string
+        expires_at: number
+        login_phone: string | null
+      }
     | undefined
   authDb.prepare('DELETE FROM oauth_states WHERE state = ?').run(state)
 
@@ -426,32 +490,43 @@ export const handleTelegramCallback = async (c: Context, config: ServerConfig) =
 
   const telegramId = normalizeId(claims.id ?? claims.sub ?? '')
   const username = claims.preferred_username ? normalizeUsername(claims.preferred_username) : undefined
-  const displayName = (claims.name || (username ? `@${username}` : `tg:${telegramId}`)).slice(0, 120)
   const avatarUrl = typeof claims.picture === 'string' ? claims.picture.slice(0, 500) : null
   const phoneNumber =
     typeof claims.phone_number === 'string' && claims.phone_number_verified !== false
-      ? normalizePhone(claims.phone_number)
-      : ''
+      ? normalizeCambodianPhone(claims.phone_number)
+      : null
 
   if (!phoneNumber) {
     return redirectWithError(c, 'phone_required')
   }
+  if (!stored.login_phone || phoneNumber !== stored.login_phone) {
+    return redirectWithError(c, 'phone_mismatch')
+  }
 
+  let resolved: ResolvedTelegramAdmin | null = null
   try {
-    if (!isTelegramUserAllowed(config, telegramId, username, phoneNumber)) {
-      return redirectWithError(c, 'not_allowed')
-    }
+    resolved = resolveTelegramAdmin(config, telegramId, username, phoneNumber)
   } catch {
     return redirectWithError(c, 'not_configured')
   }
+  if (!resolved) {
+    return redirectWithError(c, 'not_allowed')
+  }
 
-  const actor = username ? `@${username}` : phoneNumber ? `+${phoneNumber}` : `tg:${telegramId}`
+  const displayName = (resolved.name || claims.name || (username ? `@${username}` : `tg:${telegramId}`)).slice(0, 120)
+  const actor = username ? `@${username}` : `+${phoneNumber}`
   const rawToken = crypto.randomBytes(32).toString('base64url')
   const sessionKey = hashSessionToken(rawToken)
   const cfIp = c.req.header('cf-connecting-ip')
   const ipKey = cfIp ? normalizeClientIp(cfIp) : ''
   const now = nowIso()
   const expiresAt = new Date(Date.now() + SESSION_TTL_SECONDS * 1000).toISOString()
+
+  if (resolved.rowId) {
+    authDb
+      .prepare('UPDATE admin_users SET telegram_id = ?, username = ? WHERE id = ?')
+      .run(telegramId || null, username ?? null, resolved.rowId)
+  }
 
   authDb
     .prepare(
@@ -488,6 +563,7 @@ export const getAdmin = async (c: Context, config: ServerConfig): Promise<AdminI
         email: config.devAdminEmail.toLowerCase(),
         name: 'Local Dev',
         source: 'dev',
+        role: 'owner',
       }
     }
     return null
@@ -533,7 +609,14 @@ export const getAdmin = async (c: Context, config: ServerConfig): Promise<AdminI
     return null
   }
 
-  if (!isTelegramUserAllowed(config, row.telegram_id ?? '', row.username ?? undefined, row.phone_number)) {
+  let resolved: ResolvedTelegramAdmin | null = null
+  try {
+    resolved = resolveTelegramAdmin(config, row.telegram_id ?? '', row.username ?? undefined, row.phone_number)
+  } catch (err) {
+    if (err instanceof HttpError) throw err
+    throw new HttpError(503, 'Telegram admin allowlist unavailable', 'auth_not_configured')
+  }
+  if (!resolved) {
     authDb.prepare('DELETE FROM admin_sessions WHERE session_key = ?').run(sessionKey)
     clearSessionCookie(c, config)
     throw new HttpError(403, `This Telegram account is not on the ${config.siteName} admin allowlist`, 'not_allowed')
@@ -560,9 +643,43 @@ export const getAdmin = async (c: Context, config: ServerConfig): Promise<AdminI
     telegramId: row.telegram_id ?? undefined,
     username: row.username ?? undefined,
     phoneNumber: row.phone_number ?? undefined,
-    name: row.display_name ?? undefined,
+    name: resolved.name ?? row.display_name ?? undefined,
     picture: row.avatar_url ?? undefined,
     source: 'telegram',
+    role: resolved.role,
+  }
+}
+
+const EDITOR_WRITE_PREFIXES = [
+  '/api/admin/content',
+  '/api/admin/leads',
+  '/api/admin/media',
+  '/api/admin/archived',
+  '/api/admin/ai/translate',
+]
+
+const enforceRole = (c: Context, admin: AdminIdentity) => {
+  if (admin.source === 'dev') return
+  const path = c.req.path
+  const method = c.req.method.toUpperCase()
+  const isRead = method === 'GET' || method === 'HEAD'
+  const deny = (message: string) => new HttpError(403, message, 'forbidden_role')
+
+  if (path === '/api/admin/users' || path.startsWith('/api/admin/users/')) {
+    if (admin.role !== 'owner') throw deny('Only the super admin (Owner) can manage admin users')
+    return
+  }
+  if (path === '/api/admin/backup' || path.startsWith('/api/admin/backup/')) {
+    if (admin.role === 'viewer' || admin.role === 'editor') throw deny('Your role cannot download backups')
+    return
+  }
+  if (admin.role === 'viewer') {
+    if (!isRead) throw deny('Viewer role is read-only')
+    return
+  }
+  if (admin.role === 'editor' && !isRead) {
+    const allowed = EDITOR_WRITE_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`))
+    if (!allowed) throw deny('Your role cannot perform this action')
   }
 }
 
@@ -571,6 +688,7 @@ export const requireAdmin = async (c: Context, config: ServerConfig): Promise<Ad
   if (!admin) {
     throw new HttpError(401, 'Sign in with Telegram to continue', 'unauthenticated')
   }
+  enforceRole(c, admin)
   return admin
 }
 

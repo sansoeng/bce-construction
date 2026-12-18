@@ -70,6 +70,20 @@ export type Me = {
   loginUrl?: string;
 };
 
+export type AdminUser = {
+  id: string;
+  name: string;
+  phoneNumber: string;
+  role: "owner" | "admin" | "editor" | "viewer";
+  active: boolean;
+  telegramId?: string | null;
+  username?: string | null;
+  createdAt: string;
+  createdBy?: string | null;
+  updatedAt: string;
+  updatedBy?: string | null;
+};
+
 export type Overview = {
   ok: true;
   admin: { email: string; source: string };
@@ -315,6 +329,20 @@ export const api = {
       method: "POST",
       body: "{}",
     }),
+
+  listAdminUsers: () => request<{ ok: true; users: AdminUser[] }>("/api/admin/users"),
+  createAdminUser: (body: { name: string; phoneNumber: string; role: string; active?: boolean }) =>
+    request<{ ok: true; user: AdminUser }>("/api/admin/users", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+  patchAdminUser: (id: string, body: { name?: string; phoneNumber?: string; role?: string; active?: boolean }) =>
+    request<{ ok: true; user: AdminUser }>(`/api/admin/users/${encodeURIComponent(id)}`, {
+      method: "PATCH",
+      body: JSON.stringify(body),
+    }),
+  deleteAdminUser: (id: string) =>
+    request<{ ok: true }>(`/api/admin/users/${encodeURIComponent(id)}`, { method: "DELETE" }),
 };
 
 export type ArchivedItem = {

@@ -34,7 +34,8 @@ import LeadsManager from "./LeadsManager";
 import MediaManager from "./MediaManager";
 import SettingsManager from "./SettingsManager";
 import AuditLog from "./AuditLog";
-import { Button, Spinner, cn } from "./ui";
+import AdminUsersManager from "./AdminUsersManager";
+import { Button, Spinner, TextInput, cn } from "./ui";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   Breadcrumb,
@@ -91,6 +92,7 @@ const operationsNav = [
   { hash: "#/archived", label: "Archived", icon: Trash2 },
   { hash: "#/settings", label: "Settings", icon: Settings },
   { hash: "#/audit", label: "Audit", icon: ScrollText },
+  { hash: "#/users", label: "Admin Users", icon: Users },
 ];
 
 export default function AdminApp() {
@@ -107,8 +109,12 @@ export default function AdminApp() {
     const callbackErr = params.get("auth_error");
     if (callbackErr) {
       const messages: Record<string, string> = {
-        not_allowed: "This Telegram account is not on the admin whitelist.",
+        not_allowed: "This Telegram account is not registered as an active admin.",
+        invalid_phone: "Enter a valid Cambodian phone number registered by the super admin.",
+        not_registered: "This phone number is not registered as an admin. Ask the super admin to add it in Admin Users.",
         phone_required: "Telegram did not share a verified phone number. Please allow phone number sharing to sign in.",
+        phone_mismatch: "The Telegram account phone number does not match the phone number you entered.",
+        forbidden_role: "Your role does not allow this action.",
         cancelled: "Telegram sign-in was cancelled.",
         state_expired: "Sign-in session expired. Please try again.",
         ip_changed: "Your IP address changed. Please sign in with Telegram again.",
@@ -221,7 +227,9 @@ export default function AdminApp() {
             ? "Settings"
             : section === "audit"
               ? "Audit"
-              : "Dashboard");
+              : section === "users"
+                ? "Admin Users"
+                : "Dashboard");
 
   let page: React.ReactNode;
   if (contentSchema) {
@@ -236,6 +244,8 @@ export default function AdminApp() {
     page = <SettingsManager />;
   } else if (section === "audit") {
     page = <AuditLog />;
+  } else if (section === "users") {
+    page = <AdminUsersManager />;
   } else {
     page = <Dashboard me={me} onNavigate={navigate} />;
   }
@@ -370,7 +380,7 @@ export default function AdminApp() {
             </CommandGroup>
             <CommandSeparator />
             <CommandGroup heading="Operations">
-              {operationsNav.map((item) => (
+              {operationsNav.filter((item) => item.hash !== "#/users" || me.role === "owner").map((item) => (
                 <CommandItem key={item.hash} value={item.label} onSelect={() => navigate(item.hash)}>
                   <item.icon className="size-4" />
                   {item.label}
@@ -441,7 +451,7 @@ function SidebarInner({
           })}
 
           <p className="adm-nav-label">Operations</p>
-          {operationsNav.map((item) => (
+          {operationsNav.filter((item) => item.hash !== "#/users" || me.role === "owner").map((item) => (
             <NavLink key={item.hash} href={item.hash} label={item.label} icon={item.icon} active={hash === item.hash} onClick={() => navigate(item.hash)} />
           ))}
         </nav>
@@ -491,13 +501,34 @@ function NavLink({
   );
 }
 
+const normalizeCambodiaPhoneInput = (raw: string): string | null => {
+  let digits = raw.replace(/\D+/g, "");
+  if (digits.startsWith("00")) digits = digits.slice(2);
+  if (digits.startsWith("0")) digits = `855${digits.slice(1)}`;
+  if (!/^855[1-9]\d{7,8}$/.test(digits)) return null;
+  return digits;
+};
+
 function LoginScreen({ error }: { error: { message: string; status?: number } | null }) {
+  const [phone, setPhone] = useState("");
+  const [phoneError, setPhoneError] = useState("");
   const onAdminHost =
     location.hostname === ADMIN_HOST ||
     location.hostname.startsWith("admin.") ||
     location.hostname === "localhost" ||
     location.hostname === "127.0.0.1";
-  const loginUrl = `/api/admin/auth/telegram/start?redirect_to=${encodeURIComponent(location.hash || "/#/dashboard")}`;
+
+  const submit = (event: React.FormEvent) => {
+    event.preventDefault();
+    const normalized = normalizeCambodiaPhoneInput(phone);
+    if (!normalized) {
+      setPhoneError("Enter a valid Cambodian phone number (for example 070 733 994).");
+      return;
+    }
+    setPhoneError("");
+    const redirect = location.hash || "/#/dashboard";
+    window.location.href = `/api/admin/auth/telegram/start?phone=${encodeURIComponent(normalized)}&redirect_to=${encodeURIComponent(redirect)}`;
+  };
 
   return (
     <div className="bce-admin adm-login">
@@ -522,11 +553,31 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
 
           {onAdminHost ? (
             <>
-              <p className="adm-login-form-copy">Sign in with a whitelisted Telegram account to open the console.</p>
-              <a href={loginUrl} className={cn(buttonVariants({ size: "lg" }), "mt-6 w-full")}>
-                Sign in with Telegram
-              </a>
-              <p className="adm-login-foot">Sessions last 30 days on your current IP.</p>
+              <p className="adm-login-form-copy">
+                Enter the Cambodian phone number registered by the super admin, then confirm with Telegram.
+              </p>
+              <form onSubmit={submit} className="mt-5 flex flex-col gap-3">
+                <label htmlFor="admin-phone" className="text-xs font-medium text-[var(--base-content-tertiary)]">
+                  Cambodian phone number
+                </label>
+                <TextInput
+                  id="admin-phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  placeholder="070 733 994"
+                  value={phone}
+                  onChange={(event) => {
+                    setPhone(event.target.value);
+                    if (phoneError) setPhoneError("");
+                  }}
+                />
+                {phoneError && <p className="text-xs leading-5 text-[var(--base-red-700)]">{phoneError}</p>}
+                <button type="submit" className={cn(buttonVariants({ size: "lg" }), "mt-2 w-full")}>
+                  Continue with Telegram
+                </button>
+              </form>
+              <p className="adm-login-foot">Only Cambodian numbers registered in Admin Users can sign in. Sessions last 30 days on your current IP.</p>
             </>
           ) : (
             <>

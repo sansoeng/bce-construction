@@ -52,6 +52,11 @@ export interface DocumentRow {
   archived_by?: string | null
 }
 
+export const ADMIN_ROLES = ['owner', 'admin', 'editor', 'viewer'] as const
+export type AdminRole = (typeof ADMIN_ROLES)[number]
+export const isAdminRole = (value: unknown): value is AdminRole =>
+  typeof value === 'string' && (ADMIN_ROLES as readonly string[]).includes(value)
+
 export interface AdminIdentity {
   email: string
   telegramId?: string
@@ -60,6 +65,21 @@ export interface AdminIdentity {
   name?: string
   picture?: string
   source: 'telegram' | 'dev'
+  role: AdminRole
+}
+
+export interface AdminUserRow {
+  id: string
+  name: string
+  phone_number: string
+  role: AdminRole
+  active: number
+  telegram_id: string | null
+  username: string | null
+  created_at: string
+  created_by: string | null
+  updated_at: string
+  updated_by: string | null
 }
 
 export class HttpError extends Error {

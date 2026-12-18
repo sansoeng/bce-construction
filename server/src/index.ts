@@ -9,6 +9,8 @@ import { setCachePurger } from './content.ts'
 import {
   adminOverview,
   aiTranslate,
+  createAdminUser,
+  deleteAdminUser,
   deleteArchivedPermanent,
   deleteContent,
   deleteLead,
@@ -19,10 +21,12 @@ import {
   getLead,
   getSettings,
   importContent,
+  listAdminUsers,
   listArchived,
   listAudit,
   listContent,
   listLeads,
+  patchAdminUser,
   patchContent,
   patchLead,
   promoteContent,
@@ -215,6 +219,12 @@ app.post('/api/admin/archived/empty', (c) => emptyArchived(c, db, config))
 app.get('/api/admin/settings', (c) => getSettings(c, db, config))
 app.put('/api/admin/settings', (c) => putSettings(c, db, config))
 app.get('/api/admin/audit', (c) => listAudit(c, db, config))
+
+// Admin users (owner only)
+app.get('/api/admin/users', (c) => listAdminUsers(c, db, config))
+app.post('/api/admin/users', (c) => createAdminUser(c, db, config))
+app.patch('/api/admin/users/:id', (c) => patchAdminUser(c, db, config, c.req.param('id')))
+app.delete('/api/admin/users/:id', (c) => deleteAdminUser(c, db, config, c.req.param('id')))
 
 app.all('/api/*', (c) => c.json({ ok: false, error: { code: 'not_found', message: 'API route not found' } }, 404))
 

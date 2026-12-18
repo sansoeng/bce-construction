@@ -332,7 +332,7 @@ export const adminMe = async (c: Context, config: ServerConfig) => {
     name: admin.name,
     picture: admin.picture,
     source: admin.source,
-    role: 'owner',
+    role: admin.role,
     permissions: ['content:read', 'content:write', 'leads:read', 'leads:write', 'media:write', 'settings:write'],
     admin,
   })

@@ -3,7 +3,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import type { Context } from 'hono'
-import { isTelegramAuthConfigured, requireAdmin } from '../auth.ts'
+import { getAllowedTelegramAdmins, isTelegramAuthConfigured, normalizeCambodianPhone, requireAdmin } from '../auth.ts'
 import { bumpContentVersion, DEFAULT_SETTINGS, invalidateBootstrap, parseSettings } from '../content.ts'
 import { mediaUrl, permanentlyDeleteMediaRow } from './media.ts'
 import {
@@ -17,7 +17,10 @@ import {
   safeJson,
   slugify,
   titleFor,
+  isAdminRole,
   type AdminIdentity,
+  type AdminRole,
+  type AdminUserRow,
   type DocumentRow,
   type ServerConfig,
 } from '../types.ts'
@@ -1060,4 +1063,106 @@ export const downloadBackup = async (c: Context, db: DatabaseSync, config: Serve
       'cache-control': 'no-store',
     },
   })
+}
+
+const serializeAdminUser = (row: AdminUserRow) => ({
+  id: row.id,
+  name: row.name,
+  phoneNumber: row.phone_number,
+  role: row.role,
+  active: Boolean(row.active),
+  telegramId: row.telegram_id,
+  username: row.username,
+  createdAt: row.created_at,
+  createdBy: row.created_by,
+  updatedAt: row.updated_at,
+  updatedBy: row.updated_by,
+})
+
+const ADMIN_USER_SELECT = `SELECT id, name, phone_number, role, active, telegram_id, username, created_at, created_by, updated_at, updated_by FROM admin_users`
+
+const parseAdminUserRole = (value: unknown): AdminRole => {
+  if (!isAdminRole(value)) throw new HttpError(400, 'Role must be owner, admin, editor, or viewer', 'invalid_role')
+  return value
+}
+
+const assertPhoneAvailable = (db: DatabaseSync, config: ServerConfig, phone: string, excludeId?: string) => {
+  const { phones } = getAllowedTelegramAdmins(config)
+  if (phones.has(phone)) {
+    throw new HttpError(409, 'This phone number already has protected shared-whitelist access', 'phone_exists')
+  }
+  const existing = excludeId
+    ? (db.prepare('SELECT id FROM admin_users WHERE phone_number = ? AND id <> ?').get(phone, excludeId) as
+        | { id: string }
+        | undefined)
+    : (db.prepare('SELECT id FROM admin_users WHERE phone_number = ?').get(phone) as { id: string } | undefined)
+  if (existing) throw new HttpError(409, 'An admin user already exists for this phone number', 'phone_exists')
+}
+
+export const listAdminUsers = async (c: Context, db: DatabaseSync, config: ServerConfig) => {
+  await requireAdmin(c, config)
+  const rows = db.prepare(`${ADMIN_USER_SELECT} ORDER BY created_at DESC`).all() as unknown as AdminUserRow[]
+  return c.json({ ok: true, users: rows.map(serializeAdminUser) })
+}
+
+export const createAdminUser = async (c: Context, db: DatabaseSync, config: ServerConfig) => {
+  const admin = await requireAdmin(c, config)
+  const body = await parseBody<{ name?: unknown; phoneNumber?: unknown; phone?: unknown; role?: unknown; active?: unknown }>(c)
+  const name = cleanString(body.name, 120)
+  if (!name) throw new HttpError(400, 'Name is required', 'missing_name')
+  const phone = normalizeCambodianPhone(body.phoneNumber ?? body.phone)
+  if (!phone) throw new HttpError(400, 'Enter a valid Cambodian phone number', 'invalid_phone')
+  const role = parseAdminUserRole(body.role)
+  const active = body.active === undefined ? 1 : body.active ? 1 : 0
+  assertPhoneAvailable(db, config, phone)
+  const id = randomId('au_')
+  const now = nowIso()
+  db.prepare(
+    `INSERT INTO admin_users (id, name, phone_number, role, active, created_at, created_by, updated_at, updated_by)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+  ).run(id, name, phone, role, active, now, admin.email, now, admin.email)
+  audit(db, admin, 'admin_user:create', 'admin_user', id, { name, phoneNumber: phone, role, active: Boolean(active) })
+  const row = db.prepare(`${ADMIN_USER_SELECT} WHERE id = ?`).get(id) as unknown as AdminUserRow
+  return c.json({ ok: true, user: serializeAdminUser(row) }, 201)
+}
+
+export const patchAdminUser = async (c: Context, db: DatabaseSync, config: ServerConfig, id: string) => {
+  const admin = await requireAdmin(c, config)
+  const existing = db.prepare(`${ADMIN_USER_SELECT} WHERE id = ?`).get(id) as unknown as AdminUserRow | undefined
+  if (!existing) throw new HttpError(404, 'Admin user not found', 'not_found')
+  const body = await parseBody<{ name?: unknown; phoneNumber?: unknown; phone?: unknown; role?: unknown; active?: unknown }>(c)
+  const name = body.name !== undefined ? cleanString(body.name, 120) : existing.name
+  if (!name) throw new HttpError(400, 'Name is required', 'missing_name')
+  let phone = existing.phone_number
+  if (body.phoneNumber !== undefined || body.phone !== undefined) {
+    const normalized = normalizeCambodianPhone(body.phoneNumber ?? body.phone)
+    if (!normalized) throw new HttpError(400, 'Enter a valid Cambodian phone number', 'invalid_phone')
+    phone = normalized
+  }
+  const role = body.role !== undefined ? parseAdminUserRole(body.role) : existing.role
+  const active = body.active !== undefined ? (body.active ? 1 : 0) : existing.active
+  if (phone !== existing.phone_number) assertPhoneAvailable(db, config, phone, id)
+  const now = nowIso()
+  db.prepare(
+    `UPDATE admin_users SET name = ?, phone_number = ?, role = ?, active = ?, updated_at = ?, updated_by = ? WHERE id = ?`,
+  ).run(name, phone, role, active, now, admin.email, id)
+  audit(db, admin, 'admin_user:update', 'admin_user', id, {
+    name,
+    phoneNumber: phone,
+    role,
+    active: Boolean(active),
+  })
+  const row = db.prepare(`${ADMIN_USER_SELECT} WHERE id = ?`).get(id) as unknown as AdminUserRow
+  return c.json({ ok: true, user: serializeAdminUser(row) })
+}
+
+export const deleteAdminUser = async (c: Context, db: DatabaseSync, config: ServerConfig, id: string) => {
+  const admin = await requireAdmin(c, config)
+  const existing = db.prepare('SELECT id, name, phone_number FROM admin_users WHERE id = ?').get(id) as
+    | { id: string; name: string; phone_number: string }
+    | undefined
+  if (!existing) throw new HttpError(404, 'Admin user not found', 'not_found')
+  db.prepare('DELETE FROM admin_users WHERE id = ?').run(id)
+  audit(db, admin, 'admin_user:delete', 'admin_user', id, { name: existing.name, phoneNumber: existing.phone_number })
+  return c.json({ ok: true })
 }
