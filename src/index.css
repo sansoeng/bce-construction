@@ -1233,6 +1233,9 @@ html[lang="km"] .glance-num > span {
 }
 
 /* Homepage at a glance: 20px labels, no note line, 54px figures pinned to the bottom-right of each cell. */
+.home-glance .glance-cell {
+  min-height: 220px;
+}
 .home-glance .glance-label-title,
 html[lang="km"] .home-glance .glance-label-title {
   font-size: 20px !important;
