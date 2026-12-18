@@ -35,7 +35,7 @@ import MediaManager from "./MediaManager";
 import SettingsManager from "./SettingsManager";
 import AuditLog from "./AuditLog";
 import AdminUsersManager from "./AdminUsersManager";
-import { Button, Spinner, TextInput, cn } from "./ui";
+import { Button, Spinner, cn } from "./ui";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   Breadcrumb,
@@ -591,67 +591,46 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
   };
 
   return (
-    <div className="bce-admin adm-login">
-      <aside className="adm-login-aside">
-        <div className="adm-wordmark">
-          BCE
-          <small>Operations</small>
-        </div>
-        <div>
-          <p className="adm-login-kicker">Content · Leads · Media</p>
-          <h1 className="adm-login-title">Build the site from one quiet place.</h1>
-        </div>
-        <p className="adm-login-foot">Battambang Construction and Engineering Co., Ltd.<br />bce-construction.com</p>
-      </aside>
-
-      <main className="adm-login-main">
-        <div className="adm-login-card">
-          <p className="adm-eyebrow">Telegram OIDC <em>·</em> Admin</p>
-          <h2 className="adm-login-form-title">Sign in to BCE Operations</h2>
-
-          {shownError && <div className="mt-5"><AdmError message={shownError} /></div>}
-
-          {onAdminHost ? (
-            <>
-              <p className="adm-login-form-copy">
-                Enter the Cambodian phone number registered by the super admin. A QR code opens in a popup — scan it with Telegram on your phone to confirm.
-              </p>
-              <form onSubmit={submit} className="mt-5 flex flex-col gap-3">
-                <label htmlFor="admin-phone" className="text-xs font-medium text-[var(--base-content-tertiary)]">
-                  Cambodian phone number
-                </label>
-                <TextInput
-                  id="admin-phone"
-                  type="tel"
-                  inputMode="tel"
-                  autoComplete="tel"
-                  placeholder="070 733 994"
-                  value={phone}
-                  onChange={(event) => {
-                    setPhone(event.target.value);
-                    if (phoneError) setPhoneError("");
-                    if (loginError) setLoginError("");
-                  }}
-                />
-                {phoneError && <p className="text-xs leading-5 text-[var(--base-red-700)]">{phoneError}</p>}
-                <button type="submit" className={cn(buttonVariants({ size: "lg" }), "mt-2 w-full")} disabled={waiting}>
-                  {waiting ? "Waiting for Telegram…" : "Continue with Telegram"}
-                </button>
-              </form>
-              <p className="adm-login-foot">Only Cambodian numbers registered in Admin Users can sign in. Sessions last 30 days on your current IP.</p>
-            </>
-          ) : (
-            <>
-              <p className="adm-login-form-copy">Open the admin console to sign in with Telegram.</p>
-              <a href={`https://${ADMIN_HOST}/`} className={cn(buttonVariants({ size: "lg" }), "mt-6 w-full")}>
-                Open admin.bce-construction.com
-              </a>
-            </>
-          )}
-
-          <div className="adm-login-foot">BCE Operations · Telegram OIDC</div>
-        </div>
-      </main>
+    <div className="bce-admin flex min-h-screen w-full items-center justify-center bg-[#141413] px-5 py-10">
+      <div className="w-full max-w-[420px] rounded-[24px] bg-white p-8 text-neutral-950 shadow-[0_30px_80px_rgba(0,0,0,0.35)] sm:p-10">
+        <img src="/favicon.svg" alt="BCE" className="h-10 w-10" />
+        <h1 className="mt-6 text-[32px] font-semibold leading-[1.1] tracking-[-0.04em] text-neutral-950">Sign in to BCE Operations</h1>
+        <p className="mt-2 text-sm leading-6 text-neutral-500">Welcome to BCE Operations — sign in with Telegram.</p>
+        <div className="my-6 h-px w-full bg-black/10" />
+        {onAdminHost ? (
+          <form onSubmit={submit} className="flex flex-col">
+            {shownError && <div className="mb-4"><AdmError message={shownError} /></div>}
+            <label htmlFor="admin-phone" className="text-sm font-medium text-neutral-500">
+              Cambodian phone number
+            </label>
+            <input
+              id="admin-phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              placeholder="070 733 994"
+              value={phone}
+              onChange={(event) => {
+                setPhone(event.target.value);
+                if (phoneError) setPhoneError("");
+                if (loginError) setLoginError("");
+              }}
+              className="mt-2 h-12 w-full rounded-[10px] border border-black/10 bg-white px-4 text-[15px] text-neutral-950 outline-none transition placeholder:text-neutral-400 focus:border-black/40 focus:ring-4 focus:ring-black/5"
+            />
+            {phoneError && <p className="mt-2 text-xs leading-5 text-[var(--base-red-700)]">{phoneError}</p>}
+            <button type="submit" className={cn(buttonVariants({ size: "lg" }), "mt-5 h-12 w-full rounded-[10px] text-[15px]")} disabled={waiting}>
+              {waiting ? "Waiting for Telegram…" : "Continue with Telegram"}
+            </button>
+          </form>
+        ) : (
+          <>
+            <p className="text-sm leading-6 text-neutral-500">Open the admin console to sign in.</p>
+            <a href={`https://${ADMIN_HOST}/`} className={cn(buttonVariants({ size: "lg" }), "mt-5 h-12 w-full rounded-[10px] text-[15px]")}>
+              Open {ADMIN_HOST}
+            </a>
+          </>
+        )}
+      </div>
     </div>
   );
 }
