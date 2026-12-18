@@ -717,7 +717,6 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
                   <ArrowButton
                     type="submit"
                     theme="black"
-                    tile
                     label={waiting ? "Waiting for Telegram…" : "Continue with Telegram"}
                     className="adm-login-cta mt-4 disabled:cursor-wait disabled:opacity-50"
                     disabled={waiting}
@@ -729,7 +728,6 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
                   <ArrowButton
                     href={`https://${ADMIN_HOST}/`}
                     theme="black"
-                    tile
                     label={`Open ${ADMIN_HOST}`}
                     className="adm-login-cta mt-4"
                   />

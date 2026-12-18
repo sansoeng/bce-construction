@@ -441,3 +441,19 @@
   color: var(--base-content-tertiary);
 }
 .bce-admin .adm-login-aside .adm-login-foot { border-top-color: rgb(255 255 255 / 0.16); color: rgb(255 255 255 / 0.55); }
+/* The phone field is already the site's light-grey qf-field card, so the submit must not share that fill or the
+   120px tile height: give it the black form-send skin at a normal control height (label left, arrow right). */
+.bce-admin .fg-btn.adm-login-cta {
+  --btn-bg: var(--base-black);
+  --btn-border: var(--base-black);
+  --btn-fg: var(--base-white);
+  --btn-bg-hover: var(--base-white);
+  --btn-border-hover: transparent;
+  --btn-fg-hover: var(--base-black);
+  width: 100%;
+  height: 52px !important;
+  min-height: 52px !important;
+  padding: 0 18px;
+  border-radius: var(--radius) !important;
+  justify-content: space-between;
+}
