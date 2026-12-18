@@ -447,12 +447,13 @@
   box-shadow: inset 0 0 0 3px var(--base-focus);
 }
 /* The phone field is already the site's light-grey qf-field card, so the submit must not share that fill or the
-   120px tile height: give it the black form-send skin at a normal control height (label left, arrow right). */
+   120px tile height: give it the black form-send skin at a normal control height (label left, arrow right).
+   Hover floods the site's light grey (#f3f3f3) instead of white. */
 .bce-admin .fg-btn.adm-login-cta {
   --btn-bg: var(--base-black);
   --btn-border: var(--base-black);
   --btn-fg: var(--base-white);
-  --btn-bg-hover: var(--base-white);
+  --btn-bg-hover: #f3f3f3;
   --btn-border-hover: transparent;
   --btn-fg-hover: var(--base-black);
   width: 100%;
