@@ -295,7 +295,7 @@ export default function Glance() {
   const { title, stats } = homepage.glance;
 
   return (
-    <section aria-labelledby="glance-title" data-header-title="At a glance" className="bg-white py-20 text-[#111] md:py-28 lg:py-32">
+    <section aria-labelledby="glance-title" data-header-title="At a glance" className="home-glance bg-white py-20 text-[#111] md:py-28 lg:py-32">
       <div className="site-shell">
       <div className="glance-layout">
         <div className="glance-title-col">
@@ -319,7 +319,6 @@ export default function Glance() {
                   <dt className="flex items-start justify-between gap-3 md:gap-4">
                     <span className="glance-label">
                       <span className="glance-label-title">{s.label}</span>
-                      {s.note && <span className="glance-label-note">{s.note}</span>}
                     </span>
                     <GlanceIcon kind={s.icon} />
                   </dt>

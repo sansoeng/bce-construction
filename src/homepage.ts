@@ -87,7 +87,7 @@ export type HomepageContent = {
   };
   glance: {
     title: string;
-    stats: { value: number; suffix: string; label: string; note: string; icon: HomepageIcon }[];
+    stats: { value: number; suffix: string; label: string; icon: HomepageIcon }[];
     partnersTitle: string;
   };
   commitments: {
@@ -250,14 +250,14 @@ export const DEFAULT_HOMEPAGE: HomepageContent = {
   glance: {
     title: "BCE at a glance 2025–2026",
     stats: [
-      { value: 30, suffix: "+", label: "Years of experience", note: "Established 1995", icon: "years" },
-      { value: 128, suffix: "", label: "Projects Completed in 2025", note: "", icon: "projects" },
-      { value: 1564, suffix: "", label: "Clients served in 2025", note: "", icon: "clients" },
-      { value: 14, suffix: "", label: "Locations served", note: "13 provinces + Phnom Penh", icon: "provinces" },
-      { value: 4, suffix: "", label: "Batching plants", note: "70 m³/hr each · Battambang", icon: "plants" },
-      { value: 41, suffix: "", label: "Mixer trucks", note: "", icon: "mixer" },
-      { value: 8, suffix: "", label: "Concrete pump trucks", note: "Boom reach up to 48m", icon: "pump" },
-      { value: 7, suffix: "", label: "Hydraulic piling rigs", note: "Bore & hammer rigs", icon: "piling" },
+      { value: 30, suffix: "+", label: "Years of experience", icon: "years" },
+      { value: 128, suffix: "", label: "Projects Completed in 2025", icon: "projects" },
+      { value: 1564, suffix: "", label: "Clients served in 2025", icon: "clients" },
+      { value: 14, suffix: "", label: "Locations served", icon: "provinces" },
+      { value: 4, suffix: "", label: "Batching plants", icon: "plants" },
+      { value: 41, suffix: "", label: "Mixer trucks", icon: "mixer" },
+      { value: 8, suffix: "", label: "Concrete pump trucks", icon: "pump" },
+      { value: 7, suffix: "", label: "Hydraulic piling rigs", icon: "piling" },
     ],
     partnersTitle: "Trusted partners & clients",
   },
@@ -382,16 +382,12 @@ const LEGACY_QUOTE_TEXT =
 const SUMMARY_QUOTE_TEXT =
   "Tell us your site, scope and schedule for ready-mix concrete, piling, construction, slab works or equipment rental. Our engineers will send a clear quotation from our own plants and fleet.";
 
-// The API still carries the original glance labels and duplicate notes; trim them on render (EN and KM) until an editor saves the document.
-const LEGACY_GLANCE: Record<string, { label?: string; note?: string }> = {
-  "Projects Completed in 2025": { note: "" },
-  "Clients served": { label: "Clients served in 2025", note: "" },
-  "Provinces served": { label: "Locations served" },
-  "Mixer trucks": { note: "" },
-  "គម្រោងបានបញ្ចប់ក្នុងឆ្នាំ ២០២៥": { note: "" },
-  "អតិថិជនដែលបានបម្រើ": { label: "អតិថិជនដែលបានបម្រើក្នុងឆ្នាំ ២០២៥", note: "" },
-  "ខេត្តដែលបានបម្រើ": { label: "ទីតាំងដែលបានបម្រើ" },
-  "រថយន្តលាយបេតុង": { note: "" },
+// The API still carries the original glance labels; rename them on render (EN and KM) until an editor saves the document.
+const LEGACY_GLANCE_LABELS: Record<string, string> = {
+  "Clients served": "Clients served in 2025",
+  "Provinces served": "Locations served",
+  "អតិថិជនដែលបានបម្រើ": "អតិថិជនដែលបានបម្រើក្នុងឆ្នាំ ២០២៥",
+  "ខេត្តដែលបានបម្រើ": "ទីតាំងដែលបានបម្រើ",
 };
 
 registerContentType("homepage", (items) => {
@@ -401,10 +397,8 @@ registerContentType("homepage", (items) => {
   // The API still carries the original long quote paragraph; replace the exact legacy sentence with the shorter one.
   if (merged.quote.text === LEGACY_QUOTE_TEXT) merged.quote.text = SUMMARY_QUOTE_TEXT;
   for (const stat of merged.glance.stats) {
-    const legacy = LEGACY_GLANCE[stat.label];
-    if (!legacy) continue;
-    if (legacy.label) stat.label = legacy.label;
-    if (legacy.note !== undefined) stat.note = legacy.note;
+    const legacyLabel = LEGACY_GLANCE_LABELS[stat.label];
+    if (legacyLabel) stat.label = legacyLabel;
   }
   Object.assign(homepage, merged);
 }, DEFAULT_HOMEPAGE);

@@ -1232,6 +1232,22 @@ html[lang="km"] .glance-num > span {
   transition: transform 1.3s cubic-bezier(.16, 1, .3, 1) calc(.15s + var(--d));
 }
 
+/* Homepage at a glance: 20px labels, no note line, 54px figures pinned to the bottom-right of each cell. */
+.home-glance .glance-label-title,
+html[lang="km"] .home-glance .glance-label-title {
+  font-size: 20px !important;
+}
+.home-glance .glance-num {
+  margin-top: auto;
+  align-self: flex-end;
+  font-size: 54px;
+}
+@media (max-width: 639px) {
+  .home-glance .glance-num {
+    font-size: clamp(2rem, 10vw, 54px);
+  }
+}
+
 /* Trusted partners & clients: the "at a glance" layout again, two logos per row. */
 .glance-partners { margin-top: 5rem; }
 /* Each partner group's label already carries its hairline, so the first logo row must not draw a second one: in the

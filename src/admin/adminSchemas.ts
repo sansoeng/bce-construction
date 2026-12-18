@@ -822,7 +822,6 @@ export const SCHEMAS: Record<string, ContentSchema> = {
           { key: "value", label: "Value", type: "number", locale: false },
           { key: "suffix", label: "Suffix", type: "text", locale: false, hint: "e.g. +" },
           { key: "label", label: "Label", type: "text" },
-          { key: "note", label: "Note", type: "text" },
           { key: "icon", label: "Icon", type: "select", options: HOMEPAGE_ICONS, locale: false },
         ] },
         { key: "partnersTitle", label: "Partners heading", type: "text", wide: true, hint: "The logo groups, their names and artwork are edited on Clients & partners." },

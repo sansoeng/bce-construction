@@ -172,56 +172,48 @@
               "value": 30,
               "suffix": "+",
               "label": "Years of experience",
-              "note": "Established 1995",
               "icon": "years"
             },
             {
               "value": 128,
               "suffix": "",
               "label": "Projects Completed in 2025",
-              "note": "",
               "icon": "projects"
             },
             {
               "value": 1564,
               "suffix": "",
               "label": "Clients served in 2025",
-              "note": "",
               "icon": "clients"
             },
             {
               "value": 14,
               "suffix": "",
               "label": "Locations served",
-              "note": "13 provinces + Phnom Penh",
               "icon": "provinces"
             },
             {
               "value": 4,
               "suffix": "",
               "label": "Batching plants",
-              "note": "70 m³/hr each · Battambang",
               "icon": "plants"
             },
             {
               "value": 41,
               "suffix": "",
               "label": "Mixer trucks",
-              "note": "",
               "icon": "mixer"
             },
             {
               "value": 8,
               "suffix": "",
               "label": "Concrete pump trucks",
-              "note": "Boom reach up to 48m",
               "icon": "pump"
             },
             {
               "value": 7,
               "suffix": "",
               "label": "Hydraulic piling rigs",
-              "note": "Bore & hammer rigs",
               "icon": "piling"
             }
           ],
@@ -560,8 +552,7 @@
           "title": "ទិដ្ឋភាពទូទៅរបស់ BCE ២០២៥–២០២៦",
           "stats": [
             {
-              "label": "ឆ្នាំនៃបទពិសោធន៍",
-              "note": "បង្កើតឡើងឆ្នាំ ១៩៩៥"
+              "label": "ឆ្នាំនៃបទពិសោធន៍"
             },
             {
               "label": "គម្រោងបានបញ្ចប់ក្នុងឆ្នាំ ២០២៥"
@@ -570,23 +561,19 @@
               "label": "អតិថិជនដែលបានបម្រើក្នុងឆ្នាំ ២០២៥"
             },
             {
-              "label": "ទីតាំងដែលបានបម្រើ",
-              "note": "១៣ ខេត្ត និងរាជធានីភ្នំពេញ"
+              "label": "ទីតាំងដែលបានបម្រើ"
             },
             {
-              "label": "រោងចក្រលាយបេតុង",
-              "note": "៧០ m³/ម៉ោង ក្នុងមួយរោងចក្រ · បាត់ដំបង"
+              "label": "រោងចក្រលាយបេតុង"
             },
             {
               "label": "រថយន្តលាយបេតុង"
             },
             {
-              "label": "រថយន្តបូមបេតុង",
-              "note": "ដៃបូមប្រវែងរហូតដល់ ៤៨ ម៉ែត្រ"
+              "label": "រថយន្តបូមបេតុង"
             },
             {
-              "label": "ម៉ាស៊ីនបោះសសរស្ដម្ភធារាសាស្ត្រ",
-              "note": "ម៉ាស៊ីនខួង និងម៉ាស៊ីនបោក"
+              "label": "ម៉ាស៊ីនបោះសសរស្ដម្ភធារាសាស្ត្រ"
             }
           ],
           "partnersTitle": "ដៃគូ និងអតិថិជនដែលទុកចិត្ត",
