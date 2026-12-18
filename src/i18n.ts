@@ -573,6 +573,8 @@ const KM: Record<string, string> = {
   "Verified company records": "កំណត់ត្រាក្រុមហ៊ុនផ្លូវការ",
   "In 2025": "ក្នុងឆ្នាំ ២០២៥",
   "Clients served": "អតិថិជនដែលបានបម្រើ",
+  "Clients served in 2025": "អតិថិជនដែលបានបម្រើក្នុងឆ្នាំ ២០២៥",
+  "Locations served": "ទីតាំងដែលបានបម្រើ",
   "Transit mixer trucks": "រថយន្តលាយបេតុង",
   "Fleet as of 2026": "កងគ្រឿងចក្រគិតត្រឹមឆ្នាំ ២០២៦",
   "Plus 8 pump trucks": "បូកឡានបូមបេតុង ៨ គ្រឿង",

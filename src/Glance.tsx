@@ -319,7 +319,7 @@ export default function Glance() {
                   <dt className="flex items-start justify-between gap-3 md:gap-4">
                     <span className="glance-label">
                       <span className="glance-label-title">{s.label}</span>
-                      <span className="glance-label-note">{s.note}</span>
+                      {s.note && <span className="glance-label-note">{s.note}</span>}
                     </span>
                     <GlanceIcon kind={s.icon} />
                   </dt>

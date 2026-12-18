@@ -179,20 +179,20 @@
               "value": 128,
               "suffix": "",
               "label": "Projects Completed in 2025",
-              "note": "Verified company records",
+              "note": "",
               "icon": "projects"
             },
             {
               "value": 1564,
               "suffix": "",
-              "label": "Clients served",
-              "note": "In 2025",
+              "label": "Clients served in 2025",
+              "note": "",
               "icon": "clients"
             },
             {
               "value": 14,
               "suffix": "",
-              "label": "Provinces served",
+              "label": "Locations served",
               "note": "13 provinces + Phnom Penh",
               "icon": "provinces"
             },
@@ -207,7 +207,7 @@
               "value": 41,
               "suffix": "",
               "label": "Mixer trucks",
-              "note": "Fleet as of 2026",
+              "note": "",
               "icon": "mixer"
             },
             {
@@ -564,15 +564,13 @@
               "note": "បង្កើតឡើងឆ្នាំ ១៩៩៥"
             },
             {
-              "label": "គម្រោងបានបញ្ចប់ក្នុងឆ្នាំ ២០២៥",
-              "note": "កំណត់ត្រាក្រុមហ៊ុនផ្លូវការ"
+              "label": "គម្រោងបានបញ្ចប់ក្នុងឆ្នាំ ២០២៥"
             },
             {
-              "label": "អតិថិជនដែលបានបម្រើ",
-              "note": "ក្នុងឆ្នាំ ២០២៥"
+              "label": "អតិថិជនដែលបានបម្រើក្នុងឆ្នាំ ២០២៥"
             },
             {
-              "label": "ខេត្តដែលបានបម្រើ",
+              "label": "ទីតាំងដែលបានបម្រើ",
               "note": "១៣ ខេត្ត និងរាជធានីភ្នំពេញ"
             },
             {
@@ -580,8 +578,7 @@
               "note": "៧០ m³/ម៉ោង ក្នុងមួយរោងចក្រ · បាត់ដំបង"
             },
             {
-              "label": "រថយន្តលាយបេតុង",
-              "note": "កងគ្រឿងចក្រគិតត្រឹមឆ្នាំ ២០២៦"
+              "label": "រថយន្តលាយបេតុង"
             },
             {
               "label": "រថយន្តបូមបេតុង",
