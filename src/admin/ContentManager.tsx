@@ -157,7 +157,15 @@ const statusTone = (status: string) => {
   return "amber" as const;
 };
 
-export default function ContentManager({ type, embedded = false }: { type: string; embedded?: boolean }) {
+export default function ContentManager({
+  type,
+  embedded = false,
+  readOnly = false,
+}: {
+  type: string;
+  embedded?: boolean;
+  readOnly?: boolean;
+}) {
   const schema = SCHEMAS[type];
   const storageType = schema?.storageType ?? type;
   const sliceKey = schema?.sliceKey;
@@ -318,7 +326,7 @@ export default function ContentManager({ type, embedded = false }: { type: strin
   }, [editor]);
 
   const save = async () => {
-    if (!editor) return;
+    if (!editor || readOnly) return;
     setSaving(true);
     setError("");
     try {
@@ -365,7 +373,7 @@ export default function ContentManager({ type, embedded = false }: { type: strin
   };
 
   const promote = async () => {
-    if (!editor?.originalSlug) return;
+    if (readOnly || !editor?.originalSlug) return;
     if (!window.confirm("Push this staged update to production?")) return;
     setSaving(true);
     setError("");
@@ -382,6 +390,7 @@ export default function ContentManager({ type, embedded = false }: { type: strin
   };
 
   const promoteItem = async (item: ContentItem) => {
+    if (readOnly) return;
     const message = item.status === "deleted"
       ? `Apply the deletion of “${item.title}” to production?`
       : `Publish “${item.title}” to production?`;
@@ -397,6 +406,7 @@ export default function ContentManager({ type, embedded = false }: { type: strin
   };
 
   const remove = (item: { slug: string; title: string; live?: boolean }) => {
+    if (readOnly) return;
     setConfirmState({
       title: `Delete “${item.title}”?`,
       description: item.live
@@ -421,6 +431,7 @@ export default function ContentManager({ type, embedded = false }: { type: strin
   };
 
   const duplicate = async (item: ContentItem) => {
+    if (readOnly) return;
     setError("");
     try {
       const result = await api.duplicateContent(storageType, item.slug);
@@ -432,6 +443,7 @@ export default function ContentManager({ type, embedded = false }: { type: strin
   };
 
   const move = async (index: number, delta: number) => {
+    if (readOnly) return;
     const target = index + delta;
     if (target < 0 || target >= items.length) return;
     const next = [...items];
@@ -512,7 +524,7 @@ export default function ContentManager({ type, embedded = false }: { type: strin
     [editor, schema, titleKey],
   );
 
-  const dirty = editor ? editorSnapshot(editor) !== editor.baseline : false;
+  const dirty = !readOnly && editor ? editorSnapshot(editor) !== editor.baseline : false;
 
   /** True while the panel would sit under the floating bar, i.e. the reader has scrolled. */
   useEffect(() => {
@@ -545,7 +557,7 @@ export default function ContentManager({ type, embedded = false }: { type: strin
 
   // ⌘S / Ctrl+S saves from wherever the cursor is.
   useEffect(() => {
-    if (!editor || embedded) return;
+    if (!editor || embedded || readOnly) return;
     const onKey = (event: KeyboardEvent) => {
       if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "s") return;
       event.preventDefault();
@@ -554,7 +566,7 @@ export default function ContentManager({ type, embedded = false }: { type: strin
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [editor, saving, embedded]);
+  }, [editor, saving, embedded, readOnly]);
 
   /** The cards in the current language, used by the tabbed editor (homepage). */
   const editorGroups = useMemo(() => {
@@ -591,7 +603,7 @@ export default function ContentManager({ type, embedded = false }: { type: strin
     };
 
     const changeLang = (next: "en" | "km") => {
-      if (next === "km") {
+      if (next === "km" && !readOnly) {
         setEditor({
           ...editor,
           km: fillTranslation(blankTranslation(editor.data), editor.km) as Record<string, unknown>,
@@ -620,6 +632,7 @@ export default function ContentManager({ type, embedded = false }: { type: strin
             <p className="adm-sub">{editor.isNew ? "Unsaved" : editor.originalSlug}</p>
           </div>
           <div className="adm-actions">
+            {readOnly && <Badge tone="slate">Read-only</Badge>}
             {editor.live && <Badge tone="green">Live</Badge>}
             {editor.hasStage && (
               <Badge tone={editor.status === "draft" ? "amber" : "blue"}>
@@ -680,32 +693,38 @@ export default function ContentManager({ type, embedded = false }: { type: strin
           )}
 
           <div className="adm-actions adm-edit-bar-actions">
-            {dirty && <span className="adm-dirty" title="Unsaved changes" aria-label="Unsaved changes" />}
-            <RadioGroup
-              value={editor.status}
-              onValueChange={(value) => setEditor({ ...editor, status: value as "draft" | "staged" })}
-              className="flex items-center gap-3"
-            >
-              <div className="flex items-center gap-1.5">
-                <RadioGroupItem value="draft" id="status-draft" />
-                <Label htmlFor="status-draft" className="text-xs font-normal">Draft</Label>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <RadioGroupItem value="staged" id="status-staged" />
-                <Label htmlFor="status-staged" className="text-xs font-normal">Staged</Label>
-              </div>
-            </RadioGroup>
-            {editor.hasStage && (
-              <Button onClick={() => void promote()} disabled={saving}>Promote</Button>
+            {readOnly ? (
+              <Badge tone="slate">Read-only</Badge>
+            ) : (
+              <>
+                {dirty && <span className="adm-dirty" title="Unsaved changes" aria-label="Unsaved changes" />}
+                <RadioGroup
+                  value={editor.status}
+                  onValueChange={(value) => setEditor({ ...editor, status: value as "draft" | "staged" })}
+                  className="flex items-center gap-3"
+                >
+                  <div className="flex items-center gap-1.5">
+                    <RadioGroupItem value="draft" id="status-draft" />
+                    <Label htmlFor="status-draft" className="text-xs font-normal">Draft</Label>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <RadioGroupItem value="staged" id="status-staged" />
+                    <Label htmlFor="status-staged" className="text-xs font-normal">Staged</Label>
+                  </div>
+                </RadioGroup>
+                {editor.hasStage && (
+                  <Button onClick={() => void promote()} disabled={saving}>Promote</Button>
+                )}
+                <Button
+                  variant="primary"
+                  onClick={save}
+                  disabled={saving || (!dirty && !editor.isNew)}
+                  title="Save (⌘S)"
+                >
+                  {saving ? "Saving…" : "Save"}
+                </Button>
+              </>
             )}
-            <Button
-              variant="primary"
-              onClick={save}
-              disabled={saving || (!dirty && !editor.isNew)}
-              title="Save (⌘S)"
-            >
-              {saving ? "Saving…" : "Save"}
-            </Button>
           </div>
         </div>
 
@@ -724,7 +743,13 @@ export default function ContentManager({ type, embedded = false }: { type: strin
                   <ToggleGroupItem value="km">ខ្មែរ</ToggleGroupItem>
                 </ToggleGroup>
                 <p className="adm-editor-mode">
-                  {lang === "en" ? "Editing the English source" : "Editing the Khmer translation"}
+                  {readOnly
+                    ? lang === "en"
+                      ? "Viewing the English source (read-only)"
+                      : "Viewing the Khmer translation (read-only)"
+                    : lang === "en"
+                      ? "Editing the English source"
+                      : "Editing the Khmer translation"}
                 </p>
               </div>
             )}
@@ -737,7 +762,7 @@ export default function ContentManager({ type, embedded = false }: { type: strin
                     {group.hint && <p className="adm-section-hint">{group.hint}</p>}
                   </div>
                   {type === "homepage" && group.id === "services" ? (
-                    <ContentManager type="offerings" embedded />
+                    <ContentManager type="offerings" embedded readOnly={readOnly} />
                   ) : (
                     <div className="adm-form-grid">
                       {group.fields.map((field) => (
@@ -745,7 +770,9 @@ export default function ContentManager({ type, embedded = false }: { type: strin
                           key={`${lang}-${field.key}`}
                           field={field}
                           value={field.key === slugKey && lang === "en" ? editor.slug || activeData[slugKey] : activeData[field.key]}
+                          readOnly={readOnly}
                           onChange={(value) => {
+                            if (readOnly) return;
                             if (field.key === slugKey && lang === "en") {
                               setEditor({ ...editor, slug: String(value ?? ""), data: { ...editor.data, [slugKey]: value } });
                             } else {
@@ -792,9 +819,11 @@ export default function ContentManager({ type, embedded = false }: { type: strin
 
             <div className="adm-editor-footer">
               <p className="adm-hint">
-                Saves stay on staging until you promote this {schema.singular.toLowerCase()} or publish staging.
+                {readOnly
+                  ? "Read-only access: you can view content and translations, but cannot change anything."
+                  : `Saves stay on staging until you promote this ${schema.singular.toLowerCase()} or publish staging.`}
               </p>
-              {!editor.isNew && !schema.singleton && (
+              {!readOnly && !editor.isNew && !schema.singleton && (
                 <Button
                   variant="danger"
                   onClick={() =>
@@ -831,7 +860,7 @@ export default function ContentManager({ type, embedded = false }: { type: strin
       {embedded ? (
         <div className="flex flex-wrap items-center justify-end gap-2">
           <Button size="sm" onClick={() => void load(0, false)} disabled={loading}>Refresh</Button>
-          {(!schema.singleton || items.length === 0) && (
+          {!readOnly && (!schema.singleton || items.length === 0) && (
             <Button size="sm" variant="primary" onClick={openNew}>+ New {schema.singular}</Button>
           )}
         </div>
@@ -840,10 +869,11 @@ export default function ContentManager({ type, embedded = false }: { type: strin
           <div>
             <p className="adm-eyebrow">Content <em>·</em> {schema.label}</p>
             <h1 className="adm-title">{schema.label}</h1>
+            {readOnly && <p className="adm-sub">Read-only access — you can view content but cannot edit it.</p>}
           </div>
           <div className="adm-actions">
             <Button onClick={() => void load(0, false)} disabled={loading}>Refresh</Button>
-            {(!schema.singleton || items.length === 0) && <Button variant="primary" onClick={openNew}>+ New {schema.singular}</Button>}
+            {!readOnly && (!schema.singleton || items.length === 0) && <Button variant="primary" onClick={openNew}>+ New {schema.singular}</Button>}
           </div>
         </header>
       )}
@@ -865,7 +895,7 @@ export default function ContentManager({ type, embedded = false }: { type: strin
           <option value="deleted">Deleted</option>
         </Select>
         <span className="adm-toolbar-count">{total} total</span>
-        {selectedSlugs.size > 0 && (
+        {!readOnly && selectedSlugs.size > 0 && (
           <div className="flex items-center gap-2">
             <span className="font-mono text-[10px] uppercase tracking-[.1em] text-muted-foreground">{selectedSlugs.size} selected</span>
             <Button size="sm" onClick={() => void bulkPromote()} disabled={saving}>Promote</Button>
@@ -883,33 +913,37 @@ export default function ContentManager({ type, embedded = false }: { type: strin
         </div>
       ) : items.length === 0 ? (
         <EmptyState title={`No ${schema.label.toLowerCase()} yet`}>
-          Create the first one.
+          {readOnly ? "Nothing to view here yet." : "Create the first one."}
         </EmptyState>
       ) : (
         <div className="overflow-hidden rounded-md border border-border bg-card">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="w-10">
-                  <Checkbox checked={allSelected} onCheckedChange={(checked) => toggleAll(Boolean(checked))} aria-label="Select all" />
-                </TableHead>
+                {!readOnly && (
+                  <TableHead className="w-10">
+                    <Checkbox checked={allSelected} onCheckedChange={(checked) => toggleAll(Boolean(checked))} aria-label="Select all" />
+                  </TableHead>
+                )}
                 <TableHead>Title</TableHead>
                 <TableHead className="hidden md:table-cell">Slug</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead className="hidden sm:table-cell">Updated</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
+                <TableHead className="text-right">{readOnly ? "View" : "Actions"}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {items.map((item, index) => (
                 <TableRow key={item.id}>
-                  <TableCell>
-                    <Checkbox
-                      checked={selectedSlugs.has(item.slug)}
-                      onCheckedChange={(checked) => toggleOne(item.slug, Boolean(checked))}
-                      aria-label={`Select ${item.title}`}
-                    />
-                  </TableCell>
+                  {!readOnly && (
+                    <TableCell>
+                      <Checkbox
+                        checked={selectedSlugs.has(item.slug)}
+                        onCheckedChange={(checked) => toggleOne(item.slug, Boolean(checked))}
+                        aria-label={`Select ${item.title}`}
+                      />
+                    </TableCell>
+                  )}
                   <TableCell className="whitespace-normal">
                     <HoverCard>
                       <HoverCardTrigger asChild>
@@ -939,35 +973,37 @@ export default function ContentManager({ type, embedded = false }: { type: strin
                   <TableCell className="hidden sm:table-cell"><span className="text-xs text-muted-foreground">{formatDate(item.updatedAt)}</span></TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-1">
-                      <Button size="sm" variant="outline" onClick={() => void openEdit(item)}>Edit</Button>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <button
-                            type="button"
-                            className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-                            aria-label="More actions"
-                          >
-                            <MoreHorizontal className="size-4" />
-                          </button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          {canReorder && (
-                            <>
-                              <DropdownMenuItem disabled={index === 0} onClick={() => void move(index, -1)}>Move up</DropdownMenuItem>
-                              <DropdownMenuItem disabled={index === items.length - 1} onClick={() => void move(index, 1)}>Move down</DropdownMenuItem>
-                              <DropdownMenuSeparator />
-                            </>
-                          )}
-                          {item.hasStage && <DropdownMenuItem onClick={() => void promoteItem(item)}>Promote</DropdownMenuItem>}
-                          {!schema.singleton && <DropdownMenuItem onClick={() => void duplicate(item)}>Duplicate</DropdownMenuItem>}
-                          {!schema.singleton && (
-                            <>
-                              <DropdownMenuSeparator />
-                              <DropdownMenuItem className="text-destructive" onClick={() => void remove(item)}>Delete</DropdownMenuItem>
-                            </>
-                          )}
-                        </DropdownMenuContent>
-                      </DropdownMenu>
+                      <Button size="sm" variant="outline" onClick={() => void openEdit(item)}>{readOnly ? "View" : "Edit"}</Button>
+                      {!readOnly && (
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <button
+                              type="button"
+                              className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                              aria-label="More actions"
+                            >
+                              <MoreHorizontal className="size-4" />
+                            </button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            {canReorder && (
+                              <>
+                                <DropdownMenuItem disabled={index === 0} onClick={() => void move(index, -1)}>Move up</DropdownMenuItem>
+                                <DropdownMenuItem disabled={index === items.length - 1} onClick={() => void move(index, 1)}>Move down</DropdownMenuItem>
+                                <DropdownMenuSeparator />
+                              </>
+                            )}
+                            {item.hasStage && <DropdownMenuItem onClick={() => void promoteItem(item)}>Promote</DropdownMenuItem>}
+                            {!schema.singleton && <DropdownMenuItem onClick={() => void duplicate(item)}>Duplicate</DropdownMenuItem>}
+                            {!schema.singleton && (
+                              <>
+                                <DropdownMenuSeparator />
+                                <DropdownMenuItem className="text-destructive" onClick={() => void remove(item)}>Delete</DropdownMenuItem>
+                              </>
+                            )}
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      )}
                     </div>
                   </TableCell>
                 </TableRow>

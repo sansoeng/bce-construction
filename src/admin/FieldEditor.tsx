@@ -18,7 +18,7 @@ const blankFor = (fields: Field[] = []): Record<string, unknown> => {
   return item;
 };
 
-function ImageInput({ value, onChange, aspect }: { value: unknown; onChange: (value: unknown) => void; aspect?: string }) {
+function ImageInput({ value, onChange, aspect, readOnly = false }: { value: unknown; onChange: (value: unknown) => void; aspect?: string; readOnly?: boolean }) {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState("");
@@ -26,7 +26,7 @@ function ImageInput({ value, onChange, aspect }: { value: unknown; onChange: (va
   const url = typeof value === "string" ? value : "";
 
   const choose = async (file?: File) => {
-    if (!file) return;
+    if (readOnly || !file) return;
     setError("");
     setSaved("");
     setUploading(true);
@@ -47,11 +47,20 @@ function ImageInput({ value, onChange, aspect }: { value: unknown; onChange: (va
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-col gap-2 sm:flex-row">
-        <TextInput value={url} placeholder="/Image/bce/... or /api/media/..." onChange={(event) => onChange(event.target.value)} />
-        <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="hidden" onChange={(event) => choose(event.target.files?.[0])} />
-        <Button type="button" onClick={() => inputRef.current?.click()} disabled={uploading}>
-          {uploading ? "Optimising…" : "Upload"}
-        </Button>
+        <TextInput
+          value={url}
+          placeholder="/Image/bce/... or /api/media/..."
+          readOnly={readOnly}
+          onChange={(event) => onChange(event.target.value)}
+        />
+        {!readOnly && (
+          <>
+            <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="hidden" onChange={(event) => choose(event.target.files?.[0])} />
+            <Button type="button" onClick={() => inputRef.current?.click()} disabled={uploading}>
+              {uploading ? "Optimising…" : "Upload"}
+            </Button>
+          </>
+        )}
       </div>
       {saved && <span className="text-xs text-[var(--base-positive)]">{saved}</span>}
       {error && <Banner tone="error">{error}</Banner>}
@@ -70,7 +79,17 @@ function ImageInput({ value, onChange, aspect }: { value: unknown; onChange: (va
   );
 }
 
-export function FieldEditor({ field, value, onChange }: { field: Field; value: unknown; onChange: (value: unknown) => void }) {
+export function FieldEditor({
+  field,
+  value,
+  onChange,
+  readOnly = false,
+}: {
+  field: Field;
+  value: unknown;
+  onChange: (value: unknown) => void;
+  readOnly?: boolean;
+}) {
   if (field.type === "group") {
     const object = value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
     return (
@@ -83,6 +102,7 @@ export function FieldEditor({ field, value, onChange }: { field: Field; value: u
               field={sub}
               value={object[sub.key]}
               onChange={(next) => onChange({ ...object, [sub.key]: next })}
+              readOnly={readOnly}
             />
           ))}
         </div>
@@ -93,6 +113,7 @@ export function FieldEditor({ field, value, onChange }: { field: Field; value: u
   if (field.type === "objectList") {
     const items = Array.isArray(value) ? (value as Record<string, unknown>[]) : [];
     const update = (index: number, next: Record<string, unknown>) => {
+      if (readOnly) return;
       const copy = [...items];
       copy[index] = next;
       onChange(copy);
@@ -101,7 +122,9 @@ export function FieldEditor({ field, value, onChange }: { field: Field; value: u
       <div className="flex flex-col gap-2 adm-span-2">
         <div className="flex items-center justify-between">
           <span className="adm-label">{field.label}</span>
-          <Button type="button" size="sm" onClick={() => onChange([...items, blankFor(field.itemFields)])}>+ Add {field.itemLabel ?? "item"}</Button>
+          {!readOnly && (
+            <Button type="button" size="sm" onClick={() => onChange([...items, blankFor(field.itemFields)])}>+ Add {field.itemLabel ?? "item"}</Button>
+          )}
         </div>
         {items.length === 0 && <p className="adm-hint rounded-[4px] border border-dashed border-[color:var(--adm-line)] px-3 py-4">No items yet.</p>}
         <div className="flex flex-col gap-3">
@@ -114,19 +137,21 @@ export function FieldEditor({ field, value, onChange }: { field: Field; value: u
                     <span className="adm-item-title">{field.itemLabel ?? "Item"} {index + 1}</span>
                   </Button>
                 </CollapsibleTrigger>
-                <div className="adm-item-actions">
-                  <Button type="button" size="sm" variant="ghost" disabled={index === 0} onClick={() => {
-                    const copy = [...items];
-                    [copy[index - 1], copy[index]] = [copy[index], copy[index - 1]];
-                    onChange(copy);
-                  }}>↑</Button>
-                  <Button type="button" size="sm" variant="ghost" disabled={index === items.length - 1} onClick={() => {
-                    const copy = [...items];
-                    [copy[index + 1], copy[index]] = [copy[index], copy[index + 1]];
-                    onChange(copy);
-                  }}>↓</Button>
-                  <Button type="button" size="sm" variant="danger" onClick={() => onChange(items.filter((_, i) => i !== index))}>Remove</Button>
-                </div>
+                {!readOnly && (
+                  <div className="adm-item-actions">
+                    <Button type="button" size="sm" variant="ghost" disabled={index === 0} onClick={() => {
+                      const copy = [...items];
+                      [copy[index - 1], copy[index]] = [copy[index], copy[index - 1]];
+                      onChange(copy);
+                    }}>↑</Button>
+                    <Button type="button" size="sm" variant="ghost" disabled={index === items.length - 1} onClick={() => {
+                      const copy = [...items];
+                      [copy[index + 1], copy[index]] = [copy[index], copy[index + 1]];
+                      onChange(copy);
+                    }}>↓</Button>
+                    <Button type="button" size="sm" variant="danger" onClick={() => onChange(items.filter((_, i) => i !== index))}>Remove</Button>
+                  </div>
+                )}
               </div>
               <CollapsibleContent>
                 <div className="grid gap-3 pt-2 sm:grid-cols-2">
@@ -136,6 +161,7 @@ export function FieldEditor({ field, value, onChange }: { field: Field; value: u
                       field={sub}
                       value={item[sub.key]}
                       onChange={(next) => update(index, { ...item, [sub.key]: next })}
+                      readOnly={readOnly}
                     />
                   ))}
                 </div>
@@ -161,6 +187,7 @@ export function FieldEditor({ field, value, onChange }: { field: Field; value: u
                   rows={3}
                   value={item}
                   placeholder={field.placeholder}
+                  readOnly={readOnly}
                   onChange={(event) => {
                     const copy = [...items];
                     copy[index] = event.target.value;
@@ -171,6 +198,7 @@ export function FieldEditor({ field, value, onChange }: { field: Field; value: u
                 <TextInput
                   value={item}
                   placeholder={field.placeholder}
+                  readOnly={readOnly}
                   onChange={(event) => {
                     const copy = [...items];
                     copy[index] = event.target.value;
@@ -178,13 +206,17 @@ export function FieldEditor({ field, value, onChange }: { field: Field; value: u
                   }}
                 />
               )}
-              <Button type="button" size="sm" variant="ghost" onClick={() => onChange(items.filter((_, i) => i !== index))}>✕</Button>
+              {!readOnly && (
+                <Button type="button" size="sm" variant="ghost" onClick={() => onChange(items.filter((_, i) => i !== index))}>✕</Button>
+              )}
             </div>
           ))}
         </div>
-        <div>
-          <Button type="button" size="sm" onClick={() => onChange([...items, ""])}>+ Add {field.multiline ? "paragraph" : "line"}</Button>
-        </div>
+        {!readOnly && (
+          <div>
+            <Button type="button" size="sm" onClick={() => onChange([...items, ""])}>+ Add {field.multiline ? "paragraph" : "line"}</Button>
+          </div>
+        )}
       </div>
     );
   }
@@ -193,7 +225,7 @@ export function FieldEditor({ field, value, onChange }: { field: Field; value: u
     return (
       <div className="flex flex-col gap-1.5 adm-span-2">
         <span className="adm-label">{field.label}</span>
-        <Toggle checked={Boolean(value)} onChange={onChange} label={Boolean(value) ? "On" : "Off"} />
+        <Toggle checked={Boolean(value)} onChange={onChange} label={Boolean(value) ? "On" : "Off"} disabled={readOnly} />
       </div>
     );
   }
@@ -201,7 +233,7 @@ export function FieldEditor({ field, value, onChange }: { field: Field; value: u
   if (field.type === "image") {
     return (
       <FieldShell label={field.label} required={field.required} wide={field.wide ?? true}>
-        <ImageInput value={value} onChange={onChange} aspect={field.aspect} />
+        <ImageInput value={value} onChange={onChange} aspect={field.aspect} readOnly={readOnly} />
       </FieldShell>
     );
   }
@@ -209,7 +241,11 @@ export function FieldEditor({ field, value, onChange }: { field: Field; value: u
   if (field.type === "select") {
     return (
       <FieldShell label={field.label} required={field.required} wide={field.wide}>
-        <Select value={String(value ?? field.options?.[0] ?? "")} onChange={(event) => onChange(event.target.value)}>
+        <Select
+          value={String(value ?? field.options?.[0] ?? "")}
+          disabled={readOnly}
+          onChange={(event) => onChange(event.target.value)}
+        >
           {(field.options ?? []).map((option) => (
             <option key={option} value={option}>{option}</option>
           ))}
@@ -221,7 +257,13 @@ export function FieldEditor({ field, value, onChange }: { field: Field; value: u
   if (field.type === "textarea") {
     return (
       <FieldShell label={field.label} required={field.required} wide={field.wide ?? true}>
-        <TextArea rows={field.rows ?? 4} value={String(value ?? "")} placeholder={field.placeholder} onChange={(event) => onChange(event.target.value)} />
+        <TextArea
+          rows={field.rows ?? 4}
+          value={String(value ?? "")}
+          placeholder={field.placeholder}
+          readOnly={readOnly}
+          onChange={(event) => onChange(event.target.value)}
+        />
       </FieldShell>
     );
   }
@@ -232,6 +274,7 @@ export function FieldEditor({ field, value, onChange }: { field: Field; value: u
         <TextInput
           type="number"
           value={value === undefined || value === null ? "" : String(value)}
+          readOnly={readOnly}
           onChange={(event) => onChange(event.target.value === "" ? undefined : Number(event.target.value))}
         />
       </FieldShell>
@@ -240,7 +283,12 @@ export function FieldEditor({ field, value, onChange }: { field: Field; value: u
 
   return (
     <FieldShell label={field.label} required={field.required} wide={field.wide}>
-      <TextInput value={String(value ?? "")} placeholder={field.placeholder} onChange={(event) => onChange(event.target.value)} />
+      <TextInput
+        value={String(value ?? "")}
+        placeholder={field.placeholder}
+        readOnly={readOnly}
+        onChange={(event) => onChange(event.target.value)}
+      />
     </FieldShell>
   );
 }

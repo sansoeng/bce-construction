@@ -212,16 +212,18 @@ export function Toggle({
   checked,
   onChange,
   label,
+  disabled,
 }: {
   checked: boolean;
   onChange: (value: boolean) => void;
   label: string;
+  disabled?: boolean;
 }) {
   const id = React.useId();
   return (
     <div className="flex items-center gap-3">
-      <Switch id={id} checked={checked} onCheckedChange={onChange} />
-      <Label htmlFor={id}>{label}</Label>
+      <Switch id={id} checked={checked} onCheckedChange={onChange} disabled={disabled} />
+      <Label htmlFor={id} className={cn(disabled && "opacity-60")}>{label}</Label>
     </div>
   )
 }

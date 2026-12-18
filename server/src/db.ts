@@ -153,7 +153,7 @@ export function initDatabase(config: ServerConfig): DatabaseSync {
       id           TEXT PRIMARY KEY,
       name         TEXT NOT NULL,
       phone_number TEXT NOT NULL UNIQUE,
-      role         TEXT NOT NULL DEFAULT 'viewer' CHECK (role IN ('owner', 'admin', 'editor', 'viewer')),
+      role         TEXT NOT NULL DEFAULT 'viewer' CHECK (role IN ('owner', 'admin', 'viewer')),
       active       INTEGER NOT NULL DEFAULT 1,
       telegram_id  TEXT,
       username     TEXT,
@@ -223,6 +223,8 @@ function migrateColumns(db: DatabaseSync) {
     CREATE INDEX IF NOT EXISTS idx_documents_archived ON documents (archived_at);
     CREATE INDEX IF NOT EXISTS idx_leads_archived ON leads (archived_at);
     CREATE INDEX IF NOT EXISTS idx_media_archived ON media (archived_at);
+    -- Retired role: legacy editors now use the Admin role (content editing without role management).
+    UPDATE admin_users SET role = 'admin' WHERE role = 'editor';
     UPDATE documents
        SET archived_at = COALESCE(stage_updated_at, updated_at, datetime('now')),
            archived_by = COALESCE(stage_updated_by, updated_by, 'admin'),

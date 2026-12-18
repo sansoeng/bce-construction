@@ -1082,7 +1082,7 @@ const serializeAdminUser = (row: AdminUserRow) => ({
 const ADMIN_USER_SELECT = `SELECT id, name, phone_number, role, active, telegram_id, username, created_at, created_by, updated_at, updated_by FROM admin_users`
 
 const parseAdminUserRole = (value: unknown): AdminRole => {
-  if (!isAdminRole(value)) throw new HttpError(400, 'Role must be owner, admin, editor, or viewer', 'invalid_role')
+  if (!isAdminRole(value)) throw new HttpError(400, 'Role must be Super admin, Admin, or Viewer', 'invalid_role')
   return value
 }
 

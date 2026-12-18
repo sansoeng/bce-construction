@@ -220,7 +220,7 @@ app.get('/api/admin/settings', (c) => getSettings(c, db, config))
 app.put('/api/admin/settings', (c) => putSettings(c, db, config))
 app.get('/api/admin/audit', (c) => listAudit(c, db, config))
 
-// Admin users (owner only)
+// Admin users (Super admin only)
 app.get('/api/admin/users', (c) => listAdminUsers(c, db, config))
 app.post('/api/admin/users', (c) => createAdminUser(c, db, config))
 app.patch('/api/admin/users/:id', (c) => patchAdminUser(c, db, config, c.req.param('id')))

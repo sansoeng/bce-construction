@@ -23,7 +23,7 @@ import {
   Truck,
   Users,
 } from "lucide-react";
-import { api, ApiError, type Me } from "./adminApi";
+import { api, ApiError, hasPermission, roleLabel, type AdminPermission, type Me } from "./adminApi";
 import { SCHEMAS, navSchemas } from "./adminSchemas";
 import { publicSiteUrl } from "./adminUrls";
 import { canLeaveEditor } from "./leaveGuard";
@@ -35,7 +35,9 @@ import MediaManager from "./MediaManager";
 import SettingsManager from "./SettingsManager";
 import AuditLog from "./AuditLog";
 import AdminUsersManager from "./AdminUsersManager";
-import { Button, FieldShell, Spinner, TextInput, cn } from "./ui";
+import ArrowButton from "../ArrowButton";
+import AdminLoginArt from "./AdminLoginArt";
+import { Button, Spinner, cn } from "./ui";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   Breadcrumb,
@@ -86,13 +88,31 @@ const typeIcons = {
 } as const;
 
 const operationsNav = [
-  { hash: "#/leads", label: "Leads", icon: Mail },
-  { hash: "#/media", label: "Media", icon: ImageIcon },
-  { hash: "#/archived", label: "Archived", icon: Trash2 },
-  { hash: "#/settings", label: "Settings", icon: Settings },
-  { hash: "#/audit", label: "Audit", icon: ScrollText },
-  { hash: "#/users", label: "Admin Users", icon: Users },
+  { hash: "#/leads", label: "Leads", icon: Mail, permission: "leads:read" as AdminPermission },
+  { hash: "#/media", label: "Media", icon: ImageIcon, permission: "media:read" as AdminPermission },
+  { hash: "#/archived", label: "Archived", icon: Trash2, permission: "archived:read" as AdminPermission },
+  { hash: "#/settings", label: "Settings", icon: Settings, permission: "settings:read" as AdminPermission },
+  { hash: "#/audit", label: "Audit", icon: ScrollText, permission: "audit:read" as AdminPermission },
+  { hash: "#/users", label: "Admin Users", icon: Users, permission: "users:manage" as AdminPermission },
 ];
+
+const SECTION_PERMISSIONS: Record<string, AdminPermission> = {
+  dashboard: "overview:read",
+  leads: "leads:read",
+  media: "media:read",
+  archived: "archived:read",
+  settings: "settings:read",
+  audit: "audit:read",
+  users: "users:manage",
+};
+
+const canAccessRoute = (me: Pick<Me, "permissions">, section: string, param?: string): boolean => {
+  if (section === "content") {
+    return Boolean(param && SCHEMAS[param] && hasPermission(me, "content:read"));
+  }
+  const permission = SECTION_PERMISSIONS[section];
+  return permission ? hasPermission(me, permission) : false;
+};
 
 const AUTH_ERROR_MESSAGES: Record<string, string> = {
   not_allowed: "This Telegram account is not registered as an active admin.",
@@ -187,6 +207,18 @@ export default function AdminApp() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // Keep every role inside the sections its permissions allow (viewers land on Content).
+  useEffect(() => {
+    if (loading || !me) return;
+    const currentRoute = (location.hash || "#/dashboard").replace(/^#\/?/, "") || "dashboard";
+    const [currentSection, currentParam] = currentRoute.split("/");
+    if (canAccessRoute(me, currentSection, currentParam)) return;
+    const fallback = hasPermission(me, "content:read") ? "#/content/homepage" : "#/dashboard";
+    pendingHash.current = null;
+    if (location.hash !== fallback) history.replaceState(null, "", fallback);
+    setHash(fallback);
+  }, [loading, me, hash]);
+
   if (loading) {
     return (
       <div className="bce-admin adm-login-main">
@@ -199,9 +231,17 @@ export default function AdminApp() {
     return <LoginScreen error={authError} />;
   }
 
+  const homeHash = hasPermission(me, "content:read") ? "#/content/homepage" : "#/dashboard";
+  const visibleOperations = operationsNav.filter((item) => hasPermission(me, item.permission));
+
   const navigate = (next: string) => {
     const target = next.replace(/^#/, "");
     const current = location.hash.replace(/^#/, "") || "dashboard";
+    const [targetSection, targetParam] = target.replace(/^\/?/, "").split("/");
+    if (!canAccessRoute(me, targetSection || "dashboard", targetParam)) {
+      setCommandOpen(false);
+      return;
+    }
     setSidebarOpen(false);
     if (target === current) {
       setCommandOpen(false);
@@ -213,9 +253,11 @@ export default function AdminApp() {
     setCommandOpen(false);
   };
 
-  const route = hash.replace(/^#\/?/, "");
+  const route = hash.replace(/^#\/?/, "") || "dashboard";
   const [section, param] = route.split("/");
   const contentSchema = section === "content" && param ? SCHEMAS[param] : undefined;
+  const routeAllowed = canAccessRoute(me, section, param);
+  const workspaceLabel = hasPermission(me, "overview:read") ? "Operations" : "Content";
   const breadcrumb =
     contentSchema?.label ??
     (section === "leads"
@@ -233,8 +275,16 @@ export default function AdminApp() {
                 : "Dashboard");
 
   let page: React.ReactNode;
-  if (contentSchema) {
-    page = <ContentManager key={param} type={param} />;
+  if (!routeAllowed) {
+    page = <div className="adm-page"><Spinner label="Opening your workspace" /></div>;
+  } else if (contentSchema) {
+    page = (
+      <ContentManager
+        key={param}
+        type={param}
+        readOnly={!hasPermission(me, "content:write")}
+      />
+    );
   } else if (section === "leads") {
     page = <LeadsManager />;
   } else if (section === "media") {
@@ -289,14 +339,14 @@ export default function AdminApp() {
                 <Breadcrumb className="hidden md:block">
                   <BreadcrumbList>
                     <BreadcrumbItem>
-                      <BreadcrumbLink href="#/dashboard" onClick={(event) => { event.preventDefault(); navigate("#/dashboard"); }}>
+                      <BreadcrumbLink href={homeHash} onClick={(event) => { event.preventDefault(); navigate(homeHash); }}>
                         BCE
                       </BreadcrumbLink>
                     </BreadcrumbItem>
                     <BreadcrumbSeparator />
                     <BreadcrumbItem>
-                      <BreadcrumbLink href="#/dashboard" onClick={(event) => { event.preventDefault(); navigate("#/dashboard"); }}>
-                        Operations
+                      <BreadcrumbLink href={homeHash} onClick={(event) => { event.preventDefault(); navigate(homeHash); }}>
+                        {workspaceLabel}
                       </BreadcrumbLink>
                     </BreadcrumbItem>
                     <BreadcrumbSeparator />
@@ -336,7 +386,7 @@ export default function AdminApp() {
                     <DropdownMenuLabel>
                       <p className="truncate text-sm">{me.name || me.email}</p>
                       <p className="text-xs font-normal text-muted-foreground">
-                        {me.username ? `@${me.username}` : me.email} · Telegram OIDC
+                        {me.username ? `@${me.username}` : me.email} · {roleLabel(me.role)}
                       </p>
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />
@@ -346,10 +396,14 @@ export default function AdminApp() {
                     <DropdownMenuItem onClick={() => window.open(staging(), "_blank")}>
                       <ExternalLink className="size-4" /> View staging
                     </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem onClick={() => navigate("#/settings")}>
-                      <Settings className="size-4" /> Settings
-                    </DropdownMenuItem>
+                    {hasPermission(me, "settings:read") && (
+                      <>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem onClick={() => navigate("#/settings")}>
+                          <Settings className="size-4" /> Settings
+                        </DropdownMenuItem>
+                      </>
+                    )}
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={signOut}>
                       <LogOut className="size-4" /> Sign out
@@ -379,20 +433,26 @@ export default function AdminApp() {
                 );
               })}
             </CommandGroup>
-            <CommandSeparator />
-            <CommandGroup heading="Operations">
-              {operationsNav.filter((item) => item.hash !== "#/users" || me.role === "owner").map((item) => (
-                <CommandItem key={item.hash} value={item.label} onSelect={() => navigate(item.hash)}>
-                  <item.icon className="size-4" />
-                  {item.label}
-                </CommandItem>
-              ))}
-            </CommandGroup>
+            {visibleOperations.length > 0 && (
+              <>
+                <CommandSeparator />
+                <CommandGroup heading="Operations">
+                  {visibleOperations.map((item) => (
+                    <CommandItem key={item.hash} value={item.label} onSelect={() => navigate(item.hash)}>
+                      <item.icon className="size-4" />
+                      {item.label}
+                    </CommandItem>
+                  ))}
+                </CommandGroup>
+              </>
+            )}
             <CommandSeparator />
             <CommandGroup heading="Quick actions">
-              <CommandItem value="Dashboard" onSelect={() => navigate("#/dashboard")}>
-                <LayoutDashboard className="size-4" /> Dashboard
-              </CommandItem>
+              {hasPermission(me, "overview:read") && (
+                <CommandItem value="Dashboard" onSelect={() => navigate("#/dashboard")}>
+                  <LayoutDashboard className="size-4" /> Dashboard
+                </CommandItem>
+              )}
               <CommandItem value="View live site" onSelect={() => window.open(publicSiteUrl("/"), "_blank")}>
                 <ExternalLink className="size-4" /> View live site
               </CommandItem>
@@ -421,20 +481,26 @@ function SidebarInner({
   param?: string;
   navigate: (next: string) => void;
 }) {
+  const homeHash = hasPermission(me, "content:read") ? "#/content/homepage" : "#/dashboard";
+  const visibleOperations = operationsNav.filter((item) => hasPermission(me, item.permission));
   return (
     <>
       <div className="adm-sidebar-brand">
-        <a href="#/dashboard" className="adm-wordmark" onClick={(event) => { event.preventDefault(); navigate("#/dashboard"); }}>
+        <a href={homeHash} className="adm-wordmark" onClick={(event) => { event.preventDefault(); navigate(homeHash); }}>
           BCE
-          <small>Operations</small>
+          <small>{hasPermission(me, "overview:read") ? "Operations" : "Content"}</small>
         </a>
         <span className="adm-brand-mark" aria-hidden>OPS</span>
       </div>
 
       <ScrollArea className="min-h-0 flex-1">
         <nav className="adm-nav">
-          <p className="adm-nav-label">Overview</p>
-          <NavLink href="#/dashboard" label="Dashboard" icon={LayoutDashboard} active={hash === "#/dashboard"} onClick={() => navigate("#/dashboard")} />
+          {hasPermission(me, "overview:read") && (
+            <>
+              <p className="adm-nav-label">Overview</p>
+              <NavLink href="#/dashboard" label="Dashboard" icon={LayoutDashboard} active={hash === "#/dashboard"} onClick={() => navigate("#/dashboard")} />
+            </>
+          )}
 
           <p className="adm-nav-label">Content</p>
           {navSchemas.map((schema) => {
@@ -451,10 +517,14 @@ function SidebarInner({
             );
           })}
 
-          <p className="adm-nav-label">Operations</p>
-          {operationsNav.filter((item) => item.hash !== "#/users" || me.role === "owner").map((item) => (
-            <NavLink key={item.hash} href={item.hash} label={item.label} icon={item.icon} active={hash === item.hash} onClick={() => navigate(item.hash)} />
-          ))}
+          {visibleOperations.length > 0 && (
+            <>
+              <p className="adm-nav-label">Operations</p>
+              {visibleOperations.map((item) => (
+                <NavLink key={item.hash} href={item.hash} label={item.label} icon={item.icon} active={hash === item.hash} onClick={() => navigate(item.hash)} />
+              ))}
+            </>
+          )}
         </nav>
       </ScrollArea>
 
@@ -468,7 +538,10 @@ function SidebarInner({
           </Avatar>
           <div className="min-w-0">
             <p className="adm-user-email" title={me.name || me.email}>{me.name || me.email}</p>
-            <p className="adm-user-role">{me.username ? `@${me.username}` : me.source === "dev" ? "Local Dev" : "Telegram OIDC"}</p>
+            <p className="adm-user-role">
+              {roleLabel(me.role)}
+              {me.username ? ` · @${me.username}` : me.source === "dev" ? " · Local Dev" : ""}
+            </p>
           </div>
         </div>
       </div>
@@ -593,61 +666,28 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
     <div className="bce-admin flex min-h-screen w-full items-center justify-center bg-[#1c1c1c] p-4 sm:p-6 lg:p-10">
       <div className="w-full max-w-[1280px] rounded-[28px] bg-white p-3 shadow-[0_32px_90px_rgba(0,0,0,0.45)] sm:rounded-[32px] sm:p-4 lg:p-6">
         <div className="grid overflow-hidden lg:min-h-[660px] lg:grid-cols-[1.38fr_1fr]">
-          <aside
-            className="relative flex min-h-[430px] flex-col justify-between overflow-hidden rounded-[22px] p-7 text-white sm:rounded-[26px] sm:p-9 lg:min-h-[660px] lg:p-10"
-            style={{
-              background:
-                "radial-gradient(ellipse at 32% 36%, var(--base-blue-200) 0%, var(--base-blue-300) 26%, var(--base-blue-400) 50%, var(--base-blue-500) 72%, var(--base-blue-700) 100%)",
-            }}
-          >
-            <div className="relative z-10 flex items-center gap-3">
-              <span className="relative inline-flex size-8 items-center justify-center">
-                <span
-                  className="absolute inset-0 animate-spin rounded-full border border-dashed border-white/45 motion-reduce:animate-none"
-                  style={{ animationDuration: "18s" }}
-                />
-                <img src="/favicon.svg" alt="BCE" className="size-5 rounded-[5px]" />
-              </span>
-              <span className="text-[19px] font-semibold tracking-[-0.02em]">BCE Operations</span>
-            </div>
-
-            <div className="relative z-10 mt-12">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-[13px] font-medium text-white backdrop-blur-sm">
-                Admin Access
-              </span>
-              <h1 className="mt-5 max-w-[430px] text-[36px] font-medium leading-[1.08] tracking-[-0.035em] text-white sm:text-[42px]">
-                Building Battambang since 1995.
-              </h1>
-              <p className="mt-4 max-w-[470px] text-[14px] leading-6 text-white/80">
-                Battambang Construction and Engineering Co., Ltd. — 30+ years of trusted expertise in
-                foundation piling, concrete, steel, fleet and engineering across Cambodia.
-              </p>
-
-              <div className="mt-8 grid grid-cols-3 gap-3">
-                <div className="flex min-h-[112px] flex-col justify-between rounded-[16px] bg-white p-4 text-[#111] shadow-sm">
-                  <span className="flex size-7 items-center justify-center rounded-full bg-[var(--base-blue-400)] text-[12px] font-semibold text-white">1</span>
-                  <p className="text-[12px] font-semibold leading-4">Enter your registered phone number</p>
-                </div>
-                <div className="flex min-h-[112px] flex-col justify-between rounded-[16px] border border-white/10 bg-white/15 p-4 text-white/75 backdrop-blur-sm">
-                  <span className="flex size-7 items-center justify-center rounded-full border border-white/50 text-[12px] font-medium text-white">2</span>
-                  <p className="text-[12px] leading-4">Scan the QR code with Telegram</p>
-                </div>
-                <div className="flex min-h-[112px] flex-col justify-between rounded-[16px] border border-white/10 bg-white/15 p-4 text-white/75 backdrop-blur-sm">
-                  <span className="flex size-7 items-center justify-center rounded-full border border-white/50 text-[12px] font-medium text-white">3</span>
-                  <p className="text-[12px] leading-4">Open your admin console</p>
-                </div>
-              </div>
-            </div>
+          <aside className="relative min-h-[260px] overflow-hidden rounded-[22px] bg-[#101d6e] sm:min-h-[340px] sm:rounded-[26px] lg:min-h-[660px]">
+            <AdminLoginArt />
           </aside>
 
           <main className="flex items-center justify-center px-2 py-10 sm:px-6 lg:px-10 xl:px-14">
-            <div className="w-full max-w-[350px]">
-              <h2 className="adm-login-form-title text-center">Sign in</h2>
+            <div className="w-full max-w-[390px]">
+              <div className="flex items-center gap-3">
+                <img src="/favicon.svg" alt="BCE" className="size-9 rounded-[8px]" />
+                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#111]/45">
+                  BCE Operations
+                </span>
+              </div>
+              <h1 className="mt-6 text-[32px] font-medium leading-[1.05] tracking-[-0.03em] text-[#111]">Sign in</h1>
+              <p className="mt-2 text-[15px] leading-[1.55] text-[#111]/55">
+                Enter your registered Cambodian phone number to continue with Telegram.
+              </p>
               {onAdminHost ? (
-                <form onSubmit={submit} className="mt-8 flex flex-col gap-4">
+                <form onSubmit={submit} className="mt-6 flex flex-col">
                   {shownError && <AdmError message={shownError} />}
-                  <FieldShell label="Cambodian phone number" required>
-                    <TextInput
+                  <label className={`qf-field${phoneError ? " is-invalid" : ""}`}>
+                    <span className="qf-label">Cambodian phone number *</span>
+                    <input
                       id="admin-phone"
                       type="tel"
                       inputMode="tel"
@@ -660,26 +700,33 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
                         if (phoneError) setPhoneError("");
                         if (loginError) setLoginError("");
                       }}
+                      className="qf-input"
+                      aria-invalid={phoneError ? true : undefined}
+                      aria-describedby={phoneError ? "admin-phone-error" : undefined}
                     />
-                  </FieldShell>
-                  {phoneError && <p className="-mt-2 text-xs leading-5 text-[var(--base-red-700)]">{phoneError}</p>}
-                  <Button type="submit" variant="primary" size="lg" className="mt-2 w-full" disabled={waiting}>
-                    {waiting ? "Waiting for Telegram…" : "Continue with Telegram"}
-                  </Button>
+                  </label>
+                  {phoneError && (
+                    <p id="admin-phone-error" className="mt-2 text-[13px] leading-[1.5] text-[#b3261e]">{phoneError}</p>
+                  )}
+                  <ArrowButton
+                    type="submit"
+                    theme="black"
+                    tile
+                    label={waiting ? "Waiting for Telegram…" : "Continue with Telegram"}
+                    className="adm-login-cta mt-4 disabled:cursor-wait disabled:opacity-50"
+                    disabled={waiting}
+                  />
                 </form>
               ) : (
                 <>
-                  <p className="adm-login-form-copy mt-4 text-center">Open the admin console to sign in.</p>
-                  <Button
-                    variant="primary"
-                    size="lg"
-                    className="mt-6 w-full"
-                    onClick={() => {
-                      window.location.href = `https://${ADMIN_HOST}/`;
-                    }}
-                  >
-                    Open {ADMIN_HOST}
-                  </Button>
+                  <p className="mt-6 text-[15px] leading-[1.55] text-[#111]/55">Open the admin console to sign in.</p>
+                  <ArrowButton
+                    href={`https://${ADMIN_HOST}/`}
+                    theme="black"
+                    tile
+                    label={`Open ${ADMIN_HOST}`}
+                    className="adm-login-cta mt-4"
+                  />
                 </>
               )}
             </div>
@@ -691,5 +738,12 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
 }
 
 function AdmError({ message }: { message: string }) {
-  return <div className="rounded-[12px] bg-[var(--base-red-50)] px-4 py-3 text-sm leading-5 text-[var(--base-red-700)]">{message}</div>;
+  return (
+    <p
+      role="alert"
+      className="mb-4 rounded-[8px] bg-[#b3261e]/[0.07] px-4 py-3 text-[13.5px] leading-[1.5] text-[#b3261e]"
+    >
+      {message}
+    </p>
+  );
 }

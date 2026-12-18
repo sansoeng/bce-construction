@@ -12,6 +12,7 @@ import {
   isContentType,
   nowIso,
   pageParams,
+  permissionsForRole,
   randomId,
   type DocumentRow,
   type ServerConfig,
@@ -333,7 +334,7 @@ export const adminMe = async (c: Context, config: ServerConfig) => {
     picture: admin.picture,
     source: admin.source,
     role: admin.role,
-    permissions: ['content:read', 'content:write', 'leads:read', 'leads:write', 'media:write', 'settings:write'],
+    permissions: permissionsForRole(admin.role),
     admin,
   })
 }

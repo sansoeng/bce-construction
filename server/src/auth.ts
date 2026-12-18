@@ -705,14 +705,6 @@ export const getAdmin = async (c: Context, config: ServerConfig): Promise<AdminI
   }
 }
 
-const EDITOR_WRITE_PREFIXES = [
-  '/api/admin/content',
-  '/api/admin/leads',
-  '/api/admin/media',
-  '/api/admin/archived',
-  '/api/admin/ai/translate',
-]
-
 const enforceRole = (c: Context, admin: AdminIdentity) => {
   if (admin.source === 'dev') return
   const path = c.req.path
@@ -721,20 +713,19 @@ const enforceRole = (c: Context, admin: AdminIdentity) => {
   const deny = (message: string) => new HttpError(403, message, 'forbidden_role')
 
   if (path === '/api/admin/users' || path.startsWith('/api/admin/users/')) {
-    if (admin.role !== 'owner') throw deny('Only the super admin (Owner) can manage admin users')
+    if (admin.role !== 'owner') throw deny('Only the Super admin can add, edit or remove admin users')
     return
   }
   if (path === '/api/admin/backup' || path.startsWith('/api/admin/backup/')) {
-    if (admin.role === 'viewer' || admin.role === 'editor') throw deny('Your role cannot download backups')
+    if (admin.role === 'viewer') throw deny('Viewer role cannot download backups')
     return
   }
   if (admin.role === 'viewer') {
-    if (!isRead) throw deny('Viewer role is read-only')
+    // Viewers may only read content. Every other admin area and every write is refused.
+    const canReadContent =
+      isRead && (path === '/api/admin/content' || path.startsWith('/api/admin/content/'))
+    if (!canReadContent) throw deny('Viewer role can only view content')
     return
-  }
-  if (admin.role === 'editor' && !isRead) {
-    const allowed = EDITOR_WRITE_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`))
-    if (!allowed) throw deny('Your role cannot perform this action')
   }
 }
 

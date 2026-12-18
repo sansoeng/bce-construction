@@ -52,10 +52,40 @@ export interface DocumentRow {
   archived_by?: string | null
 }
 
-export const ADMIN_ROLES = ['owner', 'admin', 'editor', 'viewer'] as const
+export const ADMIN_ROLES = ['owner', 'admin', 'viewer'] as const
 export type AdminRole = (typeof ADMIN_ROLES)[number]
 export const isAdminRole = (value: unknown): value is AdminRole =>
   typeof value === 'string' && (ADMIN_ROLES as readonly string[]).includes(value)
+
+export const ADMIN_PERMISSIONS = [
+  'overview:read',
+  'content:read',
+  'content:write',
+  'content:publish',
+  'leads:read',
+  'leads:write',
+  'media:read',
+  'media:write',
+  'archived:read',
+  'archived:write',
+  'settings:read',
+  'settings:write',
+  'audit:read',
+  'users:manage',
+  'backup:download',
+  'maintenance:write',
+] as const
+export type AdminPermission = (typeof ADMIN_PERMISSIONS)[number]
+
+export const ADMIN_ROLE_PERMISSIONS: Record<AdminRole, readonly AdminPermission[]> = {
+  // Super admin: controls everything, including adding/editing/removing admin users.
+  owner: ADMIN_PERMISSIONS,
+  // Admin: edits content and uses the console, but cannot add, edit or remove admin users.
+  admin: ADMIN_PERMISSIONS.filter((permission) => permission !== 'users:manage'),
+  // Viewer: read-only access to content and nothing else.
+  viewer: ['content:read'],
+}
+export const permissionsForRole = (role: AdminRole): AdminPermission[] => [...ADMIN_ROLE_PERMISSIONS[role]]
 
 export interface AdminIdentity {
   email: string

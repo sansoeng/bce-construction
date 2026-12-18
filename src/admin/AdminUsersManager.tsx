@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
-import { api, type AdminUser } from "./adminApi";
+import { api, ROLE_LABELS, type AdminRole, type AdminUser } from "./adminApi";
 import {
   Badge,
   Banner,
@@ -17,20 +17,18 @@ import {
   formatDate,
 } from "./ui";
 
-const ROLE_OPTIONS: { value: AdminUser["role"]; label: string; hint: string }[] = [
-  { value: "owner", label: "Owner (Super admin)", hint: "Full access, including adding and removing admin users." },
-  { value: "admin", label: "Admin", hint: "Full console access except managing admin users." },
-  { value: "editor", label: "Editor", hint: "Can edit content, leads, media and archive items. No settings or publishing." },
-  { value: "viewer", label: "Viewer", hint: "Read-only access to the admin console." },
+const ROLE_OPTIONS: { value: AdminRole; label: string; hint: string }[] = [
+  { value: "owner", label: ROLE_LABELS.owner, hint: "Controls everything, including adding, editing and removing admin users and roles." },
+  { value: "admin", label: ROLE_LABELS.admin, hint: "Can edit content and use the rest of the admin console, but cannot add, edit or remove admin users or roles." },
+  { value: "viewer", label: ROLE_LABELS.viewer, hint: "Can only view content in read-only mode. Cannot edit content or open other admin sections." },
 ];
 
 const roleMeta = (role: AdminUser["role"]) =>
   ROLE_OPTIONS.find((option) => option.value === role) ?? ROLE_OPTIONS[ROLE_OPTIONS.length - 1];
 
-const roleTone = (role: AdminUser["role"]): "blue" | "green" | "amber" | "slate" => {
+const roleTone = (role: AdminUser["role"]): "blue" | "green" | "slate" => {
   if (role === "owner") return "blue";
   if (role === "admin") return "green";
-  if (role === "editor") return "amber";
   return "slate";
 };
 
@@ -46,7 +44,7 @@ const displayPhone = (phone: string) => {
 type FormState = {
   name: string;
   phoneNumber: string;
-  role: AdminUser["role"];
+  role: AdminRole;
   active: boolean;
 };
 
@@ -163,7 +161,8 @@ export default function AdminUsersManager() {
           <h1 className="adm-title">Admin Users</h1>
           <p className="adm-sub">
             Add team members with their Cambodian phone number and role. At sign-in they must enter that same phone number and
-            confirm it with Telegram.
+            confirm it with Telegram. Super admins control everything; admins can edit content but cannot manage users or roles;
+            viewers can only view content.
           </p>
         </div>
         <div className="adm-actions">
@@ -175,7 +174,7 @@ export default function AdminUsersManager() {
       {error && <Banner tone="error">{error}</Banner>}
 
       <Banner tone="info">
-        Shared-whitelist owners configured on the server (such as @thendLP) always keep Owner access and are not listed here.
+        Shared-whitelist super admins configured on the server (such as @thendLP) always keep Super admin access and are not listed here.
         Changes to users made here apply immediately; removing or disabling a user signs them out on their next request.
       </Banner>
 
@@ -246,7 +245,7 @@ export default function AdminUsersManager() {
           <FieldShell label="Role" required hint={roleHint}>
             <Select
               value={form.role}
-              onChange={(event) => setForm((current) => ({ ...current, role: event.target.value as AdminUser["role"] }))}
+              onChange={(event) => setForm((current) => ({ ...current, role: event.target.value as AdminRole }))}
             >
               {ROLE_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>{option.label}</option>

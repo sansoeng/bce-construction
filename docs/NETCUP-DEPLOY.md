@@ -118,10 +118,13 @@ systemctl reload caddy
   notifies the opener and closes itself. The first login for a phone
   verifies Telegram's `phone_number` claim matches it and links the Telegram ID
   (`admin_users.telegram_id`, or `admin_phone_links` for protected shared-whitelist owners); later
-  logins skip the `phone` scope and only require the linked Telegram ID to match. The **Owner** role
-  can open **Admin → Admin Users** to add/edit/remove team members with name, Cambodian phone number
-  and role (`owner`, `admin`, `editor`, `viewer`). Roles are enforced live on every request and
-  stored in the `admin_users` table (per-project); shared-whitelist entries stay protected owners.
+  logins skip the `phone` scope and only require the linked Telegram ID to match. The **Super admin**
+  role (`owner` internally) can open **Admin → Admin Users** to add/edit/remove team members with
+  name, Cambodian phone number and role: **Super admin** (`owner`, controls everything), **Admin**
+  (`admin`, edits content and uses the console but cannot add/edit/remove users or roles) and
+  **Viewer** (`viewer`, read-only content access only, no other admin sections or writes). Legacy
+  `editor` rows migrate to `admin` on startup. Roles are enforced live on every request and
+  stored in the `admin_users` table (per-project); shared-whitelist entries stay protected super admins.
 - **Sessions:** random token stored only as its SHA-256 hash in `admin_sessions`, bound to the first
   `CF-Connecting-IP` (IPv4 exact or IPv6 `/64`), 30-day expiry, `HttpOnly; Secure; SameSite=Lax`
   `__Host-admin_session` cookie (`admin_session` on local HTTP). The whitelist is re-checked on

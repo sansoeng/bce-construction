@@ -55,6 +55,40 @@ const request = async <T>(path: string, init: RequestInit = {}): Promise<T> => {
   return payload as T;
 };
 
+export type AdminRole = "owner" | "admin" | "viewer";
+
+export type AdminPermission =
+  | "overview:read"
+  | "content:read"
+  | "content:write"
+  | "content:publish"
+  | "leads:read"
+  | "leads:write"
+  | "media:read"
+  | "media:write"
+  | "archived:read"
+  | "archived:write"
+  | "settings:read"
+  | "settings:write"
+  | "audit:read"
+  | "users:manage"
+  | "backup:download"
+  | "maintenance:write";
+
+export const ROLE_LABELS: Record<AdminRole, string> = {
+  owner: "Super admin",
+  admin: "Admin",
+  viewer: "Viewer",
+};
+
+export const roleLabel = (role: string): string =>
+  (ROLE_LABELS as Record<string, string>)[role] ?? role;
+
+export const hasPermission = (
+  me: Pick<Me, "permissions"> | null | undefined,
+  permission: AdminPermission,
+): boolean => Boolean(me?.permissions?.includes(permission));
+
 export type Me = {
   ok: true;
   authenticated: boolean;
@@ -65,8 +99,8 @@ export type Me = {
   name?: string;
   picture?: string;
   source: "telegram" | "dev";
-  role: string;
-  permissions: string[];
+  role: AdminRole;
+  permissions: AdminPermission[];
   loginUrl?: string;
 };
 
@@ -74,7 +108,7 @@ export type AdminUser = {
   id: string;
   name: string;
   phoneNumber: string;
-  role: "owner" | "admin" | "editor" | "viewer";
+  role: AdminRole;
   active: boolean;
   telegramId?: string | null;
   username?: string | null;
