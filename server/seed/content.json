@@ -885,11 +885,12 @@
               },
               {
                 "name": "Ministry of Commerce",
-                "logo": "/assets/partners/moc.png",
+                "logo": "/assets/partners/moc-icon.png",
                 "featured": true
               },
               {
-                "name": "Ministry of Mines and Energy"
+                "name": "Ministry of Mines and Energy",
+                "logo": "/assets/partners/mme-icon.png"
               },
               {
                 "name": "Ministry of Public Works and Transport",
@@ -897,7 +898,8 @@
                 "featured": true
               },
               {
-                "name": "Ministry of Labour and Vocational Training"
+                "name": "Ministry of Labour and Vocational Training",
+                "logo": "/assets/partners/mlvt-icon.png"
               },
               {
                 "name": "Ministry of Industry, Science, Technology & Innovation",
@@ -909,29 +911,37 @@
                 "featured": true
               },
               {
-                "name": "Ministry of Economy and Finance"
+                "name": "Ministry of Economy and Finance",
+                "logo": "/assets/partners/mef.webp"
               },
               {
-                "name": "Ministry of Interior"
+                "name": "Ministry of Interior",
+                "logo": "/assets/partners/moi.webp"
               },
               {
-                "name": "General Department of Tax"
+                "name": "General Department of Tax",
+                "logo": "/assets/partners/tax.webp"
               },
               {
-                "name": "National Social Security Fund (NSSF)"
+                "name": "National Social Security Fund (NSSF)",
+                "logo": "/assets/partners/nssf.webp"
               },
               {
-                "name": "Building and Public Works Laboratory"
+                "name": "Building and Public Works Laboratory",
+                "logo": "/assets/partners/mpwt.png"
               },
               {
-                "name": "Ministry of National Defence"
+                "name": "Ministry of National Defence",
+                "logo": "/assets/partners/mod.webp"
               },
               {
                 "name": "Provincial Halls in Provinces Where BCE Operates",
+                "logo": "/assets/partners/battambang-provincial.webp",
                 "featured": true
               },
               {
-                "name": "Provincial Administrations in BCE’s Operational Areas"
+                "name": "Provincial Administrations in BCE’s Operational Areas",
+                "logo": "/assets/partners/banteay-meanchey-provincial.webp"
               }
             ]
           },
@@ -954,12 +964,12 @@
               },
               {
                 "name": "Hanshin Engineering & Construction Co., Ltd.",
-                "logo": "/assets/partners/hanshin.jpg",
+                "logo": "/assets/partners/hanshin-icon.png",
                 "featured": true
               },
               {
                 "name": "Obayashi",
-                "logo": "/assets/partners/obayashi.svg",
+                "logo": "/assets/partners/obayashi-mark.svg",
                 "featured": true
               },
               {
@@ -970,7 +980,7 @@
               },
               {
                 "name": "Build Bright University (BBU)",
-                "logo": "/assets/partners/build-bright-university.png",
+                "logo": "/assets/partners/build-bright-university-crest.png",
                 "featured": true
               },
               {
@@ -978,7 +988,7 @@
               },
               {
                 "name": "SUMEC International Technology Co., Ltd.",
-                "logo": "/assets/partners/sumec.webp",
+                "logo": "/assets/partners/sumec-icon.png",
                 "featured": true
               },
               {
@@ -1075,7 +1085,7 @@
               },
               {
                 "name": "Chip Mong Group Co., Ltd.",
-                "logo": "/assets/partners/chip-mong-group.png",
+                "logo": "/assets/partners/chip-mong-group-icon.png",
                 "featured": true
               },
               {
@@ -1107,7 +1117,7 @@
               },
               {
                 "name": "SCG Distribution and Retail Co., Ltd.",
-                "logo": "/assets/partners/scg.png",
+                "logo": "/assets/partners/scg-icon.png",
                 "featured": true
               },
               {
