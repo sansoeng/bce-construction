@@ -111,11 +111,15 @@ systemctl reload caddy
   number), `GET /api/admin/auth/telegram/callback`, `POST /api/admin/auth/logout`. Register
   `https://admin.bce-construction.com/api/admin/auth/telegram/callback` in `@BotFather` → Bot
   Settings → Web Login → OpenID Connect.
-- **Admin Users & roles:** the login card asks for a Cambodian phone number; the callback requires
-  Telegram's verified phone number to match it and an active admin record. The **Owner** role can
-  open **Admin → Admin Users** to add/edit/remove team members with name, Cambodian phone number and
-  role (`owner`, `admin`, `editor`, `viewer`). Roles are enforced live on every request and stored in
-  the `admin_users` table (per-project); shared-whitelist entries stay protected owners.
+- **Admin Users & roles:** the login card asks for a Cambodian phone number and redirects straight to
+  Telegram's quick-auth screen (`/auth/auth?...&quick_auth=new`) — Telegram Desktop opens
+  automatically if installed, otherwise use **Or log in with a QR**. The first login for a phone
+  verifies Telegram's `phone_number` claim matches it and links the Telegram ID
+  (`admin_users.telegram_id`, or `admin_phone_links` for protected shared-whitelist owners); later
+  logins skip the `phone` scope and only require the linked Telegram ID to match. The **Owner** role
+  can open **Admin → Admin Users** to add/edit/remove team members with name, Cambodian phone number
+  and role (`owner`, `admin`, `editor`, `viewer`). Roles are enforced live on every request and
+  stored in the `admin_users` table (per-project); shared-whitelist entries stay protected owners.
 - **Sessions:** random token stored only as its SHA-256 hash in `admin_sessions`, bound to the first
   `CF-Connecting-IP` (IPv4 exact or IPv6 `/64`), 30-day expiry, `HttpOnly; Secure; SameSite=Lax`
   `__Host-admin_session` cookie (`admin_session` on local HTTP). The whitelist is re-checked on

@@ -114,6 +114,7 @@ export default function AdminApp() {
         not_registered: "This phone number is not registered as an admin. Ask the super admin to add it in Admin Users.",
         phone_required: "Telegram did not share a verified phone number. Please allow phone number sharing to sign in.",
         phone_mismatch: "The Telegram account phone number does not match the phone number you entered.",
+        telegram_mismatch: "This Telegram account is not linked to that phone number.",
         forbidden_role: "Your role does not allow this action.",
         cancelled: "Telegram sign-in was cancelled.",
         state_expired: "Sign-in session expired. Please try again.",
@@ -554,7 +555,7 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
           {onAdminHost ? (
             <>
               <p className="adm-login-form-copy">
-                Enter the Cambodian phone number registered by the super admin, then confirm with Telegram.
+                Enter the Cambodian phone number registered by the super admin. Telegram opens to confirm — or choose “Or log in with a QR” if you don't have the desktop app.
               </p>
               <form onSubmit={submit} className="mt-5 flex flex-col gap-3">
                 <label htmlFor="admin-phone" className="text-xs font-medium text-[var(--base-content-tertiary)]">

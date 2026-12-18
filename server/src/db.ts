@@ -143,7 +143,9 @@ export function initDatabase(config: ServerConfig): DatabaseSync {
       nonce         TEXT NOT NULL,
       redirect_to   TEXT NOT NULL,
       expires_at    INTEGER NOT NULL,
-      login_phone   TEXT
+      login_phone   TEXT,
+      require_phone INTEGER NOT NULL DEFAULT 1,
+      expected_telegram_id TEXT
     );
 
     CREATE TABLE IF NOT EXISTS admin_users (
@@ -158,6 +160,13 @@ export function initDatabase(config: ServerConfig): DatabaseSync {
       created_by   TEXT,
       updated_at   TEXT NOT NULL,
       updated_by   TEXT
+    );
+
+    CREATE TABLE IF NOT EXISTS admin_phone_links (
+      phone_number TEXT PRIMARY KEY,
+      telegram_id  TEXT NOT NULL,
+      username     TEXT,
+      linked_at    TEXT NOT NULL
     );
 
     CREATE TABLE IF NOT EXISTS meta (
@@ -206,6 +215,8 @@ function migrateColumns(db: DatabaseSync) {
   ensureColumn(db, 'admin_sessions', 'avatar_url', 'TEXT')
   ensureColumn(db, 'admin_sessions', 'expires_at', 'TEXT')
   ensureColumn(db, 'oauth_states', 'login_phone', 'TEXT')
+  ensureColumn(db, 'oauth_states', 'require_phone', 'INTEGER NOT NULL DEFAULT 1')
+  ensureColumn(db, 'oauth_states', 'expected_telegram_id', 'TEXT')
   db.exec(`
     CREATE INDEX IF NOT EXISTS idx_documents_archived ON documents (archived_at);
     CREATE INDEX IF NOT EXISTS idx_leads_archived ON leads (archived_at);

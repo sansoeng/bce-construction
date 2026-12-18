@@ -1141,11 +1141,19 @@ export const patchAdminUser = async (c: Context, db: DatabaseSync, config: Serve
   }
   const role = body.role !== undefined ? parseAdminUserRole(body.role) : existing.role
   const active = body.active !== undefined ? (body.active ? 1 : 0) : existing.active
-  if (phone !== existing.phone_number) assertPhoneAvailable(db, config, phone, id)
+  const phoneChanged = phone !== existing.phone_number
+  if (phoneChanged) assertPhoneAvailable(db, config, phone, id)
   const now = nowIso()
-  db.prepare(
-    `UPDATE admin_users SET name = ?, phone_number = ?, role = ?, active = ?, updated_at = ?, updated_by = ? WHERE id = ?`,
-  ).run(name, phone, role, active, now, admin.email, id)
+  if (phoneChanged) {
+    db.prepare('DELETE FROM admin_phone_links WHERE phone_number IN (?, ?)').run(existing.phone_number, phone)
+    db.prepare(
+      `UPDATE admin_users SET name = ?, phone_number = ?, role = ?, active = ?, telegram_id = NULL, username = NULL, updated_at = ?, updated_by = ? WHERE id = ?`,
+    ).run(name, phone, role, active, now, admin.email, id)
+  } else {
+    db.prepare(
+      `UPDATE admin_users SET name = ?, phone_number = ?, role = ?, active = ?, updated_at = ?, updated_by = ? WHERE id = ?`,
+    ).run(name, phone, role, active, now, admin.email, id)
+  }
   audit(db, admin, 'admin_user:update', 'admin_user', id, {
     name,
     phoneNumber: phone,
@@ -1163,6 +1171,7 @@ export const deleteAdminUser = async (c: Context, db: DatabaseSync, config: Serv
     | undefined
   if (!existing) throw new HttpError(404, 'Admin user not found', 'not_found')
   db.prepare('DELETE FROM admin_users WHERE id = ?').run(id)
+  db.prepare('DELETE FROM admin_phone_links WHERE phone_number = ?').run(existing.phone_number)
   audit(db, admin, 'admin_user:delete', 'admin_user', id, { name: existing.name, phoneNumber: existing.phone_number })
   return c.json({ ok: true })
 }

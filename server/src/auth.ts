@@ -15,7 +15,7 @@ import {
 } from './types.ts'
 
 const TELEGRAM_ISSUER = 'https://oauth.telegram.org'
-const TELEGRAM_AUTH_URL = 'https://oauth.telegram.org/auth'
+const TELEGRAM_AUTH_URL = 'https://oauth.telegram.org/auth/auth'
 const TELEGRAM_TOKEN_URL = 'https://oauth.telegram.org/token'
 const TELEGRAM_JWKS_URL = 'https://oauth.telegram.org/.well-known/jwks.json'
 
@@ -206,6 +206,18 @@ const isPhoneRegisteredForStart = (config: ServerConfig, phoneNumber: string): b
   return Boolean(findActiveAdminUserByPhone(phoneNumber))
 }
 
+const findLinkedTelegramIdForPhone = (config: ServerConfig, phoneNumber: string): string | null => {
+  if (!authDb) return null
+  const dbUser = findActiveAdminUserByPhone(phoneNumber)
+  if (dbUser) return dbUser.telegram_id?.trim() || null
+  const { phones } = getAllowedTelegramAdmins(config)
+  if (!phones.has(phoneNumber)) return null
+  const link = authDb
+    .prepare('SELECT telegram_id FROM admin_phone_links WHERE phone_number = ?')
+    .get(phoneNumber) as { telegram_id: string } | undefined
+  return link?.telegram_id?.trim() || null
+}
+
 export const isTelegramAuthConfigured = (config: ServerConfig): boolean =>
   Boolean(config.telegramOidcClientId && config.telegramOidcClientSecret)
 
@@ -386,6 +398,9 @@ export const startTelegramLogin = (c: Context, config: ServerConfig) => {
     return redirectWithError(c, 'not_registered')
   }
 
+  const linkedTelegramId = findLinkedTelegramIdForPhone(config, loginPhone)
+  const requirePhone = linkedTelegramId ? 0 : 1
+
   const state = crypto.randomBytes(32).toString('base64url')
   const nonce = crypto.randomBytes(32).toString('base64url')
   const codeVerifier = crypto.randomBytes(32).toString('base64url')
@@ -396,19 +411,25 @@ export const startTelegramLogin = (c: Context, config: ServerConfig) => {
   authDb.prepare('DELETE FROM oauth_states WHERE expires_at < ?').run(Date.now())
   authDb
     .prepare(
-      'INSERT INTO oauth_states (state, code_verifier, nonce, redirect_to, expires_at, login_phone) VALUES (?, ?, ?, ?, ?, ?)',
+      `INSERT INTO oauth_states
+        (state, code_verifier, nonce, redirect_to, expires_at, login_phone, require_phone, expected_telegram_id)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
     )
-    .run(state, codeVerifier, nonce, redirectTo, expiresAt, loginPhone)
+    .run(state, codeVerifier, nonce, redirectTo, expiresAt, loginPhone, requirePhone, linkedTelegramId)
 
+  const callbackUri = callbackUriFor(c, config)
   const authUrl = new URL(TELEGRAM_AUTH_URL)
   authUrl.searchParams.set('client_id', config.telegramOidcClientId)
-  authUrl.searchParams.set('redirect_uri', callbackUriFor(c, config))
-  authUrl.searchParams.set('response_type', 'code')
-  authUrl.searchParams.set('scope', 'openid profile phone')
+  authUrl.searchParams.set('origin', new URL(callbackUri).origin)
+  authUrl.searchParams.set('return_to', callbackUri)
   authUrl.searchParams.set('state', state)
-  authUrl.searchParams.set('nonce', nonce)
+  authUrl.searchParams.set('scope', requirePhone ? 'openid profile phone' : 'openid profile')
+  authUrl.searchParams.set('redirect_uri', callbackUri)
   authUrl.searchParams.set('code_challenge', codeChallenge)
   authUrl.searchParams.set('code_challenge_method', 'S256')
+  authUrl.searchParams.set('response_type', 'code')
+  authUrl.searchParams.set('nonce', nonce)
+  authUrl.searchParams.set('quick_auth', 'new')
 
   return c.redirect(authUrl.toString(), 302)
 }
@@ -431,7 +452,10 @@ export const handleTelegramCallback = async (c: Context, config: ServerConfig) =
   }
 
   const stored = authDb
-    .prepare('SELECT state, code_verifier, nonce, redirect_to, expires_at, login_phone FROM oauth_states WHERE state = ?')
+    .prepare(
+      `SELECT state, code_verifier, nonce, redirect_to, expires_at, login_phone, require_phone, expected_telegram_id
+       FROM oauth_states WHERE state = ?`,
+    )
     .get(state) as
     | {
         state: string
@@ -440,6 +464,8 @@ export const handleTelegramCallback = async (c: Context, config: ServerConfig) =
         redirect_to: string
         expires_at: number
         login_phone: string | null
+        require_phone: number
+        expected_telegram_id: string | null
       }
     | undefined
   authDb.prepare('DELETE FROM oauth_states WHERE state = ?').run(state)
@@ -491,16 +517,28 @@ export const handleTelegramCallback = async (c: Context, config: ServerConfig) =
   const telegramId = normalizeId(claims.id ?? claims.sub ?? '')
   const username = claims.preferred_username ? normalizeUsername(claims.preferred_username) : undefined
   const avatarUrl = typeof claims.picture === 'string' ? claims.picture.slice(0, 500) : null
-  const phoneNumber =
+  const claimedPhone =
     typeof claims.phone_number === 'string' && claims.phone_number_verified !== false
       ? normalizeCambodianPhone(claims.phone_number)
       : null
 
-  if (!phoneNumber) {
-    return redirectWithError(c, 'phone_required')
-  }
-  if (!stored.login_phone || phoneNumber !== stored.login_phone) {
-    return redirectWithError(c, 'phone_mismatch')
+  let phoneNumber: string | null = null
+  if (stored.require_phone) {
+    if (!claimedPhone) {
+      return redirectWithError(c, 'phone_required')
+    }
+    if (!stored.login_phone || claimedPhone !== stored.login_phone) {
+      return redirectWithError(c, 'phone_mismatch')
+    }
+    phoneNumber = claimedPhone
+  } else {
+    if (!stored.login_phone) {
+      return redirectWithError(c, 'state_expired')
+    }
+    if (!stored.expected_telegram_id || telegramId !== stored.expected_telegram_id) {
+      return redirectWithError(c, 'telegram_mismatch')
+    }
+    phoneNumber = stored.login_phone
   }
 
   let resolved: ResolvedTelegramAdmin | null = null
@@ -526,6 +564,17 @@ export const handleTelegramCallback = async (c: Context, config: ServerConfig) =
     authDb
       .prepare('UPDATE admin_users SET telegram_id = ?, username = ? WHERE id = ?')
       .run(telegramId || null, username ?? null, resolved.rowId)
+  } else if (stored.login_phone) {
+    authDb
+      .prepare(
+        `INSERT INTO admin_phone_links (phone_number, telegram_id, username, linked_at)
+         VALUES (?, ?, ?, ?)
+         ON CONFLICT(phone_number) DO UPDATE SET
+           telegram_id = excluded.telegram_id,
+           username = excluded.username,
+           linked_at = excluded.linked_at`,
+      )
+      .run(stored.login_phone, telegramId, username ?? null, now)
   }
 
   authDb
