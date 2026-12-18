@@ -36,7 +36,6 @@ import SettingsManager from "./SettingsManager";
 import AuditLog from "./AuditLog";
 import AdminUsersManager from "./AdminUsersManager";
 import ArrowButton from "../ArrowButton";
-import AdminLoginArt from "./AdminLoginArt";
 import { Button, Spinner, cn } from "./ui";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -663,14 +662,21 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
   };
 
   return (
-    <div className="bce-admin flex min-h-screen w-full items-center justify-center bg-[#1c1c1c] p-4 sm:p-6 lg:p-10">
-      <div className="w-full max-w-[1280px] rounded-[28px] bg-white p-3 shadow-[0_32px_90px_rgba(0,0,0,0.45)] sm:rounded-[32px] sm:p-4 lg:p-6">
-        <div className="grid overflow-hidden lg:min-h-[660px] lg:grid-cols-[1.38fr_1fr]">
-          <aside className="relative min-h-[260px] overflow-hidden rounded-[22px] bg-[#101d6e] sm:min-h-[340px] sm:rounded-[26px] lg:min-h-[660px]">
-            <AdminLoginArt />
+    <div
+      className="bce-admin flex min-h-[100svh] w-full p-4 sm:p-6 lg:h-[100svh] lg:overflow-hidden lg:p-8"
+      style={{ background: "#1c1c1c" }}
+    >
+      <div className="flex w-full flex-1 rounded-[28px] bg-white p-3 shadow-[0_32px_90px_rgba(0,0,0,0.45)] sm:rounded-[32px] sm:p-4 lg:min-h-0 lg:p-6">
+        <div className="grid w-full flex-1 grid-cols-1 overflow-hidden lg:min-h-0 lg:grid-cols-[1.38fr_1fr]">
+          <aside className="relative min-h-[260px] overflow-hidden rounded-[22px] bg-[#2c343d] sm:min-h-[340px] sm:rounded-[26px] lg:min-h-0">
+            <img
+              src="/Image/bce/admin-login-left.webp"
+              alt="BCE glass and concrete construction emblem"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
           </aside>
 
-          <main className="flex items-center justify-center px-2 py-10 sm:px-6 lg:px-10 xl:px-14">
+          <main className="flex min-h-0 items-center justify-center overflow-y-auto px-2 py-10 sm:px-6 lg:px-10 xl:px-14">
             <div className="w-full max-w-[390px]">
               <div className="flex items-center gap-3">
                 <img src="/favicon.svg" alt="BCE" className="size-9 rounded-[8px]" />
