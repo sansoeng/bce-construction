@@ -111,9 +111,11 @@ systemctl reload caddy
   number), `GET /api/admin/auth/telegram/callback`, `POST /api/admin/auth/logout`. Register
   `https://admin.bce-construction.com/api/admin/auth/telegram/callback` in `@BotFather` → Bot
   Settings → Web Login → OpenID Connect.
-- **Admin Users & roles:** the login card asks for a Cambodian phone number and redirects straight to
-  Telegram's quick-auth screen (`/auth/auth?...&quick_auth=new`) — Telegram Desktop opens
-  automatically if installed, otherwise use **Or log in with a QR**. The first login for a phone
+- **Admin Users & roles:** the login card asks for a Cambodian phone number and opens Telegram in a
+  centered **popup** (falls back to full-page navigation if blocked) pointing straight at Telegram's
+  quick-auth screen (`/auth/auth?...&quick_auth=new`) — Telegram Desktop opens automatically if
+  installed, otherwise use **Or log in with a QR**. The popup finishes on `/auth-popup.html`, which
+  notifies the opener and closes itself. The first login for a phone
   verifies Telegram's `phone_number` claim matches it and links the Telegram ID
   (`admin_users.telegram_id`, or `admin_phone_links` for protected shared-whitelist owners); later
   logins skip the `phone` scope and only require the linked Telegram ID to match. The **Owner** role

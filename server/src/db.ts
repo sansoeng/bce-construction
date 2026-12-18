@@ -145,7 +145,8 @@ export function initDatabase(config: ServerConfig): DatabaseSync {
       expires_at    INTEGER NOT NULL,
       login_phone   TEXT,
       require_phone INTEGER NOT NULL DEFAULT 1,
-      expected_telegram_id TEXT
+      expected_telegram_id TEXT,
+      popup         INTEGER NOT NULL DEFAULT 0
     );
 
     CREATE TABLE IF NOT EXISTS admin_users (
@@ -217,6 +218,7 @@ function migrateColumns(db: DatabaseSync) {
   ensureColumn(db, 'oauth_states', 'login_phone', 'TEXT')
   ensureColumn(db, 'oauth_states', 'require_phone', 'INTEGER NOT NULL DEFAULT 1')
   ensureColumn(db, 'oauth_states', 'expected_telegram_id', 'TEXT')
+  ensureColumn(db, 'oauth_states', 'popup', 'INTEGER NOT NULL DEFAULT 0')
   db.exec(`
     CREATE INDEX IF NOT EXISTS idx_documents_archived ON documents (archived_at);
     CREATE INDEX IF NOT EXISTS idx_leads_archived ON leads (archived_at);

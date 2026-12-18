@@ -381,21 +381,25 @@ const sanitizeRedirectTarget = (raw: string | undefined): string => {
   return '/#/dashboard'
 }
 
-const redirectWithError = (c: Context, code: string) =>
-  c.redirect(`/?auth_error=${encodeURIComponent(code)}`, 302)
+const redirectWithError = (c: Context, code: string, popup = false) =>
+  c.redirect(
+    popup ? `/auth-popup.html?error=${encodeURIComponent(code)}` : `/?auth_error=${encodeURIComponent(code)}`,
+    302,
+  )
 
 export const startTelegramLogin = (c: Context, config: ServerConfig) => {
+  const popup = c.req.query('popup') === '1'
   if (!authDb) throw new HttpError(503, 'Auth database unavailable', 'auth_unavailable')
   if (!isTelegramAuthConfigured(config)) {
-    return redirectWithError(c, 'not_configured')
+    return redirectWithError(c, 'not_configured', popup)
   }
 
   const loginPhone = normalizeCambodianPhone(c.req.query('phone'))
   if (!loginPhone) {
-    return redirectWithError(c, 'invalid_phone')
+    return redirectWithError(c, 'invalid_phone', popup)
   }
   if (!isPhoneRegisteredForStart(config, loginPhone)) {
-    return redirectWithError(c, 'not_registered')
+    return redirectWithError(c, 'not_registered', popup)
   }
 
   const linkedTelegramId = findLinkedTelegramIdForPhone(config, loginPhone)
@@ -412,10 +416,10 @@ export const startTelegramLogin = (c: Context, config: ServerConfig) => {
   authDb
     .prepare(
       `INSERT INTO oauth_states
-        (state, code_verifier, nonce, redirect_to, expires_at, login_phone, require_phone, expected_telegram_id)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+        (state, code_verifier, nonce, redirect_to, expires_at, login_phone, require_phone, expected_telegram_id, popup)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
-    .run(state, codeVerifier, nonce, redirectTo, expiresAt, loginPhone, requirePhone, linkedTelegramId)
+    .run(state, codeVerifier, nonce, redirectTo, expiresAt, loginPhone, requirePhone, linkedTelegramId, popup ? 1 : 0)
 
   const callbackUri = callbackUriFor(c, config)
   const authUrl = new URL(TELEGRAM_AUTH_URL)
@@ -453,7 +457,7 @@ export const handleTelegramCallback = async (c: Context, config: ServerConfig) =
 
   const stored = authDb
     .prepare(
-      `SELECT state, code_verifier, nonce, redirect_to, expires_at, login_phone, require_phone, expected_telegram_id
+      `SELECT state, code_verifier, nonce, redirect_to, expires_at, login_phone, require_phone, expected_telegram_id, popup
        FROM oauth_states WHERE state = ?`,
     )
     .get(state) as
@@ -466,13 +470,15 @@ export const handleTelegramCallback = async (c: Context, config: ServerConfig) =
         login_phone: string | null
         require_phone: number
         expected_telegram_id: string | null
+        popup: number
       }
     | undefined
   authDb.prepare('DELETE FROM oauth_states WHERE state = ?').run(state)
 
   if (!stored || stored.expires_at < Date.now()) {
-    return redirectWithError(c, 'state_expired')
+    return redirectWithError(c, 'state_expired', Boolean(stored?.popup))
   }
+  const popupMode = Boolean(stored.popup)
 
   const basicAuth = Buffer.from(`${config.telegramOidcClientId}:${config.telegramOidcClientSecret}`).toString('base64')
   const tokenBody = new URLSearchParams({
@@ -495,23 +501,23 @@ export const handleTelegramCallback = async (c: Context, config: ServerConfig) =
       body: tokenBody.toString(),
     })
   } catch {
-    return redirectWithError(c, 'token_exchange_failed')
+    return redirectWithError(c, 'token_exchange_failed', popupMode)
   }
 
   if (!tokenResponse.ok) {
-    return redirectWithError(c, 'token_exchange_failed')
+    return redirectWithError(c, 'token_exchange_failed', popupMode)
   }
 
   const tokenPayload = (await tokenResponse.json().catch(() => null)) as { id_token?: string } | null
   if (!tokenPayload?.id_token) {
-    return redirectWithError(c, 'missing_id_token')
+    return redirectWithError(c, 'missing_id_token', popupMode)
   }
 
   let claims: TelegramIdTokenPayload
   try {
     claims = await verifyTelegramIdToken(tokenPayload.id_token, config, stored.nonce)
   } catch {
-    return redirectWithError(c, 'invalid_token')
+    return redirectWithError(c, 'invalid_token', popupMode)
   }
 
   const telegramId = normalizeId(claims.id ?? claims.sub ?? '')
@@ -525,18 +531,18 @@ export const handleTelegramCallback = async (c: Context, config: ServerConfig) =
   let phoneNumber: string | null = null
   if (stored.require_phone) {
     if (!claimedPhone) {
-      return redirectWithError(c, 'phone_required')
+      return redirectWithError(c, 'phone_required', popupMode)
     }
     if (!stored.login_phone || claimedPhone !== stored.login_phone) {
-      return redirectWithError(c, 'phone_mismatch')
+      return redirectWithError(c, 'phone_mismatch', popupMode)
     }
     phoneNumber = claimedPhone
   } else {
     if (!stored.login_phone) {
-      return redirectWithError(c, 'state_expired')
+      return redirectWithError(c, 'state_expired', popupMode)
     }
     if (!stored.expected_telegram_id || telegramId !== stored.expected_telegram_id) {
-      return redirectWithError(c, 'telegram_mismatch')
+      return redirectWithError(c, 'telegram_mismatch', popupMode)
     }
     phoneNumber = stored.login_phone
   }
@@ -545,10 +551,10 @@ export const handleTelegramCallback = async (c: Context, config: ServerConfig) =
   try {
     resolved = resolveTelegramAdmin(config, telegramId, username, phoneNumber)
   } catch {
-    return redirectWithError(c, 'not_configured')
+    return redirectWithError(c, 'not_configured', popupMode)
   }
   if (!resolved) {
-    return redirectWithError(c, 'not_allowed')
+    return redirectWithError(c, 'not_allowed', popupMode)
   }
 
   const displayName = (resolved.name || claims.name || (username ? `@${username}` : `tg:${telegramId}`)).slice(0, 120)
@@ -590,7 +596,7 @@ export const handleTelegramCallback = async (c: Context, config: ServerConfig) =
     .run(now)
 
   setSessionCookie(c, config, rawToken)
-  return c.redirect(sanitizeRedirectTarget(stored.redirect_to), 302)
+  return c.redirect(popupMode ? '/auth-popup.html' : sanitizeRedirectTarget(stored.redirect_to), 302)
 }
 
 export const logoutTelegram = (c: Context, config: ServerConfig) => {

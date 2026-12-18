@@ -95,6 +95,20 @@ const operationsNav = [
   { hash: "#/users", label: "Admin Users", icon: Users },
 ];
 
+const AUTH_ERROR_MESSAGES: Record<string, string> = {
+  not_allowed: "This Telegram account is not registered as an active admin.",
+  invalid_phone: "Enter a valid Cambodian phone number registered by the super admin.",
+  not_registered: "This phone number is not registered as an admin. Ask the super admin to add it in Admin Users.",
+  phone_required: "Telegram did not share a verified phone number. Please allow phone number sharing to sign in.",
+  phone_mismatch: "The Telegram account phone number does not match the phone number you entered.",
+  telegram_mismatch: "This Telegram account is not linked to that phone number.",
+  forbidden_role: "Your role does not allow this action.",
+  cancelled: "Telegram sign-in was cancelled.",
+  state_expired: "Sign-in session expired. Please try again.",
+  ip_changed: "Your IP address changed. Please sign in with Telegram again.",
+  not_configured: "Telegram OIDC is not configured on the server yet.",
+};
+
 export default function AdminApp() {
   const [me, setMe] = useState<Me | null>(null);
   const [loading, setLoading] = useState(true);
@@ -108,20 +122,7 @@ export default function AdminApp() {
     const params = new URLSearchParams(location.search);
     const callbackErr = params.get("auth_error");
     if (callbackErr) {
-      const messages: Record<string, string> = {
-        not_allowed: "This Telegram account is not registered as an active admin.",
-        invalid_phone: "Enter a valid Cambodian phone number registered by the super admin.",
-        not_registered: "This phone number is not registered as an admin. Ask the super admin to add it in Admin Users.",
-        phone_required: "Telegram did not share a verified phone number. Please allow phone number sharing to sign in.",
-        phone_mismatch: "The Telegram account phone number does not match the phone number you entered.",
-        telegram_mismatch: "This Telegram account is not linked to that phone number.",
-        forbidden_role: "Your role does not allow this action.",
-        cancelled: "Telegram sign-in was cancelled.",
-        state_expired: "Sign-in session expired. Please try again.",
-        ip_changed: "Your IP address changed. Please sign in with Telegram again.",
-        not_configured: "Telegram OIDC is not configured on the server yet.",
-      };
-      setAuthError({ message: messages[callbackErr] ?? "Telegram sign-in failed. Please try again." });
+      setAuthError({ message: AUTH_ERROR_MESSAGES[callbackErr] ?? "Telegram sign-in failed. Please try again." });
       params.delete("auth_error");
       const clean = params.toString();
       history.replaceState(null, "", `${location.pathname}${clean ? `?${clean}` : ""}${location.hash}`);
@@ -513,11 +514,45 @@ const normalizeCambodiaPhoneInput = (raw: string): string | null => {
 function LoginScreen({ error }: { error: { message: string; status?: number } | null }) {
   const [phone, setPhone] = useState("");
   const [phoneError, setPhoneError] = useState("");
+  const [loginError, setLoginError] = useState("");
+  const [waiting, setWaiting] = useState(false);
+  const popupRef = useRef<Window | null>(null);
+  const pollRef = useRef<number | null>(null);
   const onAdminHost =
     location.hostname === ADMIN_HOST ||
     location.hostname.startsWith("admin.") ||
     location.hostname === "localhost" ||
     location.hostname === "127.0.0.1";
+  const shownError = loginError || error?.message || "";
+
+  useEffect(() => {
+    const stopPolling = () => {
+      if (pollRef.current !== null) {
+        window.clearInterval(pollRef.current);
+        pollRef.current = null;
+      }
+    };
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== location.origin) return;
+      const data = event.data as { type?: string; error?: string } | null;
+      if (!data || typeof data !== "object") return;
+      if (data.type === "telegram-auth-success") {
+        stopPolling();
+        if (popupRef.current && !popupRef.current.closed) popupRef.current.close();
+        window.location.reload();
+      } else if (data.type === "telegram-auth-error") {
+        stopPolling();
+        if (popupRef.current && !popupRef.current.closed) popupRef.current.close();
+        setWaiting(false);
+        setLoginError(AUTH_ERROR_MESSAGES[data.error || ""] ?? "Telegram sign-in failed. Please try again.");
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => {
+      window.removeEventListener("message", onMessage);
+      stopPolling();
+    };
+  }, []);
 
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
@@ -527,8 +562,32 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
       return;
     }
     setPhoneError("");
+    setLoginError("");
     const redirect = location.hash || "/#/dashboard";
-    window.location.href = `/api/admin/auth/telegram/start?phone=${encodeURIComponent(normalized)}&redirect_to=${encodeURIComponent(redirect)}`;
+    const popupUrl = `/api/admin/auth/telegram/start?phone=${encodeURIComponent(normalized)}&popup=1&redirect_to=${encodeURIComponent(redirect)}`;
+    const popup = window.open(
+      popupUrl,
+      "admin-telegram-login",
+      "popup=yes,width=520,height=720,menubar=no,toolbar=no,location=yes,resizable=yes,scrollbars=yes",
+    );
+    if (!popup) {
+      const fallbackUrl = `/api/admin/auth/telegram/start?phone=${encodeURIComponent(normalized)}&redirect_to=${encodeURIComponent(redirect)}`;
+      window.location.href = fallbackUrl;
+      return;
+    }
+    popupRef.current = popup;
+    setWaiting(true);
+    if (pollRef.current !== null) window.clearInterval(pollRef.current);
+    pollRef.current = window.setInterval(() => {
+      if (!popupRef.current || popupRef.current.closed) {
+        if (pollRef.current !== null) {
+          window.clearInterval(pollRef.current);
+          pollRef.current = null;
+        }
+        popupRef.current = null;
+        setWaiting(false);
+      }
+    }, 600);
   };
 
   return (
@@ -550,12 +609,12 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
           <p className="adm-eyebrow">Telegram OIDC <em>·</em> Admin</p>
           <h2 className="adm-login-form-title">Sign in to BCE Operations</h2>
 
-          {error && <div className="mt-5"><AdmError message={error.message} /></div>}
+          {shownError && <div className="mt-5"><AdmError message={shownError} /></div>}
 
           {onAdminHost ? (
             <>
               <p className="adm-login-form-copy">
-                Enter the Cambodian phone number registered by the super admin. Telegram opens to confirm — or choose “Or log in with a QR” if you don't have the desktop app.
+                Enter the Cambodian phone number registered by the super admin. Telegram opens in a popup to confirm — or choose “Or log in with a QR” if you don't have the desktop app.
               </p>
               <form onSubmit={submit} className="mt-5 flex flex-col gap-3">
                 <label htmlFor="admin-phone" className="text-xs font-medium text-[var(--base-content-tertiary)]">
@@ -571,11 +630,12 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
                   onChange={(event) => {
                     setPhone(event.target.value);
                     if (phoneError) setPhoneError("");
+                    if (loginError) setLoginError("");
                   }}
                 />
                 {phoneError && <p className="text-xs leading-5 text-[var(--base-red-700)]">{phoneError}</p>}
-                <button type="submit" className={cn(buttonVariants({ size: "lg" }), "mt-2 w-full")}>
-                  Continue with Telegram
+                <button type="submit" className={cn(buttonVariants({ size: "lg" }), "mt-2 w-full")} disabled={waiting}>
+                  {waiting ? "Waiting for Telegram…" : "Continue with Telegram"}
                 </button>
               </form>
               <p className="adm-login-foot">Only Cambodian numbers registered in Admin Users can sign in. Sessions last 30 days on your current IP.</p>
