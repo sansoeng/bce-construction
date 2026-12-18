@@ -667,75 +667,70 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
   };
 
   return (
-    <div
-      className="bce-admin flex min-h-[100svh] w-full p-4 sm:p-6 lg:h-[100svh] lg:overflow-hidden lg:p-8"
-      style={{ background: "#1c1c1c" }}
-    >
-      <div className="flex w-full flex-1 rounded-[28px] bg-white p-3 shadow-[0_32px_90px_rgba(0,0,0,0.45)] sm:rounded-[32px] sm:p-4 lg:min-h-0 lg:p-6">
-        <div className="grid w-full flex-1 grid-cols-1 overflow-hidden lg:min-h-0 lg:grid-cols-[1.38fr_1fr]">
-          <aside className="relative min-h-[260px] overflow-hidden rounded-[22px] bg-black sm:min-h-[340px] sm:rounded-[26px] lg:min-h-0">
-            <img
-              src="/Image/bce/admin-login-pillars.webp"
-              alt="BCE construction pillars with tower crane, mixer truck, piling rig and BCE emblem"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-          </aside>
+    <div className="bce-admin adm-auth">
+      <div className="adm-auth-shell">
+        <aside className="adm-auth-media">
+          <img
+            src="/Image/bce/admin-login-pillars.webp"
+            alt="BCE construction pillars with tower crane, mixer truck, piling rig and BCE emblem"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </aside>
 
-          <main className="flex min-h-0 items-center justify-center overflow-y-auto px-2 py-10 sm:px-6 lg:px-10 xl:px-14">
-            <div className="w-full max-w-[390px]">
-              <h1 className="text-[32px] font-medium leading-[1.05] tracking-[-0.03em] text-[#111]">Sign in</h1>
-              <p className="mt-2 text-[15px] leading-[1.55] text-[#111]/55">
-                Enter your registered Cambodian phone number to continue with Telegram.
-              </p>
-              {onAdminHost ? (
-                <form onSubmit={submit} className="mt-6 flex flex-col">
-                  {shownError && <AdmError message={shownError} />}
-                  <label className={`qf-field${phoneError ? " is-invalid" : ""}`}>
-                    <span className="qf-label">Cambodian phone number *</span>
-                    <input
-                      ref={phoneInputRef}
-                      id="admin-phone"
-                      type="tel"
-                      inputMode="tel"
-                      autoComplete="tel"
-                      placeholder="070 733 994"
-                      value={phone}
-                      autoFocus
-                      onChange={(event) => {
-                        setPhone(event.target.value);
-                        if (phoneError) setPhoneError("");
-                        if (loginError) setLoginError("");
-                      }}
-                      className="qf-input"
-                      aria-invalid={phoneError ? true : undefined}
-                      aria-describedby={phoneError ? "admin-phone-error" : undefined}
-                    />
-                  </label>
-                  {phoneError && (
-                    <p id="admin-phone-error" className="mt-2 text-[13px] leading-[1.5] text-[#b3261e]">{phoneError}</p>
-                  )}
-                  <ArrowButton
-                    type="submit"
-                    theme="black"
-                    label={waiting ? "Waiting for Telegram…" : "Continue with Telegram"}
-                    className="adm-login-cta mt-4 disabled:cursor-wait disabled:opacity-50"
-                    disabled={waiting}
+        <main className="adm-auth-main">
+          <div className="adm-auth-panel">
+            <h1 className="adm-auth-title">Sign in</h1>
+            <p className="adm-auth-copy">
+              Enter your registered Cambodian phone number to continue with Telegram.
+            </p>
+            {onAdminHost ? (
+              <form onSubmit={submit} className="adm-auth-form">
+                {shownError && <AdmError message={shownError} />}
+                <label className={`qf-field adm-auth-phone${phoneError ? " is-invalid" : ""}`}>
+                  <span className="qf-label">Cambodian phone number *</span>
+                  <input
+                    ref={phoneInputRef}
+                    id="admin-phone"
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    placeholder="070 733 994"
+                    value={phone}
+                    autoFocus
+                    onChange={(event) => {
+                      setPhone(event.target.value);
+                      if (phoneError) setPhoneError("");
+                      if (loginError) setLoginError("");
+                    }}
+                    className="qf-input"
+                    aria-invalid={phoneError ? true : undefined}
+                    aria-describedby={phoneError ? "admin-phone-error" : undefined}
                   />
-                </form>
-              ) : (
-                <>
-                  <p className="mt-6 text-[15px] leading-[1.55] text-[#111]/55">Open the admin console to sign in.</p>
-                  <ArrowButton
-                    href={`https://${ADMIN_HOST}/`}
-                    theme="black"
-                    label={`Open ${ADMIN_HOST}`}
-                    className="adm-login-cta mt-4"
-                  />
-                </>
-              )}
-            </div>
-          </main>
-        </div>
+                </label>
+                {phoneError && (
+                  <p id="admin-phone-error" className="adm-auth-error">{phoneError}</p>
+                )}
+                <ArrowButton
+                  type="submit"
+                  theme="black"
+                  label={waiting ? "Waiting for Telegram…" : "Continue with Telegram"}
+                  className="adm-login-cta mt-4 disabled:cursor-wait disabled:opacity-50"
+                  disabled={waiting}
+                />
+              </form>
+            ) : (
+              <>
+                <p className="adm-auth-copy adm-auth-copy--host">Open the admin console to sign in.</p>
+                <ArrowButton
+                  href={`https://${ADMIN_HOST}/`}
+                  theme="black"
+                  label={`Open ${ADMIN_HOST}`}
+                  className="adm-login-cta mt-4"
+                />
+              </>
+            )}
+          </div>
+        </main>
       </div>
     </div>
   );
@@ -743,10 +738,7 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
 
 function AdmError({ message }: { message: string }) {
   return (
-    <p
-      role="alert"
-      className="mb-4 rounded-[8px] bg-[#b3261e]/[0.07] px-4 py-3 text-[13.5px] leading-[1.5] text-[#b3261e]"
-    >
+    <p role="alert" className="adm-auth-alert">
       {message}
     </p>
   );

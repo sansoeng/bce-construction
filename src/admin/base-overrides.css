@@ -446,6 +446,102 @@
   background: rgb(17 17 17 / 0.05);
   box-shadow: inset 0 0 0 3px var(--base-focus);
 }
+/* ---- login (Group 2 layout, compact form content) ----
+   White full-page login: an inset, rounded black photo panel on the left (645/1440 of the frame) and a
+   right-hand form block, with the layout following the 1440x870 reference via the --a scale unit. Only the
+   sign-in content keeps the earlier compact sizes (32px title, 15px copy, 84px field, 52px button). */
+.bce-admin.adm-auth {
+  --a: min(calc(100vw / 1440), 1.3333px);
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 100svh;
+  background: #fff;
+  color: #111;
+  font-family: var(--font-sans);
+}
+.bce-admin .adm-auth-shell {
+  display: flex;
+  gap: calc(96 * var(--a));
+  width: 100%;
+  max-width: calc(1440 * var(--a));
+  min-height: 100svh;
+  padding: calc(20 * var(--a));
+  box-sizing: border-box;
+}
+.bce-admin .adm-auth-media {
+  position: relative;
+  flex: 0 0 calc(645 * var(--a));
+  min-height: calc(100svh - 40 * var(--a));
+  overflow: hidden;
+  border-radius: calc(20 * var(--a));
+  background: #000;
+}
+.bce-admin .adm-auth-main {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  padding-bottom: calc(34 * var(--a));
+}
+.bce-admin .adm-auth-panel { width: 390px; max-width: 100%; }
+.bce-admin .adm-auth-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #111;
+}
+.bce-admin .adm-auth-copy {
+  margin: 8px 0 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: rgb(17 17 17 / 0.55);
+}
+.bce-admin .adm-auth-form {
+  display: flex;
+  flex-direction: column;
+  margin-top: 24px;
+}
+.bce-admin .adm-auth-alert {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: rgb(179 38 30 / 0.07);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #b3261e;
+}
+.bce-admin .adm-auth-error {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #b3261e;
+}
+.bce-admin .adm-auth-copy--host { margin-top: 24px; }
+
+@media (max-width: 1023px) {
+  .bce-admin.adm-auth { --a: 1px; display: block; }
+  .bce-admin .adm-auth-shell {
+    flex-direction: column;
+    gap: 0;
+    max-width: none;
+    padding: 16px;
+  }
+  .bce-admin .adm-auth-media {
+    flex: none;
+    width: 100%;
+    height: clamp(220px, 54vw, 340px);
+    min-height: 0;
+    border-radius: 20px;
+  }
+  .bce-admin .adm-auth-main { display: block; padding: 32px 4px 24px; }
+  .bce-admin .adm-auth-panel { width: 100%; max-width: 390px; margin: 0 auto; }
+}
 /* The phone field is already the site's light-grey qf-field card, so the submit must not share that fill or the
    120px tile height: give it the black form-send skin at a normal control height (label left, arrow right).
    Hover floods the site's light grey (#f3f3f3) instead of white. */
