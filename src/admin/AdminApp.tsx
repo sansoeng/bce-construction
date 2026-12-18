@@ -65,7 +65,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Toaster } from "@/components/ui/sonner";
-import { buttonVariants } from "@/components/ui/button";
 import "./admin.css";
 import "./base.css";
 import "./base-overrides.css";
@@ -591,45 +590,72 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
   };
 
   return (
-    <div className="bce-admin flex min-h-screen w-full items-center justify-center bg-[#141413] px-5 py-10">
-      <div className="w-full max-w-[420px] rounded-[24px] bg-white p-8 text-neutral-950 shadow-[0_30px_80px_rgba(0,0,0,0.35)] sm:p-10">
-        <img src="/favicon.svg" alt="BCE" className="h-10 w-10" />
-        <h1 className="mt-6 text-[32px] font-semibold leading-[1.1] tracking-[-0.04em] text-neutral-950">Sign in to BCE Operations</h1>
-        <p className="mt-2 text-sm leading-6 text-neutral-500">Welcome to BCE Operations — sign in with Telegram.</p>
-        <div className="my-6 h-px w-full bg-black/10" />
-        {onAdminHost ? (
-          <form onSubmit={submit} className="flex flex-col">
-            {shownError && <div className="mb-4"><AdmError message={shownError} /></div>}
-            <label htmlFor="admin-phone" className="text-sm font-medium text-neutral-500">
-              Cambodian phone number
-            </label>
-            <input
-              id="admin-phone"
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel"
-              placeholder="070 733 994"
-              value={phone}
-              onChange={(event) => {
-                setPhone(event.target.value);
-                if (phoneError) setPhoneError("");
-                if (loginError) setLoginError("");
-              }}
-              className="mt-2 h-12 w-full rounded-[10px] border border-black/10 bg-white px-4 text-[15px] text-neutral-950 outline-none transition placeholder:text-neutral-400 focus:border-black/40 focus:ring-4 focus:ring-black/5"
-            />
-            {phoneError && <p className="mt-2 text-xs leading-5 text-[var(--base-red-700)]">{phoneError}</p>}
-            <button type="submit" className={cn(buttonVariants({ size: "lg" }), "mt-5 h-12 w-full rounded-[10px] text-[15px]")} disabled={waiting}>
-              {waiting ? "Waiting for Telegram…" : "Continue with Telegram"}
-            </button>
-          </form>
-        ) : (
-          <>
-            <p className="text-sm leading-6 text-neutral-500">Open the admin console to sign in.</p>
-            <a href={`https://${ADMIN_HOST}/`} className={cn(buttonVariants({ size: "lg" }), "mt-5 h-12 w-full rounded-[10px] text-[15px]")}>
-              Open {ADMIN_HOST}
-            </a>
-          </>
-        )}
+    <div className="bce-admin flex min-h-screen w-full items-center justify-center bg-[#3a1a07] p-4 sm:p-6 lg:p-8">
+      <div className="w-full max-w-[1120px] rounded-[28px] bg-white p-4 shadow-[0_32px_90px_rgba(0,0,0,0.4)] sm:p-5 lg:p-6">
+        <div className="grid lg:grid-cols-[0.86fr_1.14fr]">
+          <div className="relative hidden min-h-[540px] overflow-hidden rounded-[18px] bg-[#0a0a0a] p-9 text-white lg:flex lg:flex-col">
+            <div className="pointer-events-none absolute inset-0 opacity-60 [background-image:repeating-linear-gradient(90deg,rgba(255,255,255,0.025)_0px,rgba(255,255,255,0.025)_1px,transparent_1px,transparent_7px)]" />
+            <div className="pointer-events-none absolute -bottom-24 -left-20 h-[75%] w-[90%] overflow-hidden blur-[2px]">
+              <div className="absolute bottom-0 left-[6%] h-[68%] w-[30%] rounded-t-[999px] bg-[linear-gradient(to_top,#ffe3c4_0%,#ff9a3d_28%,#f97316_55%,rgba(194,65,12,0.35)_82%,transparent_100%)] opacity-90 blur-[28px]" />
+              <div className="absolute bottom-0 left-[36%] h-[48%] w-[18%] rounded-t-[999px] bg-[linear-gradient(to_top,#ffd0a3_0%,#fb923c_40%,#ea580c_75%,transparent_100%)] opacity-85 blur-[20px]" />
+              <div className="absolute bottom-0 left-[53%] h-[60%] w-[20%] rounded-t-[999px] bg-[linear-gradient(to_top,#ffe0bf_0%,#f97316_45%,#c2410c_80%,transparent_100%)] opacity-80 blur-[24px]" />
+              <div className="absolute bottom-0 left-[74%] h-[35%] w-[18%] rounded-t-[999px] bg-[linear-gradient(to_top,#ffbf7a_0%,#ea580c_60%,transparent_100%)] opacity-60 blur-[22px]" />
+              <div className="absolute -bottom-16 left-[5%] h-[40%] w-[80%] rounded-full bg-orange-500/35 blur-[60px]" />
+            </div>
+            <h2 className="relative z-10 max-w-[310px] text-[40px] font-medium leading-[1.16] tracking-[-0.035em] text-white">
+              Build the site<br />from one<br />quiet place.
+            </h2>
+          </div>
+
+          <div className="flex min-h-[540px] items-center px-6 py-10 sm:px-10 lg:px-0">
+            <div className="mx-auto w-full max-w-[380px] lg:mx-0 lg:ml-14 lg:mr-8">
+              <img src="/favicon.svg" alt="BCE" className="h-12 w-12 rounded-[12px]" />
+              <h1 className="mt-7 text-[38px] font-semibold leading-[1.05] tracking-[-0.04em] text-[#111]">Get Started</h1>
+              <p className="mt-3 text-[15px] leading-6 text-neutral-400">Welcome to BCE Operations — Let's get started</p>
+              <div className="my-7 h-px w-full bg-black/10" />
+              {onAdminHost ? (
+                <form onSubmit={submit} className="flex flex-col">
+                  {shownError && <div className="mb-4"><AdmError message={shownError} /></div>}
+                  <label htmlFor="admin-phone" className="text-sm font-medium text-neutral-400">
+                    Cambodian phone number
+                  </label>
+                  <input
+                    id="admin-phone"
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    placeholder="070 733 994"
+                    value={phone}
+                    onChange={(event) => {
+                      setPhone(event.target.value);
+                      if (phoneError) setPhoneError("");
+                      if (loginError) setLoginError("");
+                    }}
+                    className="mt-2 h-[52px] w-full rounded-[10px] border border-neutral-200 bg-white px-4 text-[15px] text-neutral-900 outline-none transition placeholder:text-neutral-300 focus:border-[#f97316] focus:ring-4 focus:ring-orange-500/10"
+                  />
+                  {phoneError && <p className="mt-2 text-xs leading-5 text-red-600">{phoneError}</p>}
+                  <button
+                    type="submit"
+                    className="mt-8 h-[52px] w-full rounded-[10px] bg-[#f97316] text-[16px] font-medium text-white transition hover:bg-[#ea580c] disabled:cursor-wait disabled:opacity-70"
+                    disabled={waiting}
+                  >
+                    {waiting ? "Waiting for Telegram…" : "Continue with Telegram"}
+                  </button>
+                </form>
+              ) : (
+                <>
+                  <p className="text-[15px] leading-6 text-neutral-400">Open the admin console to sign in.</p>
+                  <a
+                    href={`https://${ADMIN_HOST}/`}
+                    className="mt-8 flex h-[52px] w-full items-center justify-center rounded-[10px] bg-[#f97316] text-[16px] font-medium text-white transition hover:bg-[#ea580c]"
+                  >
+                    Open {ADMIN_HOST}
+                  </a>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
