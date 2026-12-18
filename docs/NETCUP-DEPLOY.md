@@ -113,8 +113,8 @@ systemctl reload caddy
   Settings → Web Login → OpenID Connect.
 - **Admin Users & roles:** the login card asks for a Cambodian phone number and opens Telegram in a
   centered **popup** (falls back to full-page navigation if blocked) pointing straight at Telegram's
-  quick-auth screen (`/auth/auth?...&quick_auth=new`) — Telegram Desktop opens automatically if
-  installed, otherwise use **Or log in with a QR**. The popup finishes on `/auth-popup.html`, which
+  QR-only authorization screen (`/auth/auth?...&force_qr=1`) — the QR code is shown immediately and
+  no Telegram Desktop auto-open is attempted. The popup finishes on `/auth-popup.html`, which
   notifies the opener and closes itself. The first login for a phone
   verifies Telegram's `phone_number` claim matches it and links the Telegram ID
   (`admin_users.telegram_id`, or `admin_phone_links` for protected shared-whitelist owners); later

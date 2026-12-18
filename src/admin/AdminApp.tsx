@@ -614,7 +614,7 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
           {onAdminHost ? (
             <>
               <p className="adm-login-form-copy">
-                Enter the Cambodian phone number registered by the super admin. Telegram opens in a popup to confirm — or choose “Or log in with a QR” if you don't have the desktop app.
+                Enter the Cambodian phone number registered by the super admin. A QR code opens in a popup — scan it with Telegram on your phone to confirm.
               </p>
               <form onSubmit={submit} className="mt-5 flex flex-col gap-3">
                 <label htmlFor="admin-phone" className="text-xs font-medium text-[var(--base-content-tertiary)]">
