@@ -1233,8 +1233,19 @@ html[lang="km"] .glance-num > span {
 }
 
 /* Homepage at a glance: 20px labels, no note line, 54px figures pinned to the bottom-right of each cell. */
+/* Figures and partner logos keep 220px of inside height (content box), plus each breakpoint's vertical padding. */
 .home-glance .glance-cell {
-  min-height: 220px;
+  min-height: 260px;
+}
+@media (min-width: 640px) {
+  .home-glance .glance-cell {
+    min-height: 268px;
+  }
+}
+@media (min-width: 1024px) {
+  .home-glance .glance-cell {
+    min-height: 276px;
+  }
 }
 .home-glance .glance-label-title,
 html[lang="km"] .home-glance .glance-label-title {
