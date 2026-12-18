@@ -3,7 +3,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import type { Context } from 'hono'
-import { requireAdmin } from '../auth.ts'
+import { isTelegramAuthConfigured, requireAdmin } from '../auth.ts'
 import { bumpContentVersion, DEFAULT_SETTINGS, invalidateBootstrap, parseSettings } from '../content.ts'
 import { mediaUrl, permanentlyDeleteMediaRow } from './media.ts'
 import {
@@ -43,6 +43,14 @@ export const audit = (
     nowIso(),
   )
 }
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const validEmail = (value: unknown): string | undefined => {
+  const trimmed = typeof value === 'string' ? value.trim() : ''
+  return EMAIL_RE.test(trimmed) ? trimmed : undefined
+}
+const replyToFor = (config: ServerConfig, admin: AdminIdentity) =>
+  validEmail(admin.email) ?? validEmail(config.leadsEmailTo)
 
 const parseBody = async <T>(c: Context): Promise<T> => {
   try {
@@ -162,7 +170,7 @@ export const adminOverview = async (c: Context, db: DatabaseSync, config: Server
     services: {
       database: 'ok',
       media: 'ok',
-      access: config.accessAud ? 'enforced' : 'local',
+      access: isTelegramAuthConfigured(config) ? 'telegram_oidc' : 'local',
       turnstile: config.turnstileSecret ? 'enforced' : 'optional',
     },
   })
@@ -738,13 +746,14 @@ export const replyLead = async (c: Context, db: DatabaseSync, config: ServerConf
     throw new HttpError(503, 'Email replies are not configured (RESEND_API_KEY missing)', 'email_not_configured')
   }
 
+  const replyTo = replyToFor(config, admin)
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { authorization: `Bearer ${config.resendApiKey}`, 'content-type': 'application/json' },
     body: JSON.stringify({
       from: config.leadsEmailFrom || `${config.siteName} <onboarding@resend.dev>`,
       to: [lead.email],
-      reply_to: admin.email,
+      ...(replyTo ? { reply_to: replyTo } : {}),
       subject,
       text: message,
     }),

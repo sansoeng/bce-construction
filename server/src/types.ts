@@ -9,9 +9,12 @@ export interface ServerConfig {
   publicOrigin: string
   stagingOrigin: string
   adminOrigin: string
-  accessTeamDomain: string
-  accessAud: string
-  adminEmails: string
+  projectKey: string
+  telegramOidcClientId: string
+  telegramOidcClientSecret: string
+  telegramWhitelistPath?: string
+  adminTelegramIds?: string
+  adminTelegramUsernames?: string
   apiOrigin?: string
   cfZoneId?: string
   cfPurgeToken?: string
@@ -50,7 +53,11 @@ export interface DocumentRow {
 
 export interface AdminIdentity {
   email: string
-  source: 'access' | 'dev'
+  telegramId?: string
+  username?: string
+  name?: string
+  picture?: string
+  source: 'telegram' | 'dev'
 }
 
 export class HttpError extends Error {

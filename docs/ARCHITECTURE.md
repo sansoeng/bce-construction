@@ -17,17 +17,16 @@
 | Public site | https://bce-construction.com (also `www`) | https://staging.bce-construction.com |
 | Frontend host | Cloudflare Workers assets `bce-construction` | Cloudflare Workers assets `bce-construction-staging` |
 | Frontend config | `wrangler.jsonc` | `wrangler.staging.jsonc` |
-| Admin | https://admin.bce-construction.com (Cloudflare Access) | same console, previews staged content |
+| Admin | https://admin.bce-construction.com (Telegram Login OIDC) | same console, previews staged content |
 | API | https://api.bce-construction.com | same API |
 | Backend | Netcup VPS `159.195.95.119` → `cloudflared` tunnel → Caddy → `bce-construction-api` (Hono on Node 22 in Docker) | same |
 | Database | `/opt/apps/bce-construction/server/data/content.db` (SQLite, WAL) | same file, `stage_*` columns |
 | Media | `/opt/apps/bce-construction/server/data/uploads` (local disk) | same |
 | Content view | published rows (`data`, `km`) | staged overlay (`stage_data`, `stage_km`) |
-| Writes | Access JWT + allowlist + IP-bound session | same backend, same guards |
+| Writes | Telegram OIDC session cookie + whitelist + IP-bound session | same backend, same guards |
 | Backups | daily `VACUUM INTO` at 03:35 server time, 30-day retention (`/etc/cron.d/bce-backups`) | same |
 
-Also provisioned: Cloudflare Access apps for the admin console (`admin.bce-construction.com`,
-720 h session + binding cookie) and the retired API path; Turnstile widget `bce-website` (public
+Also provisioned: Turnstile widget `bce-website` (public
 site key only; secret is a server env var); Web Analytics on the zone; the `bce-maintenance`
 Pages project behind `status.bce-construction.com`. The `api.` and `admin.` hostnames are proxied
 CNAMEs to the tunnel `10bfc40a-859a-4e61-a810-78686c757701.cfargotunnel.com`.
@@ -82,10 +81,12 @@ Visitor
                                               └─▶ uploads/ (media, lead files)
 
 Editor
-  admin.bce-construction.com ──Access (720 h, binding cookie)──▶ Caddy
+  admin.bce-construction.com ──Tunnel──▶ Caddy
         ├─ /       static SPA from /opt/apps/bce-construction/dist
         └─ /api/*  reverse_proxy → 8790 (same origin, no CORS)
-                     └─▶ SQLite: stage_data/stage_km, audit_log, staging_version++
+                     ├─▶ Telegram Login OIDC (oauth.telegram.org, PKCE S256, RS256 JWKS)
+                     ├─▶ /etc/telegram-admins.json whitelist (hot-reloaded)
+                     └─▶ SQLite: admin_sessions, oauth_states, stage_data/stage_km, audit_log, staging_version++
 ```
 
 `src/contentStore.ts` renders the bundled TypeScript content first, then fetches
@@ -115,9 +116,13 @@ Local dev (`vite` :8443) proxies `/api` → `127.0.0.1:8790`; run the API with `
   origin rule that proxies `/api/*`. The browser calls `api.bce-construction.com` directly.
 - **`api.bce-construction.com` hard-blocks `/api/admin/*`** with a Caddy `404`, and the server keeps
   its admin-host guard (`404` on non-admin hosts in production). The two must agree.
-- **Admin auth fails closed in production:** RS256 Access JWT (`ACCESS_TEAM_DOMAIN` + `ACCESS_AUD`),
-  allowlist (`ADMIN_EMAILS`) and a session bound to the first `CF-Connecting-IP` (IPv4 or IPv6 /64)
-  in `admin_sessions`. An IP change returns `401 ip_changed` and the UI signs out.
+- **Admin auth fails closed in production:** Telegram Login OIDC (`oauth.telegram.org`, PKCE S256,
+  RS256 ID token verified against JWKS), shared global + per-project whitelist
+  (`/opt/apps/shared/telegram-admins.json` mounted read-only at `/etc/telegram-admins.json`, cached
+  by mtimeMs), 30-day session cookie stored as a SHA-256 hash in `admin_sessions` and bound to the
+  first `CF-Connecting-IP` (IPv4 or IPv6 /64). The whitelist is re-checked on every request; an
+  empty allowlist returns `503 auth_not_configured`; an IP change returns `401 ip_changed` and the
+  UI signs out. Cloudflare Access is not in the admin path.
 - **One host, one origin.** `api.` and `admin.` point at the tunnel; `bce-construction.com`, `www`
   and `staging` stay bound to their own Workers assets.
 - **Always pass `--config`:** `wrangler.jsonc` = production, `wrangler.staging.jsonc` = staging.
@@ -140,6 +145,7 @@ Local dev (`vite` :8443) proxies `/api` → `127.0.0.1:8790`; run the API with `
 
 | ID | Decision | Why | Revisit when |
 | --- | --- | --- | --- |
+| 2026-12-18 | Admin authentication moved from Cloudflare Access to Telegram Login OIDC (`oauth.telegram.org`, Authorization Code + PKCE S256, RS256 ID token verified against `/.well-known/jwks.json`) backed by the shared `/opt/apps/shared/telegram-admins.json` whitelist mounted read-only at `/etc/telegram-admins.json` (cached by mtimeMs, env overrides, fail-closed `503 auth_not_configured`). Sessions are 30-day SHA-256 token hashes in `admin_sessions` bound to `CF-Connecting-IP`, with live whitelist re-checks and a `reply_to` email guard for Resend replies. `ACCESS_TEAM_DOMAIN` / `ACCESS_AUD` / `ADMIN_EMAILS` retired | `server/src/auth.ts`, `server/src/db.ts`, `server/src/index.ts`, `server/src/types.ts`, `server/src/routes/admin.ts`, `server/src/routes/public.ts`, `server/docker-compose.yml`, `server/.env.example`, `src/admin/AdminApp.tsx`, `src/admin/adminApi.ts`, `docs/NETCUP-DEPLOY.md`, `AGENTS.md` | typecheck + server typecheck + build clean; live endpoint and sign-in checks recorded in the rollout log |
 | 2026-12-14 | Fleet figures reconciled to one inventory: 8 categories summing 88 (lifts 7). `/coverage` shows an 8-photo slider beside the full list, each row now carrying its own photo (admin field). The homepage map card lists all 8 groups; `/fleet` gallery order matches; a lift close-up replaces the wide site shot. Removed the dead “Workers AI assist” toggle and deleted the legacy `bce-construction` / `bce-construction-staging` Pages projects | `src/quality.ts`, `src/Coverage.tsx`, `src/CoveragePage.tsx`, `src/coverage-map.css`, `src/admin/SettingsManager.tsx`, `src/admin/adminSchemas.ts`, `src/FleetPage.tsx`, `public/Image/bce/site/fleet-lift-close.jpg`, `docs/*`, `AGENTS.md` | typecheck + build clean; staging EN/KM: 8 slider images, 8 list rows, 88 everywhere; desktop 1440 px QA of `/coverage` and `/fleet`; CI green |
 | 2026-12-14 | Deleted the retired Cloudflare resources: Workers `bce-api` / `bce-api-staging`, D1 `bce-content`, KV `bce-sessions` / `bce-sessions-staging`, R2 `bce-media` and the unused “BCE Operations API” Access app. Media was verified identical on the VPS (19 files) and an off-box copy was kept before the bucket was removed; the zone has no Worker routes and `api.`/`admin.` stay on the tunnel CNAME | Cloudflare account, `docs/ARCHITECTURE.md` | API health ok, admin still 302 to Access, staging 200, `/api/media/...` 200 from local disk, production still behind maintenance |
 | 2026-12-14 | Retired the Request-a-Quote page into Contact: `/quote` and `/?quote` rewrite to `/contact` (keeping `?service=`), the header CTA is now “Contact us”, every quote button, footer link and closing band points at the form, and Contact gains a required **Business service** dropdown that is stored on the lead and included in alerts. Also fixed the admin content-type allowlist (`homepage`, `about`, `quality`, `partners` had been dropped in the Worker port) and applied the 12 Dec client copy updates + six-slide hero | `src/ContactPage.tsx`, `src/SiteHeader.tsx`, `src/routes.ts`, `src/main.tsx`, `src/company.ts`, `src/homepage.ts`, `src/quality.ts`, `src/seo.ts`, `scripts/export-content.mjs`, `server/src/types.ts`, `server/src/routes/media.ts`, `src/admin/*`, `docs/*` | site typecheck + build clean, server `tsc --noEmit` clean; staging and production bundles deployed; `/contact?service=piling` preselects Foundation Piling; `/quote?service=piling` lands on `/contact?service=piling`; live API stores `service` on the lead; admin content screens return 200 for homepage/about/quality/partners |
@@ -194,7 +200,7 @@ The public site can be put behind a branded maintenance page without touching th
 deployment. `npm run maintenance:on` writes one rule into the zone's dynamic-redirect ruleset
 (`http_request_dynamic_redirect`, `scripts/maintenance.mjs`): document requests on
 `bce-construction.com` and `www.bce-construction.com` answer **302** to
-`https://status.bce-construction.com`, while `admin.bce-construction.com` (Access),
+`https://status.bce-construction.com`, while `admin.bce-construction.com` (Telegram OIDC),
 `api.bce-construction.com` and every other host are untouched. `off` clears the rule; the Workers
 assets deployment is never replaced, so turning it off restores the exact build that was live.
 
@@ -214,8 +220,9 @@ curl -s https://api.bce-construction.com/api/health
 # 2. Admin API is blocked on the public API host (expect 404)
 curl -s -o /dev/null -w '%{http_code}\n' https://api.bce-construction.com/api/admin/me
 
-# 3. Admin hands off to Access (expect 302 to *.cloudflareaccess.com)
-curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' https://admin.bce-construction.com/
+# 3. Admin API requires a Telegram OIDC session (expect 401) and start redirects to oauth.telegram.org
+curl -s -o /dev/null -w '%{http_code}\n' https://admin.bce-construction.com/api/admin/me
+curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' https://admin.bce-construction.com/api/admin/auth/telegram/start
 
 # 4. Content modes differ (x-content-mode or the document bodies)
 curl -s 'https://api.bce-construction.com/api/content/bootstrap?mode=staging&ts=1' | head -c 120
@@ -232,8 +239,9 @@ ssh root@159.195.95.119 'docker ps --format "{{.Names}} {{.Status}}"; ls -lh /op
 ## 9. Known gaps
 
 - The retired Cloudflare resources (Workers `bce-api` / `bce-api-staging`, D1 `bce-content`, KV
-  `bce-sessions*`, R2 `bce-media`, the “BCE Operations API” Access app) were deleted on 2026-12-14.
-  Only the assets Workers, the admin Access app, `bce-maintenance` and unrelated projects remain.
+  `bce-sessions*`, R2 `bce-media`, the “BCE Operations API” Access app) were deleted on 2026-12-14,
+  and the admin `admin.bce-construction.com` Access app was retired in the 2026-12-18 Telegram OIDC
+  cutover. Only the assets Workers, `bce-maintenance` and unrelated projects remain.
 - Admin AI translation returns `503 ai_not_configured`; the button is visible but inert.
 - There is no separate staging backend: staged previews and production share one SQLite file.
 - The VPS is a single node (API + admin SPA); the static site plus `/api/content/bootstrap` and

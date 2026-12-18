@@ -1,12 +1,139 @@
+import crypto from 'node:crypto'
+import fs from 'node:fs'
+import path from 'node:path'
 import type { DatabaseSync } from 'node:sqlite'
 import type { Context } from 'hono'
+import { deleteCookie, getCookie, setCookie } from 'hono/cookie'
 import { base64UrlDecode, HttpError, nowIso, type AdminIdentity, type ServerConfig } from './types.ts'
+
+const TELEGRAM_ISSUER = 'https://oauth.telegram.org'
+const TELEGRAM_AUTH_URL = 'https://oauth.telegram.org/auth'
+const TELEGRAM_TOKEN_URL = 'https://oauth.telegram.org/token'
+const TELEGRAM_JWKS_URL = 'https://oauth.telegram.org/.well-known/jwks.json'
+
+const JWKS_TTL_MS = 60 * 60 * 1000
+const STATE_TTL_MS = 10 * 60 * 1000
+const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60
+const PROD_COOKIE_NAME = '__Host-admin_session'
+const DEV_COOKIE_NAME = 'admin_session'
 
 let authDb: DatabaseSync | null = null
 
 export const setAuthDb = (db: DatabaseSync) => {
   authDb = db
 }
+
+type TelegramJwk = JsonWebKey & { kid?: string; alg?: string }
+let jwksCache: { keys: TelegramJwk[]; expires: number } | null = null
+
+type TelegramIdTokenPayload = {
+  iss?: string
+  aud?: string | string[]
+  sub?: string
+  id?: number | string
+  name?: string
+  preferred_username?: string
+  picture?: string
+  nonce?: string
+  exp?: number
+  iat?: number
+}
+
+type WhitelistSection = {
+  ids?: Array<string | number>
+  usernames?: string[]
+}
+
+type WhitelistFile = {
+  global?: WhitelistSection
+  projects?: Record<string, WhitelistSection>
+}
+
+let whitelistCache: { path: string; mtimeMs: number; data: WhitelistFile } | null = null
+
+const normalizeUsername = (raw: string) => raw.trim().replace(/^@+/, '').toLowerCase()
+const normalizeId = (raw: string | number) => String(raw).trim()
+
+const resolveWhitelistFile = (config: ServerConfig): WhitelistFile | null => {
+  const candidates = [
+    config.telegramWhitelistPath,
+    '/etc/telegram-admins.json',
+    path.resolve(process.cwd(), '../../telegram-admins.json'),
+  ].filter(Boolean) as string[]
+
+  const found = candidates.find((p) => fs.existsSync(p))
+  if (!found) return null
+
+  try {
+    const stat = fs.statSync(found)
+    if (whitelistCache && whitelistCache.path === found && whitelistCache.mtimeMs === stat.mtimeMs) {
+      return whitelistCache.data
+    }
+    const parsed = JSON.parse(fs.readFileSync(found, 'utf8')) as WhitelistFile
+    whitelistCache = { path: found, mtimeMs: stat.mtimeMs, data: parsed }
+    return parsed
+  } catch (err) {
+    console.error('[auth] failed to parse Telegram whitelist file:', found, err)
+    return null
+  }
+}
+
+export const getAllowedTelegramAdmins = (config: ServerConfig): { ids: Set<string>; usernames: Set<string> } => {
+  const ids = new Set<string>()
+  const usernames = new Set<string>()
+
+  const file = resolveWhitelistFile(config)
+  const addSection = (section?: WhitelistSection) => {
+    if (!section) return
+    for (const id of section.ids ?? []) {
+      const normalized = normalizeId(id)
+      if (normalized) ids.add(normalized)
+    }
+    for (const username of section.usernames ?? []) {
+      const normalized = normalizeUsername(username)
+      if (normalized) usernames.add(normalized)
+    }
+  }
+
+  if (file) {
+    addSection(file.global)
+    if (config.projectKey && file.projects?.[config.projectKey]) {
+      addSection(file.projects[config.projectKey])
+    }
+  }
+
+  for (const id of (config.adminTelegramIds || '').split(',')) {
+    const normalized = normalizeId(id)
+    if (normalized) ids.add(normalized)
+  }
+  for (const username of (config.adminTelegramUsernames || '').split(',')) {
+    const normalized = normalizeUsername(username)
+    if (normalized) usernames.add(normalized)
+  }
+
+  return { ids, usernames }
+}
+
+const isTelegramUserAllowed = (
+  config: ServerConfig,
+  telegramId: string,
+  username?: string,
+): boolean => {
+  const { ids, usernames } = getAllowedTelegramAdmins(config)
+  if (!ids.size && !usernames.size) {
+    throw new HttpError(
+      503,
+      'Telegram admin whitelist is not configured (mount /etc/telegram-admins.json or set ADMIN_TELEGRAM_IDS / ADMIN_TELEGRAM_USERNAMES)',
+      'auth_not_configured',
+    )
+  }
+  if (telegramId && ids.has(normalizeId(telegramId))) return true
+  if (username && usernames.has(normalizeUsername(username))) return true
+  return false
+}
+
+export const isTelegramAuthConfigured = (config: ServerConfig): boolean =>
+  Boolean(config.telegramOidcClientId && config.telegramOidcClientSecret)
 
 /**
  * Normalize client IP for session binding:
@@ -25,79 +152,80 @@ const normalizeClientIp = (raw: string): string => {
   return `${groups.slice(0, 4).join(':')}::/64`
 }
 
-const enforceSessionIpBinding = (c: Context, email: string, payload: AccessPayload) => {
-  if (!authDb) return
-  const cfIp = c.req.header('cf-connecting-ip')
-  if (!cfIp) return
-  const ipKey = normalizeClientIp(cfIp)
-  if (!ipKey) return
-
-  const sessionKey = `${email}:${payload.iat ?? 0}:${payload.exp ?? 0}`
-  const now = nowIso()
-  const existing = authDb
-    .prepare('SELECT ip_key FROM admin_sessions WHERE session_key = ?')
-    .get(sessionKey) as { ip_key: string } | undefined
-
-  if (!existing) {
-    authDb
-      .prepare('INSERT INTO admin_sessions (session_key, email, ip_key, created_at, last_seen_at) VALUES (?, ?, ?, ?, ?)')
-      .run(sessionKey, email, ipKey, now, now)
-    authDb
-      .prepare("DELETE FROM admin_sessions WHERE last_seen_at < datetime('now', '-35 days')")
-      .run()
-    return
-  }
-
-  if (existing.ip_key !== ipKey) {
-    throw new HttpError(
-      401,
-      'Your IP address changed. Please verify with your email and one-time code again.',
-      'ip_changed',
-    )
-  }
-
-  authDb.prepare('UPDATE admin_sessions SET last_seen_at = ? WHERE session_key = ?').run(now, sessionKey)
+const requestHostname = (c: Context): string => {
+  const host = c.req.header('x-forwarded-host') || c.req.header('host') || new URL(c.req.url).hostname
+  return host.split(':')[0].toLowerCase()
 }
 
-const CERT_TTL_MS = 60 * 60 * 1000
-type AccessJwk = JsonWebKey & { kid?: string }
-const certCache = new Map<string, { keys: AccessJwk[]; expires: number }>()
+const isLocalHost = (hostname: string) => hostname === 'localhost' || hostname === '127.0.0.1'
 
-type AccessPayload = {
-  aud?: string | string[]
-  iss?: string
-  exp?: number
-  iat?: number
-  email?: string
-  sub?: string
+const isHttpsRequest = (c: Context, config: ServerConfig): boolean => {
+  const proto = c.req.header('x-forwarded-proto')?.split(',')[0]?.trim().toLowerCase()
+  if (proto === 'https') return true
+  if (config.environment === 'production' && !isLocalHost(requestHostname(c))) return true
+  return c.req.url.startsWith('https://')
+}
+
+const cookieNameFor = (c: Context, config: ServerConfig) =>
+  isHttpsRequest(c, config) ? PROD_COOKIE_NAME : DEV_COOKIE_NAME
+
+const readSessionToken = (c: Context): string | undefined =>
+  getCookie(c, PROD_COOKIE_NAME) || getCookie(c, DEV_COOKIE_NAME)
+
+const hashSessionToken = (token: string) =>
+  crypto.createHash('sha256').update(token).digest('hex')
+
+const setSessionCookie = (c: Context, config: ServerConfig, token: string) => {
+  const secure = isHttpsRequest(c, config)
+  setCookie(c, secure ? PROD_COOKIE_NAME : DEV_COOKIE_NAME, token, {
+    httpOnly: true,
+    secure,
+    sameSite: 'Lax',
+    path: '/',
+    maxAge: SESSION_TTL_SECONDS,
+  })
+}
+
+const clearSessionCookie = (c: Context, config: ServerConfig) => {
+  const secure = isHttpsRequest(c, config)
+  deleteCookie(c, PROD_COOKIE_NAME, { path: '/', secure: true })
+  deleteCookie(c, DEV_COOKIE_NAME, { path: '/', secure })
+}
+
+const callbackUriFor = (c: Context, config: ServerConfig): string => {
+  const host = requestHostname(c)
+  if (isLocalHost(host)) {
+    const url = new URL(c.req.url)
+    return `${url.origin}/api/admin/auth/telegram/callback`
+  }
+  return `${config.adminOrigin.replace(/\/$/, '')}/api/admin/auth/telegram/callback`
 }
 
 const jsonPart = <T>(part: string): T =>
   JSON.parse(new TextDecoder().decode(base64UrlDecode(part))) as T
 
-const fetchAccessKeys = async (teamDomain: string): Promise<AccessJwk[]> => {
-  const cached = certCache.get(teamDomain)
-  if (cached && cached.expires > Date.now()) return cached.keys
-
-  const url = `https://${teamDomain}/cdn-cgi/access/certs`
+const fetchTelegramJwks = async (forceRefresh = false): Promise<TelegramJwk[]> => {
+  if (!forceRefresh && jwksCache && jwksCache.expires > Date.now()) {
+    return jwksCache.keys
+  }
   let response: Response
   try {
-    response = await fetch(url, { headers: { accept: 'application/json' } })
+    response = await fetch(TELEGRAM_JWKS_URL, { headers: { accept: 'application/json' } })
   } catch {
-    throw new HttpError(503, 'Could not reach Cloudflare Access', 'access_unavailable')
+    throw new HttpError(503, 'Could not reach Telegram OIDC keys', 'telegram_unavailable')
   }
   if (!response.ok) {
-    throw new HttpError(503, 'Could not load Cloudflare Access keys', 'access_keys_unavailable')
+    throw new HttpError(503, 'Could not load Telegram OIDC keys', 'telegram_keys_unavailable')
   }
-  const payload = (await response.json()) as { keys?: AccessJwk[] }
+  const payload = (await response.json()) as { keys?: TelegramJwk[] }
   if (!payload?.keys?.length) {
-    throw new HttpError(503, 'Cloudflare Access returned no keys', 'access_keys_empty')
+    throw new HttpError(503, 'Telegram OIDC returned no signing keys', 'telegram_keys_empty')
   }
-  certCache.set(teamDomain, { keys: payload.keys, expires: Date.now() + CERT_TTL_MS })
+  jwksCache = { keys: payload.keys, expires: Date.now() + JWKS_TTL_MS }
   return payload.keys
 }
 
-const importKey = (jwk: AccessJwk) =>
+const importRsaKey = (jwk: TelegramJwk) =>
   crypto.subtle.importKey(
     'jwk',
     { ...jwk, alg: 'RS256', ext: true },
@@ -106,93 +234,307 @@ const importKey = (jwk: AccessJwk) =>
     ['verify'],
   )
 
-export const verifyAccessJwt = async (token: string, config: ServerConfig): Promise<AccessPayload> => {
+const verifyTelegramIdToken = async (
+  token: string,
+  config: ServerConfig,
+  expectedNonce: string,
+): Promise<TelegramIdTokenPayload> => {
   const parts = token.split('.')
-  if (parts.length !== 3) throw new HttpError(401, 'Malformed Access token', 'invalid_token')
+  if (parts.length !== 3) throw new HttpError(401, 'Malformed Telegram ID token', 'invalid_token')
 
   let header: { alg?: string; kid?: string }
-  let payload: AccessPayload
+  let payload: TelegramIdTokenPayload
   try {
     header = jsonPart<{ alg?: string; kid?: string }>(parts[0])
-    payload = jsonPart<AccessPayload>(parts[1])
+    payload = jsonPart<TelegramIdTokenPayload>(parts[1])
   } catch {
-    throw new HttpError(401, 'Malformed Access token', 'invalid_token')
+    throw new HttpError(401, 'Malformed Telegram ID token', 'invalid_token')
   }
 
   if (header.alg !== 'RS256' || !header.kid) {
-    throw new HttpError(401, 'Unsupported Access token', 'invalid_token')
+    throw new HttpError(401, 'Unsupported Telegram ID token algorithm', 'invalid_token')
   }
   if (!payload.exp || payload.exp * 1000 < Date.now()) {
-    throw new HttpError(401, 'Access token expired', 'token_expired')
+    throw new HttpError(401, 'Telegram ID token expired', 'token_expired')
+  }
+  if (payload.iss !== TELEGRAM_ISSUER) {
+    throw new HttpError(401, 'Telegram ID token issuer mismatch', 'invalid_issuer')
   }
 
-  const teamDomain = config.accessTeamDomain
-  if (!teamDomain || !config.accessAud) {
-    throw new HttpError(503, 'Cloudflare Access is not configured yet (set ACCESS_TEAM_DOMAIN and ACCESS_AUD)', 'access_not_configured')
+  const audiences = (Array.isArray(payload.aud) ? payload.aud : [payload.aud]).filter(Boolean).map(String)
+  if (!config.telegramOidcClientId || !audiences.includes(String(config.telegramOidcClientId))) {
+    throw new HttpError(401, 'Telegram ID token audience mismatch', 'invalid_audience')
+  }
+  if (payload.nonce && payload.nonce !== expectedNonce) {
+    throw new HttpError(401, 'Telegram login nonce mismatch', 'invalid_nonce')
   }
 
-  const expectedIssuer = `https://${teamDomain}`
-  if (payload.iss !== expectedIssuer) {
-    throw new HttpError(401, 'Access token issuer mismatch', 'invalid_issuer')
+  let keys = await fetchTelegramJwks(false)
+  let jwk = keys.find((k) => k.kid === header.kid)
+  if (!jwk) {
+    keys = await fetchTelegramJwks(true)
+    jwk = keys.find((k) => k.kid === header.kid)
   }
+  if (!jwk) throw new HttpError(401, 'Unknown Telegram signing key', 'unknown_key')
 
-  const audiences = (Array.isArray(payload.aud) ? payload.aud : [payload.aud]).filter(Boolean) as string[]
-  const allowed = config.accessAud.split(',').map((s) => s.trim()).filter(Boolean)
-  if (!audiences.some((aud) => allowed.includes(aud))) {
-    throw new HttpError(401, 'Access token audience mismatch', 'invalid_audience')
-  }
-
-  const keys = await fetchAccessKeys(teamDomain)
-  const jwk = keys.find((key) => key.kid === header.kid)
-  if (!jwk) throw new HttpError(401, 'Unknown Access signing key', 'unknown_key')
-
-  const key = await importKey(jwk).catch(() => {
-    throw new HttpError(401, 'Access signing key could not be used', 'unknown_key')
+  const key = await importRsaKey(jwk).catch(() => {
+    throw new HttpError(401, 'Telegram signing key could not be used', 'unknown_key')
   })
   const signed = new TextEncoder().encode(`${parts[0]}.${parts[1]}`)
   const valid = await crypto.subtle
     .verify({ name: 'RSASSA-PKCS1-v1_5' }, key, base64UrlDecode(parts[2]), signed)
     .catch(() => false)
-  if (!valid) throw new HttpError(401, 'Access token signature invalid', 'invalid_signature')
-  if (!payload.email) throw new HttpError(401, 'Access token has no email', 'no_email')
+  if (!valid) throw new HttpError(401, 'Telegram ID token signature invalid', 'invalid_signature')
+
   return payload
 }
 
-export const adminEmails = (config: ServerConfig) =>
-  config.adminEmails
-    .split(',')
-    .map((email) => email.trim().toLowerCase())
-    .filter(Boolean)
+const sanitizeRedirectTarget = (raw: string | undefined): string => {
+  if (!raw) return '/#/dashboard'
+  if (raw.startsWith('/') && !raw.startsWith('//')) return raw
+  return '/#/dashboard'
+}
 
-const requestHostname = (c: Context): string => {
-  const host = c.req.header('x-forwarded-host') || c.req.header('host') || new URL(c.req.url).hostname
-  return host.split(':')[0].toLowerCase()
+const redirectWithError = (c: Context, code: string) =>
+  c.redirect(`/?auth_error=${encodeURIComponent(code)}`, 302)
+
+export const startTelegramLogin = (c: Context, config: ServerConfig) => {
+  if (!authDb) throw new HttpError(503, 'Auth database unavailable', 'auth_unavailable')
+  if (!isTelegramAuthConfigured(config)) {
+    return redirectWithError(c, 'not_configured')
+  }
+
+  const state = crypto.randomBytes(32).toString('base64url')
+  const nonce = crypto.randomBytes(32).toString('base64url')
+  const codeVerifier = crypto.randomBytes(32).toString('base64url')
+  const codeChallenge = crypto.createHash('sha256').update(codeVerifier).digest('base64url')
+  const redirectTo = sanitizeRedirectTarget(c.req.query('redirect_to'))
+  const expiresAt = Date.now() + STATE_TTL_MS
+
+  authDb.prepare('DELETE FROM oauth_states WHERE expires_at < ?').run(Date.now())
+  authDb
+    .prepare('INSERT INTO oauth_states (state, code_verifier, nonce, redirect_to, expires_at) VALUES (?, ?, ?, ?, ?)')
+    .run(state, codeVerifier, nonce, redirectTo, expiresAt)
+
+  const authUrl = new URL(TELEGRAM_AUTH_URL)
+  authUrl.searchParams.set('client_id', config.telegramOidcClientId)
+  authUrl.searchParams.set('redirect_uri', callbackUriFor(c, config))
+  authUrl.searchParams.set('response_type', 'code')
+  authUrl.searchParams.set('scope', 'openid profile')
+  authUrl.searchParams.set('state', state)
+  authUrl.searchParams.set('nonce', nonce)
+  authUrl.searchParams.set('code_challenge', codeChallenge)
+  authUrl.searchParams.set('code_challenge_method', 'S256')
+
+  return c.redirect(authUrl.toString(), 302)
+}
+
+export const handleTelegramCallback = async (c: Context, config: ServerConfig) => {
+  if (!authDb) throw new HttpError(503, 'Auth database unavailable', 'auth_unavailable')
+  if (!isTelegramAuthConfigured(config)) {
+    return redirectWithError(c, 'not_configured')
+  }
+
+  const errParam = c.req.query('error')
+  if (errParam) {
+    return redirectWithError(c, errParam === 'access_denied' ? 'cancelled' : 'oauth_error')
+  }
+
+  const code = c.req.query('code')
+  const state = c.req.query('state')
+  if (!code || !state) {
+    return redirectWithError(c, 'missing_params')
+  }
+
+  const stored = authDb
+    .prepare('SELECT state, code_verifier, nonce, redirect_to, expires_at FROM oauth_states WHERE state = ?')
+    .get(state) as
+    | { state: string; code_verifier: string; nonce: string; redirect_to: string; expires_at: number }
+    | undefined
+  authDb.prepare('DELETE FROM oauth_states WHERE state = ?').run(state)
+
+  if (!stored || stored.expires_at < Date.now()) {
+    return redirectWithError(c, 'state_expired')
+  }
+
+  const basicAuth = Buffer.from(`${config.telegramOidcClientId}:${config.telegramOidcClientSecret}`).toString('base64')
+  const tokenBody = new URLSearchParams({
+    grant_type: 'authorization_code',
+    code,
+    redirect_uri: callbackUriFor(c, config),
+    client_id: config.telegramOidcClientId,
+    code_verifier: stored.code_verifier,
+  })
+
+  let tokenResponse: Response
+  try {
+    tokenResponse = await fetch(TELEGRAM_TOKEN_URL, {
+      method: 'POST',
+      headers: {
+        authorization: `Basic ${basicAuth}`,
+        'content-type': 'application/x-www-form-urlencoded',
+        accept: 'application/json',
+      },
+      body: tokenBody.toString(),
+    })
+  } catch {
+    return redirectWithError(c, 'token_exchange_failed')
+  }
+
+  if (!tokenResponse.ok) {
+    return redirectWithError(c, 'token_exchange_failed')
+  }
+
+  const tokenPayload = (await tokenResponse.json().catch(() => null)) as { id_token?: string } | null
+  if (!tokenPayload?.id_token) {
+    return redirectWithError(c, 'missing_id_token')
+  }
+
+  let claims: TelegramIdTokenPayload
+  try {
+    claims = await verifyTelegramIdToken(tokenPayload.id_token, config, stored.nonce)
+  } catch {
+    return redirectWithError(c, 'invalid_token')
+  }
+
+  const telegramId = normalizeId(claims.id ?? claims.sub ?? '')
+  const username = claims.preferred_username ? normalizeUsername(claims.preferred_username) : undefined
+  const displayName = (claims.name || (username ? `@${username}` : `tg:${telegramId}`)).slice(0, 120)
+  const avatarUrl = typeof claims.picture === 'string' ? claims.picture.slice(0, 500) : null
+
+  try {
+    if (!isTelegramUserAllowed(config, telegramId, username)) {
+      return redirectWithError(c, 'not_allowed')
+    }
+  } catch {
+    return redirectWithError(c, 'not_configured')
+  }
+
+  const actor = username ? `@${username}` : `tg:${telegramId}`
+  const rawToken = crypto.randomBytes(32).toString('base64url')
+  const sessionKey = hashSessionToken(rawToken)
+  const cfIp = c.req.header('cf-connecting-ip')
+  const ipKey = cfIp ? normalizeClientIp(cfIp) : ''
+  const now = nowIso()
+  const expiresAt = new Date(Date.now() + SESSION_TTL_SECONDS * 1000).toISOString()
+
+  authDb
+    .prepare(
+      `INSERT INTO admin_sessions
+        (session_key, email, ip_key, created_at, last_seen_at, telegram_id, username, display_name, avatar_url, expires_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    )
+    .run(sessionKey, actor, ipKey, now, now, telegramId, username ?? null, displayName, avatarUrl, expiresAt)
+
+  authDb
+    .prepare("DELETE FROM admin_sessions WHERE (expires_at IS NOT NULL AND expires_at < ?) OR last_seen_at < datetime('now', '-35 days')")
+    .run(now)
+
+  setSessionCookie(c, config, rawToken)
+  return c.redirect(sanitizeRedirectTarget(stored.redirect_to), 302)
+}
+
+export const logoutTelegram = (c: Context, config: ServerConfig) => {
+  const token = readSessionToken(c)
+  if (token && authDb) {
+    authDb.prepare('DELETE FROM admin_sessions WHERE session_key = ?').run(hashSessionToken(token))
+  }
+  clearSessionCookie(c, config)
+  return c.json({ ok: true })
 }
 
 export const getAdmin = async (c: Context, config: ServerConfig): Promise<AdminIdentity | null> => {
   const hostname = requestHostname(c)
-  const localHost = hostname === 'localhost' || hostname === '127.0.0.1'
-  if (config.environment !== 'production' && localHost && config.devAdminEmail) {
-    return { email: config.devAdminEmail.toLowerCase(), source: 'dev' }
+  const token = readSessionToken(c)
+
+  if (!token) {
+    if (config.environment !== 'production' && isLocalHost(hostname) && config.devAdminEmail) {
+      return {
+        email: config.devAdminEmail.toLowerCase(),
+        name: 'Local Dev',
+        source: 'dev',
+      }
+    }
+    return null
   }
 
-  const token = c.req.header('Cf-Access-Jwt-Assertion')
-  if (!token) return null
+  if (!authDb) return null
+  const sessionKey = hashSessionToken(token)
+  const row = authDb
+    .prepare(
+      `SELECT session_key, email, ip_key, telegram_id, username, display_name, avatar_url, expires_at
+       FROM admin_sessions WHERE session_key = ?`,
+    )
+    .get(sessionKey) as
+    | {
+        session_key: string
+        email: string
+        ip_key: string
+        telegram_id: string | null
+        username: string | null
+        display_name: string | null
+        avatar_url: string | null
+        expires_at: string | null
+      }
+    | undefined
 
-  const payload = await verifyAccessJwt(token, config)
-  const email = payload.email!.toLowerCase()
-  const allow = adminEmails(config)
-  if (allow.length && !allow.includes(email)) {
-    throw new HttpError(403, `This account is not on the ${config.siteName} admin allowlist`, 'not_allowed')
+  if (!row) {
+    clearSessionCookie(c, config)
+    return null
   }
-  enforceSessionIpBinding(c, email, payload)
-  return { email, source: 'access' }
+
+  const now = nowIso()
+  if (row.expires_at && row.expires_at < now) {
+    authDb.prepare('DELETE FROM admin_sessions WHERE session_key = ?').run(sessionKey)
+    clearSessionCookie(c, config)
+    return null
+  }
+
+  if (!row.telegram_id && !row.username) {
+    // Legacy (pre-Telegram) sessions have no Telegram identity and must not bypass the whitelist.
+    authDb.prepare('DELETE FROM admin_sessions WHERE session_key = ?').run(sessionKey)
+    clearSessionCookie(c, config)
+    return null
+  }
+
+  if (!isTelegramUserAllowed(config, row.telegram_id ?? '', row.username ?? undefined)) {
+    authDb.prepare('DELETE FROM admin_sessions WHERE session_key = ?').run(sessionKey)
+    clearSessionCookie(c, config)
+    throw new HttpError(403, `This Telegram account is not on the ${config.siteName} admin allowlist`, 'not_allowed')
+  }
+
+  const cfIp = c.req.header('cf-connecting-ip')
+  if (cfIp && row.ip_key) {
+    const ipKey = normalizeClientIp(cfIp)
+    if (ipKey && ipKey !== row.ip_key) {
+      authDb.prepare('DELETE FROM admin_sessions WHERE session_key = ?').run(sessionKey)
+      clearSessionCookie(c, config)
+      throw new HttpError(
+        401,
+        'Your IP address changed. Please sign in with Telegram again.',
+        'ip_changed',
+      )
+    }
+  }
+
+  authDb.prepare('UPDATE admin_sessions SET last_seen_at = ? WHERE session_key = ?').run(now, sessionKey)
+
+  return {
+    email: row.email,
+    telegramId: row.telegram_id ?? undefined,
+    username: row.username ?? undefined,
+    name: row.display_name ?? undefined,
+    picture: row.avatar_url ?? undefined,
+    source: 'telegram',
+  }
 }
 
 export const requireAdmin = async (c: Context, config: ServerConfig): Promise<AdminIdentity> => {
   const admin = await getAdmin(c, config)
   if (!admin) {
-    throw new HttpError(401, 'Sign in with Cloudflare Access to continue', 'unauthenticated')
+    throw new HttpError(401, 'Sign in with Telegram to continue', 'unauthenticated')
   }
   return admin
 }
+
+export const sessionCookieName = cookieNameFor

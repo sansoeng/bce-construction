@@ -35,7 +35,7 @@ import MediaManager from "./MediaManager";
 import SettingsManager from "./SettingsManager";
 import AuditLog from "./AuditLog";
 import { Button, Spinner, cn } from "./ui";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -103,16 +103,39 @@ export default function AdminApp() {
   const pendingHash = useRef<string | null>(null);
 
   useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const callbackErr = params.get("auth_error");
+    if (callbackErr) {
+      const messages: Record<string, string> = {
+        not_allowed: "This Telegram account is not on the admin whitelist.",
+        cancelled: "Telegram sign-in was cancelled.",
+        state_expired: "Sign-in session expired. Please try again.",
+        ip_changed: "Your IP address changed. Please sign in with Telegram again.",
+        not_configured: "Telegram OIDC is not configured on the server yet.",
+      };
+      setAuthError({ message: messages[callbackErr] ?? "Telegram sign-in failed. Please try again." });
+      params.delete("auth_error");
+      const clean = params.toString();
+      history.replaceState(null, "", `${location.pathname}${clean ? `?${clean}` : ""}${location.hash}`);
+    }
+
     const onAdminHost =
-      location.hostname === ADMIN_HOST || location.hostname.startsWith("admin.") || location.hostname === "localhost";
+      location.hostname === ADMIN_HOST ||
+      location.hostname.startsWith("admin.") ||
+      location.hostname === "localhost" ||
+      location.hostname === "127.0.0.1";
     if (!onAdminHost) {
       setLoading(false);
       return;
     }
     api
       .me()
-      .then((identity) => setMe(identity))
+      .then((identity) => {
+        setMe(identity);
+        setAuthError(null);
+      })
       .catch((err: unknown) => {
+        if (err instanceof ApiError && err.status === 401 && err.code === "unauthenticated") return;
         setAuthError({
           message: err instanceof ApiError ? err.message : err instanceof Error ? err.message : "Could not reach the admin API",
           status: err instanceof ApiError ? err.status : undefined,
@@ -159,7 +182,7 @@ export default function AdminApp() {
   if (loading) {
     return (
       <div className="bce-admin adm-login-main">
-        <Spinner label="Checking Cloudflare Access" />
+        <Spinner label="Checking Telegram session" />
       </div>
     );
   }
@@ -217,7 +240,10 @@ export default function AdminApp() {
   }
 
   const signOut = () => {
-    window.location.href = "/cdn-cgi/access/logout";
+    void api.logout().finally(() => {
+      setMe(null);
+      setAuthError(null);
+    });
   };
 
   const staging = () =>
@@ -287,16 +313,19 @@ export default function AdminApp() {
                       aria-label="Account menu"
                     >
                       <Avatar className="size-8">
+                        {me.picture && <AvatarImage src={me.picture} alt={me.name || me.email} />}
                         <AvatarFallback className="bg-primary text-[10px] text-primary-foreground">
-                          {(me.email || "AD").slice(0, 2).toUpperCase()}
+                          {(me.name || me.email || "AD").replace(/^@/, "").slice(0, 2).toUpperCase()}
                         </AvatarFallback>
                       </Avatar>
                     </button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-60">
                     <DropdownMenuLabel>
-                      <p className="truncate text-sm">{me.email}</p>
-                      <p className="text-xs font-normal text-muted-foreground">Cloudflare Access · {me.role}</p>
+                      <p className="truncate text-sm">{me.name || me.email}</p>
+                      <p className="text-xs font-normal text-muted-foreground">
+                        {me.username ? `@${me.username}` : me.email} · Telegram OIDC
+                      </p>
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={() => window.open(publicSiteUrl("/"), "_blank")}>
@@ -420,11 +449,14 @@ function SidebarInner({
       <div className="adm-sidebar-foot">
         <div className="flex items-center gap-3">
           <Avatar className="size-8 border border-white/15">
-            <AvatarFallback className="bg-white/10 text-[10px] text-white">{(me.email || "AD").slice(0, 2).toUpperCase()}</AvatarFallback>
+            {me.picture && <AvatarImage src={me.picture} alt={me.name || me.email} />}
+            <AvatarFallback className="bg-white/10 text-[10px] text-white">
+              {(me.name || me.email || "AD").replace(/^@/, "").slice(0, 2).toUpperCase()}
+            </AvatarFallback>
           </Avatar>
           <div className="min-w-0">
-            <p className="adm-user-email" title={me.email}>{me.email}</p>
-            <p className="adm-user-role">Cloudflare Access · {me.role}</p>
+            <p className="adm-user-email" title={me.name || me.email}>{me.name || me.email}</p>
+            <p className="adm-user-role">{me.username ? `@${me.username}` : me.source === "dev" ? "Local Dev" : "Telegram OIDC"}</p>
           </div>
         </div>
       </div>
@@ -460,8 +492,11 @@ function NavLink({
 
 function LoginScreen({ error }: { error: { message: string; status?: number } | null }) {
   const onAdminHost =
-    location.hostname === ADMIN_HOST || location.hostname.startsWith("admin.") || location.hostname === "localhost";
-  const loginUrl = `/cdn-cgi/access/login?redirect_url=${encodeURIComponent(location.href)}`;
+    location.hostname === ADMIN_HOST ||
+    location.hostname.startsWith("admin.") ||
+    location.hostname === "localhost" ||
+    location.hostname === "127.0.0.1";
+  const loginUrl = `/api/admin/auth/telegram/start?redirect_to=${encodeURIComponent(location.hash || "/#/dashboard")}`;
 
   return (
     <div className="bce-admin adm-login">
@@ -479,29 +514,29 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
 
       <main className="adm-login-main">
         <div className="adm-login-card">
-          <p className="adm-eyebrow">Cloudflare Access <em>·</em> Admin</p>
+          <p className="adm-eyebrow">Telegram OIDC <em>·</em> Admin</p>
           <h2 className="adm-login-form-title">Sign in to BCE Operations</h2>
 
           {error && <div className="mt-5"><AdmError message={error.message} /></div>}
 
           {onAdminHost ? (
             <>
-              <p className="adm-login-form-copy">Use the email on the BCE allowlist. We will send a one-time code.</p>
+              <p className="adm-login-form-copy">Sign in with a whitelisted Telegram account to open the console.</p>
               <a href={loginUrl} className={cn(buttonVariants({ size: "lg" }), "mt-6 w-full")}>
-                Sign in with Cloudflare Access
+                Sign in with Telegram
               </a>
               <p className="adm-login-foot">Sessions last 30 days on your current IP.</p>
             </>
           ) : (
             <>
-              <p className="adm-login-form-copy">Open the Access-protected console to sign in.</p>
+              <p className="adm-login-form-copy">Open the admin console to sign in with Telegram.</p>
               <a href={`https://${ADMIN_HOST}/`} className={cn(buttonVariants({ size: "lg" }), "mt-6 w-full")}>
                 Open admin.bce-construction.com
               </a>
             </>
           )}
 
-          <div className="adm-login-foot">BCE Operations · Cloudflare Access</div>
+          <div className="adm-login-foot">BCE Operations · Telegram OIDC</div>
         </div>
       </main>
     </div>

@@ -2,7 +2,7 @@ import path from 'node:path'
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { serve } from '@hono/node-server'
-import { setAuthDb } from './auth.ts'
+import { handleTelegramCallback, logoutTelegram, setAuthDb, startTelegramLogin } from './auth.ts'
 import { initDatabase, loadEnvFile } from './db.ts'
 import { createCachePurger } from './cache.ts'
 import { setCachePurger } from './content.ts'
@@ -49,9 +49,12 @@ const config: ServerConfig = {
   publicOrigin: process.env.PUBLIC_ORIGIN || 'https://bce-construction.com',
   stagingOrigin: process.env.STAGING_ORIGIN || 'https://staging.bce-construction.com',
   adminOrigin: process.env.ADMIN_ORIGIN || 'https://admin.bce-construction.com',
-  accessTeamDomain: process.env.ACCESS_TEAM_DOMAIN || '',
-  accessAud: process.env.ACCESS_AUD || '',
-  adminEmails: process.env.ADMIN_EMAILS || '',
+  projectKey: 'bce-construction',
+  telegramOidcClientId: process.env.TELEGRAM_OIDC_CLIENT_ID || '',
+  telegramOidcClientSecret: process.env.TELEGRAM_OIDC_CLIENT_SECRET || '',
+  telegramWhitelistPath: process.env.TELEGRAM_WHITELIST_PATH,
+  adminTelegramIds: process.env.ADMIN_TELEGRAM_IDS || '',
+  adminTelegramUsernames: process.env.ADMIN_TELEGRAM_USERNAMES || '',
   apiOrigin: process.env.API_ORIGIN || 'https://api.bce-construction.com',
   cfZoneId: process.env.CF_ZONE_ID,
   cfPurgeToken: process.env.CF_PURGE_TOKEN,
@@ -112,7 +115,7 @@ const privateCors = cors({
     return null
   },
   credentials: true,
-  allowHeaders: ['Content-Type', 'Accept', 'Cf-Access-Jwt-Assertion', 'If-None-Match'],
+  allowHeaders: ['Content-Type', 'Accept', 'If-None-Match'],
   exposeHeaders: ['ETag'],
   allowMethods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
 })
@@ -130,7 +133,7 @@ app.use('/api/admin/*', async (c, next) => {
   if (config.environment === 'production' && !isAdminOrigin) {
     return c.json({ ok: false, error: { code: 'not_found', message: 'Not found' } }, 404)
   }
-  if (config.readOnly && c.req.method !== 'GET' && c.req.method !== 'HEAD') {
+  if (config.readOnly && c.req.method !== 'GET' && c.req.method !== 'HEAD' && !c.req.path.startsWith('/api/admin/auth/')) {
     return c.json(
       { ok: false, error: { code: 'read_only', message: 'Staging is read-only. Publish from the admin console.' } },
       403,
@@ -158,6 +161,11 @@ app.get('/api/media/*', (c) => {
   const key = decodeURIComponent(c.req.path.replace(/^\/api\/media\//, ''))
   return serveMedia(c, db, config, key)
 })
+
+// Admin auth routes (Telegram OIDC)
+app.get('/api/admin/auth/telegram/start', (c) => startTelegramLogin(c, config))
+app.get('/api/admin/auth/telegram/callback', (c) => handleTelegramCallback(c, config))
+app.post('/api/admin/auth/logout', (c) => logoutTelegram(c, config))
 
 // Admin routes
 app.get('/api/admin/me', (c) => adminMe(c, config))

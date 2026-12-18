@@ -31,8 +31,19 @@ const request = async <T>(path: string, init: RequestInit = {}): Promise<T> => {
     payload = null;
   }
   if (!response.ok) {
-    if (payload?.error?.code === "ip_changed" && typeof window !== "undefined" && window.location.hostname.startsWith("admin.")) {
-      window.location.href = "/cdn-cgi/access/logout";
+    if (
+      payload?.error?.code === "ip_changed" &&
+      typeof window !== "undefined" &&
+      window.location.hostname !== "localhost" &&
+      window.location.hostname !== "127.0.0.1"
+    ) {
+      const last = Number(sessionStorage.getItem("tg_ip_reauth_at") || "0");
+      if (Date.now() - last > 10_000) {
+        sessionStorage.setItem("tg_ip_reauth_at", String(Date.now()));
+        void fetch("/api/admin/auth/logout", { method: "POST", credentials: "include" }).finally(() => {
+          window.location.href = "/?auth_error=ip_changed";
+        });
+      }
     }
     throw new ApiError(
       payload?.error?.message ?? `Request failed (${response.status})`,
@@ -48,7 +59,11 @@ export type Me = {
   ok: true;
   authenticated: boolean;
   email: string;
-  source: "access" | "dev";
+  telegramId?: string;
+  username?: string;
+  name?: string;
+  picture?: string;
+  source: "telegram" | "dev";
   role: string;
   permissions: string[];
   loginUrl?: string;
@@ -155,6 +170,7 @@ export type SettingsResponse = {
 
 export const api = {
   me: () => request<Me>("/api/admin/me"),
+  logout: () => request<{ ok: true }>("/api/admin/auth/logout", { method: "POST", body: "{}" }),
   overview: () => request<Overview>("/api/admin/overview"),
 
   listContent: (type: string, params: { status?: string; q?: string; limit?: number; offset?: number } = {}) => {

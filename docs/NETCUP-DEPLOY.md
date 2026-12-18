@@ -14,8 +14,8 @@ Companion docs: [`ARCHITECTURE.md`](ARCHITECTURE.md) (the snapshot) and
 Internet
   ├─ bce-construction.com, www, staging ── Cloudflare Workers assets (static site)
   ├─ api.bce-construction.com  ──tunnel──▶ Caddy :8080 ──▶ 127.0.0.1:8790 (Hono)
-  └─ admin.bce-construction.com ─Access─▶ Caddy :8080 ──┬─▶ dist/ (admin + site SPA)
-                                                        └─▶ 127.0.0.1:8790
+  └─ admin.bce-construction.com ──tunnel──▶ Caddy :8080 ──┬─▶ dist/ (admin + site SPA)
+                                                          └─▶ 127.0.0.1:8790 (Telegram OIDC sessions)
 ```
 
 | Piece | Value |
@@ -94,14 +94,28 @@ caddy validate --config /etc/caddy/Caddyfile
 systemctl reload caddy
 ```
 
-## 4. Cloudflare Access
+## 4. Telegram Login OIDC
 
-- App **BCE Operations** on `admin.bce-construction.com`: one-time PIN, session **720 h**, binding
-  cookie **on**. The server verifies the RS256 `Cf-Access-Jwt-Assertion` against
-  `ACCESS_TEAM_DOMAIN` + `ACCESS_AUD`, checks `ADMIN_EMAILS`, then binds the session to the first
-  `CF-Connecting-IP` (IPv4 or IPv6 /64) in `admin_sessions`.
-- The API host is not behind Access; it must stay reachable by the public forms. `/api/admin/*` is
-  blocked twice: Caddy returns 404, and the server refuses admin calls on non-admin hosts.
+- `admin.bce-construction.com` authenticates admins with Telegram Login OIDC
+  (`https://oauth.telegram.org`, Authorization Code + PKCE S256, ID token verified RS256 against
+  `https://oauth.telegram.org/.well-known/jwks.json`).
+- **Global whitelist:** `/opt/apps/shared/telegram-admins.json` is mounted read-only at
+  `/etc/telegram-admins.json` (globally starts with `@thendLP`; supports per-project
+  `bce-construction` entries and optional `ADMIN_TELEGRAM_IDS` / `ADMIN_TELEGRAM_USERNAMES` env
+  overrides). It is cached by `mtimeMs`, so edits hot-reload without a restart; an empty allowlist
+  fails closed with `503 auth_not_configured`.
+- **Auth routes (admin host only):** `GET /api/admin/auth/telegram/start`,
+  `GET /api/admin/auth/telegram/callback`, `POST /api/admin/auth/logout`. Register
+  `https://admin.bce-construction.com/api/admin/auth/telegram/callback` in `@BotFather` → Bot
+  Settings → Web Login → OpenID Connect.
+- **Sessions:** random token stored only as its SHA-256 hash in `admin_sessions`, bound to the first
+  `CF-Connecting-IP` (IPv4 exact or IPv6 `/64`), 30-day expiry, `HttpOnly; Secure; SameSite=Lax`
+  `__Host-admin_session` cookie (`admin_session` on local HTTP). The whitelist is re-checked on
+  every request; an IP change returns `401 ip_changed` and signs the user out.
+- Remove/disable the legacy Cloudflare Access application on `admin.bce-construction.com` so
+  Telegram OIDC callbacks reach the backend; keep the Cloudflare Tunnel and Caddy rules intact.
+  The API host is not behind auth; `/api/admin/*` is blocked twice: Caddy returns 404, and the
+  server refuses admin calls on non-admin hosts.
 
 ## 5. Server environment
 
@@ -113,9 +127,10 @@ systemctl reload caddy
 | `ENVIRONMENT` | `production` |
 | `READ_ONLY` | `false`; set `true` only for a deliberate read-only window |
 | `DATA_DIR` | `/data` (host `server/data`) |
-| `PUBLIC_ORIGIN`, `STAGING_ORIGIN`, `ADMIN_ORIGIN` | CORS + canonical origins |
-| `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD` | Access JWT check (both app audiences accepted) |
-| `ADMIN_EMAILS` | comma-separated allowlist |
+| `PUBLIC_ORIGIN`, `STAGING_ORIGIN`, `ADMIN_ORIGIN` | CORS + canonical origins + OIDC callback origin |
+| `TELEGRAM_OIDC_CLIENT_ID`, `TELEGRAM_OIDC_CLIENT_SECRET` | Telegram Login OIDC credentials from `@BotFather` → Bot Settings → Web Login |
+| `TELEGRAM_WHITELIST_PATH` | Mounted global whitelist JSON path (default `/etc/telegram-admins.json`) |
+| `ADMIN_TELEGRAM_IDS`, `ADMIN_TELEGRAM_USERNAMES` | Optional comma-separated per-project overrides |
 | `TURNSTILE_SECRET` | optional locally, **required** in production (leads are refused without it) |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | optional lead alerts |
 | `RESEND_API_KEY`, `LEADS_EMAIL_TO`, `LEADS_EMAIL_FROM` | optional lead email |
@@ -189,7 +204,7 @@ job. Copy them off the VPS periodically — they share the disk with the databas
 | `502` / `1033` on `api.` or `admin.` | `systemctl status cloudflared caddy`, `docker ps`, tunnel ingress rules |
 | API returns HTML | The tunnel is routing to Caddy but the container is down → `docker logs bce-construction-api` |
 | `/api/admin/*` = 404 on `api.` | Expected (Caddy block). Admin calls must go to `admin.` |
-| Admin loops back to Access | JWT/aud mismatch (`ACCESS_AUD`), clock drift, or an IP change (401 `ip_changed`) |
+| Admin sign-in fails (`auth_error=...`) | Check `TELEGRAM_OIDC_CLIENT_ID/SECRET`, callback URL registered in `@BotFather`, `/etc/telegram-admins.json` whitelist, or an IP change (401 `ip_changed`) |
 | Leads rejected | Turnstile secret missing/wrong, rate limit (`rate_limits`), or the origin is not in the CORS list |
 | Uploads fail | Disk space (`df -h`), `sharp`/`ffmpeg` in the image (`docker exec ... which ffmpeg`), 8 MB/16 MB limits |
 | Video will not seek | `/api/media/*` must answer `206`; verify with `curl -r 0-1023 -o /dev/null -w '%{http_code}'` |

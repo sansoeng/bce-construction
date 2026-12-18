@@ -127,9 +127,22 @@ export function initDatabase(config: ServerConfig): DatabaseSync {
       email        TEXT NOT NULL,
       ip_key       TEXT NOT NULL,
       created_at   TEXT NOT NULL,
-      last_seen_at TEXT NOT NULL
+      last_seen_at TEXT NOT NULL,
+      telegram_id  TEXT,
+      username     TEXT,
+      display_name TEXT,
+      avatar_url   TEXT,
+      expires_at   TEXT
     );
     CREATE INDEX IF NOT EXISTS idx_admin_sessions_seen ON admin_sessions (last_seen_at DESC);
+
+    CREATE TABLE IF NOT EXISTS oauth_states (
+      state         TEXT PRIMARY KEY,
+      code_verifier TEXT NOT NULL,
+      nonce         TEXT NOT NULL,
+      redirect_to   TEXT NOT NULL,
+      expires_at    INTEGER NOT NULL
+    );
 
     CREATE TABLE IF NOT EXISTS meta (
       key        TEXT PRIMARY KEY,
@@ -170,6 +183,11 @@ function migrateColumns(db: DatabaseSync) {
   ensureColumn(db, 'media', 'poster_key', 'TEXT')
   ensureColumn(db, 'media', 'poster_url', 'TEXT')
   ensureColumn(db, 'media', 'original_size', 'INTEGER')
+  ensureColumn(db, 'admin_sessions', 'telegram_id', 'TEXT')
+  ensureColumn(db, 'admin_sessions', 'username', 'TEXT')
+  ensureColumn(db, 'admin_sessions', 'display_name', 'TEXT')
+  ensureColumn(db, 'admin_sessions', 'avatar_url', 'TEXT')
+  ensureColumn(db, 'admin_sessions', 'expires_at', 'TEXT')
   db.exec(`
     CREATE INDEX IF NOT EXISTS idx_documents_archived ON documents (archived_at);
     CREATE INDEX IF NOT EXISTS idx_leads_archived ON leads (archived_at);

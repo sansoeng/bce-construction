@@ -316,7 +316,8 @@ export const adminMe = async (c: Context, config: ServerConfig) => {
       {
         ok: false,
         authenticated: false,
-        loginUrl: `/cdn-cgi/access/login?redirect_url=${encodeURIComponent(c.req.url)}`,
+        loginUrl: '/api/admin/auth/telegram/start',
+        error: { code: 'unauthenticated', message: 'Sign in with Telegram to continue' },
       },
       401,
     )
@@ -325,6 +326,10 @@ export const adminMe = async (c: Context, config: ServerConfig) => {
     ok: true,
     authenticated: true,
     email: admin.email,
+    telegramId: admin.telegramId,
+    username: admin.username,
+    name: admin.name,
+    picture: admin.picture,
     source: admin.source,
     role: 'owner',
     permissions: ['content:read', 'content:write', 'leads:read', 'leads:write', 'media:write', 'settings:write'],
