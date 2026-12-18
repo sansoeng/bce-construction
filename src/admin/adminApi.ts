@@ -61,6 +61,7 @@ export type Me = {
   email: string;
   telegramId?: string;
   username?: string;
+  phoneNumber?: string;
   name?: string;
   picture?: string;
   source: "telegram" | "dev";

@@ -328,6 +328,7 @@ export const adminMe = async (c: Context, config: ServerConfig) => {
     email: admin.email,
     telegramId: admin.telegramId,
     username: admin.username,
+    phoneNumber: admin.phoneNumber,
     name: admin.name,
     picture: admin.picture,
     source: admin.source,

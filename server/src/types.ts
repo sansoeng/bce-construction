@@ -15,6 +15,7 @@ export interface ServerConfig {
   telegramWhitelistPath?: string
   adminTelegramIds?: string
   adminTelegramUsernames?: string
+  adminTelegramPhones?: string
   apiOrigin?: string
   cfZoneId?: string
   cfPurgeToken?: string
@@ -55,6 +56,7 @@ export interface AdminIdentity {
   email: string
   telegramId?: string
   username?: string
+  phoneNumber?: string
   name?: string
   picture?: string
   source: 'telegram' | 'dev'

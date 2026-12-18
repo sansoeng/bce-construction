@@ -108,6 +108,7 @@ export default function AdminApp() {
     if (callbackErr) {
       const messages: Record<string, string> = {
         not_allowed: "This Telegram account is not on the admin whitelist.",
+        phone_required: "Telegram did not share a verified phone number. Please allow phone number sharing to sign in.",
         cancelled: "Telegram sign-in was cancelled.",
         state_expired: "Sign-in session expired. Please try again.",
         ip_changed: "Your IP address changed. Please sign in with Telegram again.",

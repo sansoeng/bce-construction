@@ -97,13 +97,16 @@ systemctl reload caddy
 ## 4. Telegram Login OIDC
 
 - `admin.bce-construction.com` authenticates admins with Telegram Login OIDC
-  (`https://oauth.telegram.org`, Authorization Code + PKCE S256, ID token verified RS256 against
-  `https://oauth.telegram.org/.well-known/jwks.json`).
+  (`https://oauth.telegram.org`, Authorization Code + PKCE S256, scopes `openid profile phone`,
+  ID token verified RS256 against `https://oauth.telegram.org/.well-known/jwks.json`). A
+  Telegram-verified `phone_number` is required on every login; the authorization page's **Or log in
+  with a phone number** option works without Telegram desktop.
 - **Global whitelist:** `/opt/apps/shared/telegram-admins.json` is mounted read-only at
-  `/etc/telegram-admins.json` (globally starts with `@thendLP`; supports per-project
-  `bce-construction` entries and optional `ADMIN_TELEGRAM_IDS` / `ADMIN_TELEGRAM_USERNAMES` env
-  overrides). It is cached by `mtimeMs`, so edits hot-reload without a restart; an empty allowlist
-  fails closed with `503 auth_not_configured`.
+  `/etc/telegram-admins.json` (globally starts with `@thendLP` and phone `85570733994`; supports
+  per-project `bce-construction` entries with `usernames`, `ids`, and `phones` normalized to
+  international digits, plus optional `ADMIN_TELEGRAM_IDS` / `ADMIN_TELEGRAM_USERNAMES` /
+  `ADMIN_TELEGRAM_PHONES` env overrides). It is cached by `mtimeMs`, so edits hot-reload without a
+  restart; an empty allowlist fails closed with `503 auth_not_configured`.
 - **Auth routes (admin host only):** `GET /api/admin/auth/telegram/start`,
   `GET /api/admin/auth/telegram/callback`, `POST /api/admin/auth/logout`. Register
   `https://admin.bce-construction.com/api/admin/auth/telegram/callback` in `@BotFather` → Bot
@@ -130,7 +133,7 @@ systemctl reload caddy
 | `PUBLIC_ORIGIN`, `STAGING_ORIGIN`, `ADMIN_ORIGIN` | CORS + canonical origins + OIDC callback origin |
 | `TELEGRAM_OIDC_CLIENT_ID`, `TELEGRAM_OIDC_CLIENT_SECRET` | Telegram Login OIDC credentials from `@BotFather` → Bot Settings → Web Login |
 | `TELEGRAM_WHITELIST_PATH` | Mounted global whitelist JSON path (default `/etc/telegram-admins.json`) |
-| `ADMIN_TELEGRAM_IDS`, `ADMIN_TELEGRAM_USERNAMES` | Optional comma-separated per-project overrides |
+| `ADMIN_TELEGRAM_IDS`, `ADMIN_TELEGRAM_USERNAMES`, `ADMIN_TELEGRAM_PHONES` | Optional comma-separated per-project overrides (`phones` accept local `070…` or international digits) |
 | `TURNSTILE_SECRET` | optional locally, **required** in production (leads are refused without it) |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | optional lead alerts |
 | `RESEND_API_KEY`, `LEADS_EMAIL_TO`, `LEADS_EMAIL_FROM` | optional lead email |

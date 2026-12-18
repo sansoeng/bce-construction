@@ -55,6 +55,7 @@ const config: ServerConfig = {
   telegramWhitelistPath: process.env.TELEGRAM_WHITELIST_PATH,
   adminTelegramIds: process.env.ADMIN_TELEGRAM_IDS || '',
   adminTelegramUsernames: process.env.ADMIN_TELEGRAM_USERNAMES || '',
+  adminTelegramPhones: process.env.ADMIN_TELEGRAM_PHONES || '',
   apiOrigin: process.env.API_ORIGIN || 'https://api.bce-construction.com',
   cfZoneId: process.env.CF_ZONE_ID,
   cfPurgeToken: process.env.CF_PURGE_TOKEN,

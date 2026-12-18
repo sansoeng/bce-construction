@@ -130,6 +130,7 @@ export function initDatabase(config: ServerConfig): DatabaseSync {
       last_seen_at TEXT NOT NULL,
       telegram_id  TEXT,
       username     TEXT,
+      phone_number TEXT,
       display_name TEXT,
       avatar_url   TEXT,
       expires_at   TEXT
@@ -185,6 +186,7 @@ function migrateColumns(db: DatabaseSync) {
   ensureColumn(db, 'media', 'original_size', 'INTEGER')
   ensureColumn(db, 'admin_sessions', 'telegram_id', 'TEXT')
   ensureColumn(db, 'admin_sessions', 'username', 'TEXT')
+  ensureColumn(db, 'admin_sessions', 'phone_number', 'TEXT')
   ensureColumn(db, 'admin_sessions', 'display_name', 'TEXT')
   ensureColumn(db, 'admin_sessions', 'avatar_url', 'TEXT')
   ensureColumn(db, 'admin_sessions', 'expires_at', 'TEXT')
