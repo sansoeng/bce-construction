@@ -714,7 +714,7 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
                   type="submit"
                   theme="black"
                   label={waiting ? "Waiting for Telegram…" : "Continue with Telegram"}
-                  className="adm-login-cta mt-4 disabled:cursor-wait disabled:opacity-50"
+                  className="adm-login-cta disabled:cursor-wait disabled:opacity-50"
                   disabled={waiting}
                 />
               </form>

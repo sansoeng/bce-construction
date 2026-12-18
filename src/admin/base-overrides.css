@@ -482,6 +482,7 @@
   flex: 1 1 auto;
   min-width: 0;
   align-items: center;
+  justify-content: center;
   padding-bottom: calc(34 * var(--a));
 }
 .bce-admin .adm-auth-panel { width: 390px; max-width: 100%; }
@@ -505,7 +506,10 @@
 .bce-admin .adm-auth-form {
   display: flex;
   flex-direction: column;
-  margin-top: 24px;
+  margin-top: calc(64 * var(--a));
+}
+.bce-admin .adm-auth-form .adm-login-cta {
+  margin-top: calc(32 * var(--a));
 }
 .bce-admin .adm-auth-alert {
   margin: 0 0 16px;
@@ -541,6 +545,8 @@
   }
   .bce-admin .adm-auth-main { display: block; padding: 32px 4px 24px; }
   .bce-admin .adm-auth-panel { width: 100%; max-width: 390px; margin: 0 auto; }
+  .bce-admin .adm-auth-form { margin-top: 40px; }
+  .bce-admin .adm-auth-form .adm-login-cta { margin-top: 24px; }
 }
 /* The phone field is already the site's light-grey qf-field card, so the submit must not share that fill or the
    120px tile height: give it the black form-send skin at a normal control height (label left, arrow right).
