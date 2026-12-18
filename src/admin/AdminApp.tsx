@@ -590,98 +590,102 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
   };
 
   return (
-    <div className="bce-admin adm-login">
-      <aside className="adm-login-aside relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 opacity-[0.05] [background-image:linear-gradient(rgba(255,255,255,0.8)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.8)_1px,transparent_1px)] [background-size:56px_56px]" />
-        <div className="relative z-10">
-          <div className="adm-wordmark">
-            BCE
-            <small>Operations</small>
-          </div>
-        </div>
-
-        <div className="relative z-10 my-6 flex flex-col items-start">
-          <div className="relative flex size-24 items-center justify-center">
-            <div
-              className="absolute inset-0 animate-spin rounded-full border border-dashed border-white/25 motion-reduce:animate-none"
-              style={{ animationDuration: "28s" }}
-            />
-            <div
-              className="absolute inset-[9px] animate-spin rounded-full border border-transparent border-t-white/70 motion-reduce:animate-none"
-              style={{ animationDuration: "9s" }}
-            />
-            <div className="absolute inset-4 rounded-full bg-white/[0.06]" />
-            <img
-              src="/favicon.svg"
-              alt="BCE"
-              className="relative size-11 rounded-[10px] shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
-            />
-          </div>
-
-          <p className="adm-login-kicker mt-8">Est. 1995 · Battambang, Cambodia</p>
-          <h1 className="adm-login-title" style={{ marginTop: "14px" }}>
-            Building Battambang since 1995.
-          </h1>
-          <p className="adm-login-copy">
-            Battambang Construction and Engineering Co., Ltd. delivers foundation piling, concrete, steel,
-            fleet and engineering across Cambodia — 30+ years of trusted local expertise.
-          </p>
-        </div>
-
-        <p className="adm-login-foot relative z-10">
-          Ang Village, Sangkat O'Char, Battambang · bce-construction.com
-        </p>
-      </aside>
-
-      <main className="adm-login-main">
-        <div className="adm-login-card">
-          <p className="adm-eyebrow">Admin <em>·</em> Sign in</p>
-          <h2 className="adm-login-form-title mt-3">Sign in to BCE Operations</h2>
-          <p className="adm-login-form-copy">
-            Enter your registered Cambodian phone number to continue with Telegram.
-          </p>
-
-          {onAdminHost ? (
-            <form onSubmit={submit} className="mt-6 flex flex-col gap-4">
-              {shownError && <AdmError message={shownError} />}
-              <FieldShell label="Cambodian phone number" required>
-                <TextInput
-                  id="admin-phone"
-                  type="tel"
-                  inputMode="tel"
-                  autoComplete="tel"
-                  placeholder="070 733 994"
-                  value={phone}
-                  autoFocus
-                  onChange={(event) => {
-                    setPhone(event.target.value);
-                    if (phoneError) setPhoneError("");
-                    if (loginError) setLoginError("");
-                  }}
+    <div className="bce-admin flex min-h-screen w-full items-center justify-center bg-[#1c1c1c] p-4 sm:p-6 lg:p-10">
+      <div className="w-full max-w-[1280px] rounded-[28px] bg-white p-3 shadow-[0_32px_90px_rgba(0,0,0,0.45)] sm:rounded-[32px] sm:p-4 lg:p-6">
+        <div className="grid overflow-hidden lg:min-h-[660px] lg:grid-cols-[1.38fr_1fr]">
+          <aside
+            className="relative flex min-h-[430px] flex-col justify-between overflow-hidden rounded-[22px] p-7 text-white sm:rounded-[26px] sm:p-9 lg:min-h-[660px] lg:p-10"
+            style={{
+              background:
+                "radial-gradient(ellipse at 32% 36%, var(--base-blue-200) 0%, var(--base-blue-300) 26%, var(--base-blue-400) 50%, var(--base-blue-500) 72%, var(--base-blue-700) 100%)",
+            }}
+          >
+            <div className="relative z-10 flex items-center gap-3">
+              <span className="relative inline-flex size-8 items-center justify-center">
+                <span
+                  className="absolute inset-0 animate-spin rounded-full border border-dashed border-white/45 motion-reduce:animate-none"
+                  style={{ animationDuration: "18s" }}
                 />
-              </FieldShell>
-              {phoneError && <p className="-mt-2 text-xs leading-5 text-[var(--base-red-700)]">{phoneError}</p>}
-              <Button type="submit" variant="primary" size="lg" className="mt-1 w-full" disabled={waiting}>
-                {waiting ? "Waiting for Telegram…" : "Continue with Telegram"}
-              </Button>
-            </form>
-          ) : (
-            <>
-              <p className="adm-login-form-copy">Open the admin console to sign in.</p>
-              <Button
-                variant="primary"
-                size="lg"
-                className="mt-6 w-full"
-                onClick={() => {
-                  window.location.href = `https://${ADMIN_HOST}/`;
-                }}
-              >
-                Open {ADMIN_HOST}
-              </Button>
-            </>
-          )}
+                <img src="/favicon.svg" alt="BCE" className="size-5 rounded-[5px]" />
+              </span>
+              <span className="text-[19px] font-semibold tracking-[-0.02em]">BCE Operations</span>
+            </div>
+
+            <div className="relative z-10 mt-12">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-[13px] font-medium text-white backdrop-blur-sm">
+                Admin Access
+              </span>
+              <h1 className="mt-5 max-w-[430px] text-[36px] font-medium leading-[1.08] tracking-[-0.035em] text-white sm:text-[42px]">
+                Building Battambang since 1995.
+              </h1>
+              <p className="mt-4 max-w-[470px] text-[14px] leading-6 text-white/80">
+                Battambang Construction and Engineering Co., Ltd. — 30+ years of trusted expertise in
+                foundation piling, concrete, steel, fleet and engineering across Cambodia.
+              </p>
+
+              <div className="mt-8 grid grid-cols-3 gap-3">
+                <div className="flex min-h-[112px] flex-col justify-between rounded-[16px] bg-white p-4 text-[#111] shadow-sm">
+                  <span className="flex size-7 items-center justify-center rounded-full bg-[var(--base-blue-400)] text-[12px] font-semibold text-white">1</span>
+                  <p className="text-[12px] font-semibold leading-4">Enter your registered phone number</p>
+                </div>
+                <div className="flex min-h-[112px] flex-col justify-between rounded-[16px] border border-white/10 bg-white/15 p-4 text-white/75 backdrop-blur-sm">
+                  <span className="flex size-7 items-center justify-center rounded-full border border-white/50 text-[12px] font-medium text-white">2</span>
+                  <p className="text-[12px] leading-4">Scan the QR code with Telegram</p>
+                </div>
+                <div className="flex min-h-[112px] flex-col justify-between rounded-[16px] border border-white/10 bg-white/15 p-4 text-white/75 backdrop-blur-sm">
+                  <span className="flex size-7 items-center justify-center rounded-full border border-white/50 text-[12px] font-medium text-white">3</span>
+                  <p className="text-[12px] leading-4">Open your admin console</p>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <main className="flex items-center justify-center px-2 py-10 sm:px-6 lg:px-10 xl:px-14">
+            <div className="w-full max-w-[350px]">
+              <h2 className="adm-login-form-title text-center">Sign in</h2>
+              {onAdminHost ? (
+                <form onSubmit={submit} className="mt-8 flex flex-col gap-4">
+                  {shownError && <AdmError message={shownError} />}
+                  <FieldShell label="Cambodian phone number" required>
+                    <TextInput
+                      id="admin-phone"
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
+                      placeholder="070 733 994"
+                      value={phone}
+                      autoFocus
+                      onChange={(event) => {
+                        setPhone(event.target.value);
+                        if (phoneError) setPhoneError("");
+                        if (loginError) setLoginError("");
+                      }}
+                    />
+                  </FieldShell>
+                  {phoneError && <p className="-mt-2 text-xs leading-5 text-[var(--base-red-700)]">{phoneError}</p>}
+                  <Button type="submit" variant="primary" size="lg" className="mt-2 w-full" disabled={waiting}>
+                    {waiting ? "Waiting for Telegram…" : "Continue with Telegram"}
+                  </Button>
+                </form>
+              ) : (
+                <>
+                  <p className="adm-login-form-copy mt-4 text-center">Open the admin console to sign in.</p>
+                  <Button
+                    variant="primary"
+                    size="lg"
+                    className="mt-6 w-full"
+                    onClick={() => {
+                      window.location.href = `https://${ADMIN_HOST}/`;
+                    }}
+                  >
+                    Open {ADMIN_HOST}
+                  </Button>
+                </>
+              )}
+            </div>
+          </main>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
