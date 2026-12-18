@@ -320,11 +320,11 @@ img:not(.no-radius):not(.apple-logo-icon):not(.apple-hamburger):not(.apple-hambu
   line-height: 1;
   letter-spacing: -.01em;
 }
-.kp-grid { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); column-gap: calc(20 * var(--u)); }
+.kp-grid { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); column-gap: calc(48 * var(--u)); }
 .kp-item {
   display: flex;
   flex-direction: column;
-  gap: calc(18 * var(--u));
+  gap: calc(24 * var(--u));
   align-self: start;
   width: 100%;
   opacity: 1 !important;
@@ -337,7 +337,7 @@ img:not(.no-radius):not(.apple-logo-icon):not(.apple-hamburger):not(.apple-hambu
 .kp-item:nth-child(6n+2) { grid-column: 9 / -1; margin-top: calc(170 * var(--u)); }
 .kp-item:nth-child(6n+3) { grid-column: 1 / 7; margin-top: calc(416 * var(--u)); }
 .kp-item:nth-child(6n+4) { grid-column: 7 / 13; margin-top: calc(188 * var(--u)); }
-.kp-item:nth-child(6n+5) { grid-column: 8 / 15; margin-top: calc(-214 * var(--u)); }
+.kp-item:nth-child(6n+5) { grid-column: 8 / 15; margin-top: calc(-120 * var(--u)); }
 .kp-item:nth-child(6n) { grid-column: 5 / 11; margin-top: calc(178 * var(--u)); }
 
 .kp-media {
