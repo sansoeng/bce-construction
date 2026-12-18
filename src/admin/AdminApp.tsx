@@ -679,9 +679,9 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
 
         <main className="adm-auth-main">
           <div className="adm-auth-panel">
-            <h1 className="adm-auth-title">Sign in</h1>
+            <h1 className="adm-auth-title">SIGN IN</h1>
             <p className="adm-auth-copy">
-              Enter your registered Cambodian phone number to continue with Telegram.
+              Enter the phone number registered in the BCE admin system.
             </p>
             {onAdminHost ? (
               <form onSubmit={submit} className="adm-auth-form">
