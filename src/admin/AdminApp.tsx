@@ -673,10 +673,10 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
     >
       <div className="flex w-full flex-1 rounded-[28px] bg-white p-3 shadow-[0_32px_90px_rgba(0,0,0,0.45)] sm:rounded-[32px] sm:p-4 lg:min-h-0 lg:p-6">
         <div className="grid w-full flex-1 grid-cols-1 overflow-hidden lg:min-h-0 lg:grid-cols-[1.38fr_1fr]">
-          <aside className="relative min-h-[260px] overflow-hidden rounded-[22px] bg-[#2c343d] sm:min-h-[340px] sm:rounded-[26px] lg:min-h-0">
+          <aside className="relative min-h-[260px] overflow-hidden rounded-[22px] bg-black sm:min-h-[340px] sm:rounded-[26px] lg:min-h-0">
             <img
-              src="/Image/bce/admin-login-left-fhd.webp"
-              alt="BCE glass and concrete construction emblem"
+              src="/Image/bce/admin-login-pillars.webp"
+              alt="BCE construction pillars with tower crane, mixer truck, piling rig and BCE emblem"
               className="absolute inset-0 h-full w-full object-cover"
             />
           </aside>
