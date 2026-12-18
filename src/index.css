@@ -351,7 +351,6 @@ img:not(.no-radius):not(.apple-logo-icon):not(.apple-hamburger):not(.apple-hambu
   background-color: var(--paper-media); /* placeholder tone the photo is revealed over */
   transition: border-radius .8s cubic-bezier(.77, 0, .18, 1);
 }
-.kp-item:nth-child(6n+3) .kp-media, .kp-item:nth-child(6n) .kp-media { height: calc(700 * var(--u)); }
 
 .kp-media img {
   width: 100%;
@@ -467,7 +466,7 @@ a.kp-item:focus-visible .kp-name {
   .kp-count { font-size: calc(14 * var(--u)); }
   .kp-grid { display: flex; flex-direction: column; gap: calc(60 * var(--u)); }
   .kp-item { gap: calc(10 * var(--u)); margin-top: 0 !important; }
-  .kp-media, .kp-item:nth-child(6n+3) .kp-media, .kp-item:nth-child(6n) .kp-media { height: calc(215 * var(--u)); }
+  .kp-media { height: calc(215 * var(--u)); }
   .kp-info { font-size: calc(14 * var(--u)); }
   .kp-name { font-size: 20px; }
   .kp-meta { display: none; }
