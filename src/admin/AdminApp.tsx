@@ -589,12 +589,17 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
   const [waiting, setWaiting] = useState(false);
   const popupRef = useRef<Window | null>(null);
   const pollRef = useRef<number | null>(null);
+  const phoneInputRef = useRef<HTMLInputElement | null>(null);
   const onAdminHost =
     location.hostname === ADMIN_HOST ||
     location.hostname.startsWith("admin.") ||
     location.hostname === "localhost" ||
     location.hostname === "127.0.0.1";
   const shownError = loginError || error?.message || "";
+
+  useEffect(() => {
+    phoneInputRef.current?.focus({ preventScroll: true });
+  }, []);
 
   useEffect(() => {
     const stopPolling = () => {
@@ -678,13 +683,7 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
 
           <main className="flex min-h-0 items-center justify-center overflow-y-auto px-2 py-10 sm:px-6 lg:px-10 xl:px-14">
             <div className="w-full max-w-[390px]">
-              <div className="flex items-center gap-3">
-                <img src="/favicon.svg" alt="BCE" className="size-9 rounded-[8px]" />
-                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#111]/45">
-                  BCE Operations
-                </span>
-              </div>
-              <h1 className="mt-6 text-[32px] font-medium leading-[1.05] tracking-[-0.03em] text-[#111]">Sign in</h1>
+              <h1 className="text-[32px] font-medium leading-[1.05] tracking-[-0.03em] text-[#111]">Sign in</h1>
               <p className="mt-2 text-[15px] leading-[1.55] text-[#111]/55">
                 Enter your registered Cambodian phone number to continue with Telegram.
               </p>
@@ -694,6 +693,7 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
                   <label className={`qf-field${phoneError ? " is-invalid" : ""}`}>
                     <span className="qf-label">Cambodian phone number *</span>
                     <input
+                      ref={phoneInputRef}
                       id="admin-phone"
                       type="tel"
                       inputMode="tel"
