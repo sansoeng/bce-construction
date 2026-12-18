@@ -670,7 +670,7 @@ function LoginScreen({ error }: { error: { message: string; status?: number } | 
         <div className="grid w-full flex-1 grid-cols-1 overflow-hidden lg:min-h-0 lg:grid-cols-[1.38fr_1fr]">
           <aside className="relative min-h-[260px] overflow-hidden rounded-[22px] bg-[#2c343d] sm:min-h-[340px] sm:rounded-[26px] lg:min-h-0">
             <img
-              src="/Image/bce/admin-login-left.webp"
+              src="/Image/bce/admin-login-left-fhd.webp"
               alt="BCE glass and concrete construction emblem"
               className="absolute inset-0 h-full w-full object-cover"
             />
