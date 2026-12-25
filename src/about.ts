@@ -43,7 +43,6 @@ export type AboutContent = {
       name: string;
       role: string;
       phone?: string;
-      email?: string;
       image: string;
       imageAlt: string;
     }[];
@@ -175,7 +174,6 @@ export const DEFAULT_ABOUT: AboutContent = {
         name: "Ms. Loeung Chan",
         role: "Chairwoman",
         phone: "012 932 700",
-        email: "bcebtb999@gmail.com",
         image: "/Image/bce/chairwoman.webp",
         imageAlt: "Ms. Loeung Chan, Chairwoman of BCE",
       },
@@ -183,7 +181,6 @@ export const DEFAULT_ABOUT: AboutContent = {
         name: "Mr. Sokha Vann",
         role: "Managing Director",
         phone: "017 222 205",
-        email: "",
         image: "",
         imageAlt: "",
       },
@@ -191,7 +188,6 @@ export const DEFAULT_ABOUT: AboutContent = {
         name: "Ms. Sreyleak Chhun",
         role: "Finance & Administration Director",
         phone: "012 867 475",
-        email: "",
         image: "",
         imageAlt: "",
       },
@@ -199,7 +195,6 @@ export const DEFAULT_ABOUT: AboutContent = {
         name: "Mr. Dara Pich",
         role: "Operations Director",
         phone: "070 867 475",
-        email: "",
         image: "",
         imageAlt: "",
       },

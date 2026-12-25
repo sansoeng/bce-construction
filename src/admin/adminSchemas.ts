@@ -639,7 +639,7 @@ export const SCHEMAS: Record<string, ContentSchema> = {
     sections: [
       { id: "cover", title: "Cover", hint: "The banner label, headline and photo.", keys: ["cover"] },
       { id: "intro", title: "Introduction", hint: "The opening statement and its two buttons.", keys: ["intro"] },
-      { id: "leadership", title: "Leadership", hint: "The leadership grid: each person's portrait, name, role and contact details.", keys: ["leadership"] },
+      { id: "leadership", title: "Leadership", hint: "The leadership grid: each person's portrait, name, role and phone number.", keys: ["leadership"] },
       { id: "story", title: "Milestones", hint: "The horizontal milestones rail shown under Leadership: year, title, text and photo.", keys: ["story"] },
       { id: "vision", title: "Vision & mission", hint: "The two glass boxes over the photo.", keys: ["vision", "mission"] },
       { id: "values", title: "Core values", hint: "The four pillars, each with its photo.", keys: ["values"] },
@@ -671,7 +671,6 @@ export const SCHEMAS: Record<string, ContentSchema> = {
           { key: "name", label: "Name", type: "text" },
           { key: "role", label: "Role", type: "text" },
           { key: "phone", label: "Phone", type: "text", locale: false },
-          { key: "email", label: "Email", type: "text", locale: false },
           { key: "image", label: "Portrait", type: "image", aspect: "4 / 3" },
           { key: "imageAlt", label: "Portrait alt text", type: "text" },
         ] },

@@ -64,7 +64,6 @@ function Leadership() {
         {leader.people.map((person, index) => {
           const fallback = DEFAULT_ABOUT.leadership.people[index]
           const phone = person.phone !== undefined ? person.phone : fallback?.phone
-          const email = person.email !== undefined ? person.email : fallback?.email
           return (
           <article key={`${person.name}-${index}`} className="ab-lead-card">
             <figure className="ab-lead-figure">
@@ -85,18 +84,11 @@ function Leadership() {
             <div className="ab-lead-meta">
               <h3 className="ab-lead-name">{person.name}</h3>
               {person.role && <p className="ab-lead-role">{person.role}</p>}
-              {(phone || email) && (
+              {phone && (
                 <div className="ab-lead-contact">
-                  {phone && (
-                    <a className="ab-lead-link" href={phoneHref(phone)}>
-                      {phone}
-                    </a>
-                  )}
-                  {email && (
-                    <a className="ab-lead-link" href={`mailto:${email}`}>
-                      {email}
-                    </a>
-                  )}
+                  <a className="ab-lead-link" href={phoneHref(phone)}>
+                    {phone}
+                  </a>
                 </div>
               )}
             </div>

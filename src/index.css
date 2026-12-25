@@ -5090,7 +5090,7 @@ html[lang="km"] .qf-label { font-family: var(--font-sans); font-size: 11px; lett
   pointer-events: none;
 }
 .abz-title { position: absolute; top: 50%; left: 50%; width: min(92vw, max(44rem, 55.5vw)); transform: translate(-50%, -50%); text-align: center; text-wrap: balance;
-  font-size: clamp(2.1rem, 4.4vw, 4.6rem); font-weight: 500; line-height: 1.05; letter-spacing: -.03em;
+  font-size: clamp(2.1rem, 4.4vw, 4.6rem); font-weight: 500; line-height: 1.05; letter-spacing: -.01em; text-transform: uppercase;
   text-shadow: 0 2px 26px rgb(0 0 0 / .5), 0 1px 3px rgb(0 0 0 / .38); }
 .abz-word { display: inline-block; white-space: nowrap; }
 .abz-char { opacity: .0001; }
