@@ -6049,81 +6049,82 @@ html[lang="km"] .fg-btn.is-outline-white {
    Layout follows the reference; type, colour and spacing use BCE's own system.
    --------------------------------------------------------------------------- */
 
-/* Leadership: label, statement on the left, a ruled list on the right whose open row shows portrait + text. */
+/* Leadership: Apple Executive Profiles-style 4-column portrait grid with name, role and direct contact. */
 .ab-lead { padding: clamp(4rem, 7vw, 7rem) var(--page-gutter); border-top: 1px solid var(--line); }
-.ab-lead-inner { display: grid; grid-template-columns: 388fr 1132fr; margin-top: 44px; }
-.ab-lead-aside h2 {
-  max-width: 317px;
-  font-size: 20px;
+.ab-lead-title {
+  margin-top: 14px;
+  font-size: clamp(28px, 3vw, 42px);
   font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -.01em;
+  line-height: 1.18;
+  letter-spacing: -.025em;
+  color: var(--ink);
 }
-.ab-lead-item { border-top: 1px solid rgb(17 17 17 / .14); }
-.ab-lead-item:last-child { border-bottom: 1px solid rgb(17 17 17 / .14); }
-.ab-lead-head {
+.ab-lead-grid {
   display: grid;
-  grid-template-columns: 387fr 711fr 34px;
-  align-items: center;
-  width: 100%;
-  padding: 24px 0;
-  border: 0;
-  background: transparent;
-  text-align: left;
-  cursor: pointer;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 24px;
+  margin-top: 36px;
 }
-.ab-lead-name {
-  font-size: clamp(24px, 2.4vw, 34px);
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -.02em;
-  transition: color .3s ease;
-}
-.ab-lead-role { font-size: 18px; line-height: 1.4; color: rgb(17 17 17 / .5); transition: color .3s ease; }
-.ab-lead-item.is-open .ab-lead-name,
-.ab-lead-item.is-open .ab-lead-role { color: #fb290e; }
-.ab-lead-toggle { position: relative; width: 34px; height: 34px; }
-.ab-lead-toggle::before,
-.ab-lead-toggle::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: currentColor;
-}
-.ab-lead-toggle::before { width: 100%; height: 1px; }
-.ab-lead-toggle::after { width: 1px; height: 100%; transition: opacity .3s ease; }
-.ab-lead-item.is-open .ab-lead-toggle::after { opacity: 0; }
-.ab-lead-panel { display: grid; grid-template-rows: minmax(0, 0fr); overflow: hidden; transition: grid-template-rows .4s ease; }
-.ab-lead-item.is-open .ab-lead-panel { grid-template-rows: minmax(0, 1fr); }
-.ab-lead-panel-inner {
-  display: grid;
-  grid-template-columns: 387fr 745fr;
-  min-height: 0;
-  overflow: hidden;
-  padding: 37px 0 16px;
-}
+.ab-lead-card { display: flex; flex-direction: column; }
 .ab-lead-figure {
   margin: 0;
-  width: 228px;
-  height: 228px;
+  width: 100%;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: 10px;
-  background: #ededed;
+  background: var(--paper-media);
 }
-.ab-lead-figure img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.ab-lead-figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
 .ab-lead-initials {
   display: grid;
   place-items: center;
   width: 100%;
   height: 100%;
   font-family: var(--font-mono);
-  font-size: 3rem;
-  color: rgb(17 17 17 / .25);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  color: rgb(17 17 17 / .22);
 }
-.ab-lead-text { max-width: 616px; font-size: 18px; line-height: 1.55; color: rgb(17 17 17 / .62); }
-.ab-lead-text p + p { margin-top: .85em; }
+.ab-lead-meta {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.ab-lead-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.ab-lead-role {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: rgb(17 17 17 / .62);
+}
+.ab-lead-contact {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ab-lead-link {
+  width: fit-content;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--brand-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.ab-lead-link:hover { text-decoration: underline; opacity: 1; }
 
 /* Milestones: an axis through a horizontal strip, cards alternating above and below their year. */
 .ab-miles { overflow: hidden; background: #191919; color: #fff; padding: 94px 0 70px; }
@@ -6214,15 +6215,7 @@ html[lang="km"] .fg-btn.is-outline-white {
 .ab-miles-progress span { display: block; height: 100%; background: #fb290e; transform: scaleX(0.12); transform-origin: left; transition: transform .2s linear; will-change: transform; }
 
 @media (max-width: 987.98px) {
-  .ab-lead-inner { grid-template-columns: 1fr; margin-top: 28px; }
-  .ab-lead-aside h2 { max-width: 100%; margin-bottom: 32px; font-size: 18px; }
-  .ab-lead-head { grid-template-columns: 1fr 24px; gap: 4px 12px; padding: 20px 0; }
-  .ab-lead-name { grid-column: 1; grid-row: 1; font-size: 22px; }
-  .ab-lead-role { grid-column: 1; grid-row: 2; font-size: 16px; }
-  .ab-lead-toggle { grid-column: 2; grid-row: 1 / span 2; width: 24px; height: 24px; align-self: center; }
-  .ab-lead-panel-inner { grid-template-columns: 1fr; gap: 20px; padding: 0 0 24px; }
-  .ab-lead-figure { width: 180px; height: 180px; }
-  .ab-lead-text { font-size: 16px; max-width: 100%; }
+  .ab-lead-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; margin-top: 28px; }
   .ab-miles { padding: 48px 0 56px; }
   .ab-miles-rail { margin-top: 32px; padding-left: 18px; padding-right: 18px; }
   .ab-miles-item { flex-basis: min(84vw, 340px); }
@@ -6232,6 +6225,9 @@ html[lang="km"] .fg-btn.is-outline-white {
   .ab-miles-media { height: 170px; }
   .ab-miles-year { font-size: 12px; }
   .ab-miles-drag { display: none; }
+}
+@media (max-width: 520px) {
+  .ab-lead-grid { grid-template-columns: 1fr; gap: 28px; }
 }
 
 /* ================================================================================================== */

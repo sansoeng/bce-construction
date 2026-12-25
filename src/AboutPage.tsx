@@ -1,5 +1,5 @@
 import { siteSettings } from "./siteSettings";
-import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useRef } from "react"
 import SiteHeader from "./SiteHeader"
 import Footer from "./Footer"
 import FluidCursor from "./FluidCursor"
@@ -9,7 +9,7 @@ import AboutValues from "./AboutValues"
 import ArrowButton from "./ArrowButton"
 import { useMediaReveal, usePageSetup } from "./usePageSetup"
 import { CardSlider, LeadText, ParallaxHero, useScrollParallax, type SlideItem } from "./ServiceBlocks"
-import { about } from "./about"
+import { about, DEFAULT_ABOUT } from "./about"
 import { FeatureBand } from "./FeatureBand"
 
 // About BCE, after the website brief ("10. About BCE"): the olympic.no-style header (title, banner, introduction), who
@@ -44,59 +44,65 @@ function SampleTag({ dark }: { dark?: boolean }) {
 const QUOTE =
   "For more than thirty years we have built on four pillars: quality, safety, reliability and partnership. They guide every pour, every pile and every project."
 
-// Leadership, after dalco.ch/meet-dalco: a label, the statement beside a ruled list of people, each row expanding
-// to a portrait and their statement. One row stays open at a time; the first opens on load. Type, colour and spacing
-// come from BCE's own system.
+// Leadership, in a clean 4-column executive portrait grid (Apple Leadership style):
+// portrait card, name, role and direct contact links, without expandable bio paragraphs.
 function Leadership() {
   const leader = about.leadership
-  const [open, setOpen] = useState<number | null>(0)
   const initials = (name: string) =>
     name.replace(/^(Mr|Mrs|Ms|Dr)\.?\s+/i, "").split(/\s+/).filter(Boolean).map((part) => part[0]).join("").slice(0, 2)
+  const phoneHref = (raw: string) => {
+    const clean = raw.replace(/[\s()-]/g, "")
+    if (clean.startsWith("+")) return `tel:${clean}`
+    if (clean.startsWith("0")) return `tel:+855${clean.slice(1)}`
+    return `tel:${clean}`
+  }
   return (
     <section data-header-title="Leadership" aria-labelledby="ab-lead" className="ab-lead">
       <p className="ol-label">{leader.label}</p>
-      <div className="ab-lead-inner">
-        <div className="ab-lead-aside">
-          <h2 id="ab-lead">{leader.title}</h2>
-        </div>
-        <div className="ab-lead-list">
-          {leader.people.map((person, index) => {
-            const isOpen = open === index
-            return (
-              <div key={`${person.name}-${index}`} className={`ab-lead-item${isOpen ? " is-open" : ""}`}>
-                <button
-                  type="button"
-                  className="ab-lead-head"
-                  aria-expanded={isOpen}
-                  aria-controls={`ab-lead-panel-${index}`}
-                  onClick={() => setOpen(isOpen ? null : index)}
-                >
-                  <span className="ab-lead-name">{person.name}</span>
-                  <span className="ab-lead-role">{person.role}</span>
-                  <span className="ab-lead-toggle" aria-hidden />
-                </button>
-                <div className="ab-lead-panel" id={`ab-lead-panel-${index}`} aria-hidden={!isOpen}>
-                  <div className="ab-lead-panel-inner">
-                    <figure className="ab-lead-figure">
-                      {person.image ? (
-                        <img src={person.image} alt={person.imageAlt} />
-                      ) : (
-                        <span className="ab-lead-initials" aria-hidden>
-                          {initials(person.name)}
-                        </span>
-                      )}
-                    </figure>
-                    <div className="ab-lead-text">
-                      {person.bio.map((paragraph) => (
-                        <p key={paragraph}>{paragraph}</p>
-                      ))}
-                    </div>
-                  </div>
+      <h2 id="ab-lead" className="ab-lead-title">{leader.title}</h2>
+      <div className="ab-lead-grid">
+        {leader.people.map((person, index) => {
+          const fallback = DEFAULT_ABOUT.leadership.people[index]
+          const phone = person.phone !== undefined ? person.phone : fallback?.phone
+          const email = person.email !== undefined ? person.email : fallback?.email
+          return (
+          <article key={`${person.name}-${index}`} className="ab-lead-card">
+            <figure className="ab-lead-figure">
+              {person.image ? (
+                <img
+                  src={person.image}
+                  alt={person.imageAlt || person.name}
+                  loading="lazy"
+                  decoding="async"
+                  data-no-parallax
+                />
+              ) : (
+                <span className="ab-lead-initials" aria-hidden>
+                  {initials(person.name)}
+                </span>
+              )}
+            </figure>
+            <div className="ab-lead-meta">
+              <h3 className="ab-lead-name">{person.name}</h3>
+              {person.role && <p className="ab-lead-role">{person.role}</p>}
+              {(phone || email) && (
+                <div className="ab-lead-contact">
+                  {phone && (
+                    <a className="ab-lead-link" href={phoneHref(phone)}>
+                      {phone}
+                    </a>
+                  )}
+                  {email && (
+                    <a className="ab-lead-link" href={`mailto:${email}`}>
+                      {email}
+                    </a>
+                  )}
                 </div>
-              </div>
-            )
-          })}
-        </div>
+              )}
+            </div>
+          </article>
+          )
+        })}
       </div>
     </section>
   )

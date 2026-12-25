@@ -639,7 +639,7 @@ export const SCHEMAS: Record<string, ContentSchema> = {
     sections: [
       { id: "cover", title: "Cover", hint: "The banner label, headline and photo.", keys: ["cover"] },
       { id: "intro", title: "Introduction", hint: "The opening statement and its two buttons.", keys: ["intro"] },
-      { id: "leadership", title: "Leadership", hint: "The leadership list: each person's name, role, portrait and statement.", keys: ["leadership"] },
+      { id: "leadership", title: "Leadership", hint: "The leadership grid: each person's portrait, name, role and contact details.", keys: ["leadership"] },
       { id: "story", title: "Milestones", hint: "The horizontal milestones rail shown under Leadership: year, title, text and photo.", keys: ["story"] },
       { id: "vision", title: "Vision & mission", hint: "The two glass boxes over the photo.", keys: ["vision", "mission"] },
       { id: "values", title: "Core values", hint: "The four pillars, each with its photo.", keys: ["values"] },
@@ -670,9 +670,10 @@ export const SCHEMAS: Record<string, ContentSchema> = {
         { key: "people", label: "People", type: "objectList", itemLabel: "Person", itemFields: [
           { key: "name", label: "Name", type: "text" },
           { key: "role", label: "Role", type: "text" },
-          { key: "image", label: "Portrait", type: "image", aspect: "4 / 5" },
+          { key: "phone", label: "Phone", type: "text", locale: false },
+          { key: "email", label: "Email", type: "text", locale: false },
+          { key: "image", label: "Portrait", type: "image", aspect: "4 / 3" },
           { key: "imageAlt", label: "Portrait alt text", type: "text" },
-          { key: "bio", label: "Statement (one paragraph per line)", type: "list" },
         ] },
       ] },
 
