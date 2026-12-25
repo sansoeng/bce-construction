@@ -6056,7 +6056,8 @@ html[lang="km"] .fg-btn.is-outline-white {
   font-size: clamp(28px, 3vw, 42px);
   font-weight: 500;
   line-height: 1.18;
-  letter-spacing: -.025em;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
   color: var(--ink);
 }
 .ab-lead-grid {

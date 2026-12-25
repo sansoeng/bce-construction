@@ -168,7 +168,7 @@ export const DEFAULT_ABOUT: AboutContent = {
   },
   leadership: {
     label: "Leadership",
-    title: "Meet the people behind every pour.",
+    title: "BCE Leadership",
     people: [
       {
         name: "Ms. Loeung Chan",

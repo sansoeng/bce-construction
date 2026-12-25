@@ -56,10 +56,16 @@ function Leadership() {
     if (clean.startsWith("0")) return `tel:+855${clean.slice(1)}`
     return `tel:${clean}`
   }
+  const heading =
+    !leader.title || leader.title === "Meet the people behind every pour."
+      ? DEFAULT_ABOUT.leadership.title
+      : leader.title === "ស្គាល់អ្នកដែលនៅពីក្រោយរាល់ការចាក់បេតុង។"
+        ? "ថ្នាក់ដឹកនាំ BCE"
+        : leader.title
   return (
     <section data-header-title="Leadership" aria-labelledby="ab-lead" className="ab-lead">
       <p className="ol-label">{leader.label}</p>
-      <h2 id="ab-lead" className="ab-lead-title">{leader.title}</h2>
+      <h2 id="ab-lead" className="ab-lead-title">{heading}</h2>
       <div className="ab-lead-grid">
         {leader.people.map((person, index) => {
           const fallback = DEFAULT_ABOUT.leadership.people[index]
